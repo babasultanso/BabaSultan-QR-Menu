@@ -1,0 +1,64 @@
+name: Deploy Baba Sultan QR Menu
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "index.html"
+      - "menu-data.json"
+      - "assets/**"
+      - "README.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Validate required website files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f index.html
+          test -f menu-data.json
+          test -f assets/css/style.css
+          test -f assets/js/app.js
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          with Path("menu-data.json").open(encoding="utf-8") as f:
+              json.load(f)
+          print("menu-data.json: valid JSON")
+          PY
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload website artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
