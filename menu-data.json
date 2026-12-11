@@ -205,7 +205,7 @@
       },
       "pricing": {
         "type": "fixed",
-        "amount": 1.0,
+        "amount": 1,
         "currency": "USD",
         "needsConfirmation": false
       },
@@ -230,7 +230,7 @@
       },
       "pricing": {
         "type": "fixed",
-        "amount": 1.0,
+        "amount": 1,
         "currency": "USD",
         "needsConfirmation": false
       },
@@ -326,7 +326,7 @@
       },
       "pricing": {
         "type": "fixed",
-        "amount": 3.0,
+        "amount": 3,
         "currency": "USD",
         "needsConfirmation": false
       },
@@ -350,7 +350,7 @@
       },
       "pricing": {
         "type": "fixed",
-        "amount": 7.0,
+        "amount": 7,
         "currency": "USD",
         "needsConfirmation": false
       },
@@ -374,7 +374,7 @@
       },
       "pricing": {
         "type": "fixed",
-        "amount": 1.0,
+        "amount": 1,
         "currency": "USD",
         "needsConfirmation": false
       },
@@ -646,7 +646,7 @@
       },
       "pricing": {
         "type": "fixed",
-        "amount": 2.0,
+        "amount": 2,
         "currency": "USD",
         "needsConfirmation": false
       },
@@ -670,7 +670,7 @@
       },
       "pricing": {
         "type": "fixed",
-        "amount": 4.0,
+        "amount": 4,
         "currency": "USD",
         "needsConfirmation": false
       },
@@ -743,7 +743,7 @@
       },
       "pricing": {
         "type": "fixed",
-        "amount": 2.0,
+        "amount": 2,
         "currency": "USD",
         "needsConfirmation": false
       },
@@ -891,7 +891,7 @@
       },
       "pricing": {
         "type": "fixed",
-        "amount": 1.0,
+        "amount": 1,
         "currency": "USD",
         "needsConfirmation": false
       },
@@ -940,7 +940,7 @@
       },
       "pricing": {
         "type": "fixed",
-        "amount": 1.0,
+        "amount": 1,
         "currency": "USD",
         "needsConfirmation": false
       },
@@ -1349,7 +1349,7 @@
               "so": "Weyn",
               "en": "Large"
             },
-            "amount": 1.0,
+            "amount": 1,
             "needsConfirmation": false
           }
         ],
@@ -1395,7 +1395,7 @@
               "so": "Weyn",
               "en": "Large"
             },
-            "amount": 1.0,
+            "amount": 1,
             "needsConfirmation": false
           }
         ],
@@ -1440,7 +1440,7 @@
               "so": "Weyn",
               "en": "Large"
             },
-            "amount": 1.0,
+            "amount": 1,
             "needsConfirmation": false
           }
         ],
@@ -1485,7 +1485,7 @@
               "so": "Weyn",
               "en": "Large"
             },
-            "amount": 1.0,
+            "amount": 1,
             "needsConfirmation": false
           }
         ],
@@ -1531,7 +1531,7 @@
               "so": "Weyn",
               "en": "Large"
             },
-            "amount": 1.0,
+            "amount": 1,
             "needsConfirmation": false
           }
         ],
@@ -1576,7 +1576,7 @@
               "so": "Weyn",
               "en": "Large"
             },
-            "amount": 1.0,
+            "amount": 1,
             "needsConfirmation": false
           }
         ],
@@ -1588,7 +1588,7 @@
     }
   ],
   "promotions": {
-    "enabled": true,
+    "enabled": false,
     "activationNote": "Set enabled=true to publish the promotions section. Keep false to hide every promotion from customers.",
     "items": [
       {
@@ -1599,7 +1599,7 @@
           "en": "Macsoub"
         },
         "regularPrice": {
-          "amount": 2.0,
+          "amount": 2,
           "currency": "USD",
           "needsConfirmation": false
         },
@@ -1632,12 +1632,12 @@
           "en": "Macsoub Malaki"
         },
         "regularPrice": {
-          "amount": 4.0,
+          "amount": 4,
           "currency": "USD",
           "needsConfirmation": false
         },
         "offerPrice": {
-          "amount": 3.0,
+          "amount": 3,
           "currency": "USD",
           "needsConfirmation": false
         },
