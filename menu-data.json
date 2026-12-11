@@ -1601,12 +1601,12 @@
         "regularPrice": {
           "amount": 2.0,
           "currency": "USD",
-          "needsConfirmation": true
+          "needsConfirmation": false
         },
         "offerPrice": {
           "amount": 1.5,
           "currency": "USD",
-          "needsConfirmation": true
+          "needsConfirmation": false
         },
         "description": {
           "ar": "عرض مكسوب بالسعر الترويجي.",
@@ -1634,12 +1634,12 @@
         "regularPrice": {
           "amount": 4.0,
           "currency": "USD",
-          "needsConfirmation": true
+          "needsConfirmation": false
         },
         "offerPrice": {
           "amount": 3.0,
           "currency": "USD",
-          "needsConfirmation": true
+          "needsConfirmation": false
         },
         "description": {
           "ar": "عرض مكسوب ملكي بالسعر الترويجي.",
