@@ -1,10 +1,39 @@
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
-import { resolve } from "node:path";
+import { resolve, sep } from "node:path";
 
 const root = process.cwd();
+const menuImagesRoot = resolve(root, "assets/images/menu");
+const promoImagesRoot = resolve(root, "assets/images/promotions");
 const read = (path) => readFileSync(resolve(root, path), "utf8");
 const data = JSON.parse(read("menu-data.json"));
+
+function validateImageReference(imageRef, id, expectedDir, expectedFolderName) {
+  if (imageRef.startsWith("https://")) {
+    assert.match(
+      imageRef,
+      /^https:\/\/(upload\.wikimedia\.org|commons\.wikimedia\.org)\//,
+      `External images must use approved Wikimedia Commons hosts: ${id}`
+    );
+    return { kind: "remote", key: imageRef };
+  }
+
+  const localPattern = new RegExp(`^\\.\\/assets\\/images\\/${expectedFolderName}\\/([a-z0-9-]+)\\.webp$`);
+  const match = imageRef.match(localPattern);
+  assert.ok(
+    match,
+    `Local image must be a WebP inside ./assets/images/${expectedFolderName}/ named after the ID: ${id} (got ${imageRef})`
+  );
+  assert.equal(match[1], id, `Local image filename must match item/offer ID (${id}): ${imageRef}`);
+
+  const resolvedPath = resolve(root, imageRef);
+  assert.ok(
+    resolvedPath.startsWith(expectedDir + sep),
+    `Path traversal outside ${expectedFolderName} directory is forbidden: ${imageRef}`
+  );
+  assert.ok(existsSync(resolvedPath), `Local image file is missing on disk: ${imageRef}`);
+  return { kind: "local", key: resolvedPath };
+}
 
 assert.equal(data.project.standalone, true, "Project must remain standalone");
 assert.equal(data.meta.pricesApproved, true, "Owner has confirmed the Menu V2 prices");
@@ -15,7 +44,15 @@ assert.equal(data.items.length, 47, "Menu V2 must contain the 47 supplied produc
 
 const categoryIds = new Set(data.categories.map((category) => category.id));
 assert.equal(categoryIds.size, data.categories.length, "Category IDs must be unique");
+
+const reviewHeldIds = new Set(["buur-2-xabbo", "burger-carabi", "chicken-shibisi", "shibisi"]);
 const itemIds = new Set();
+const seenItemImages = new Set();
+const seenLocalFiles = new Set();
+let localMenuImageCount = 0;
+let remoteMenuImageCount = 0;
+let nullMenuImageCount = 0;
+
 for (const item of data.items) {
   assert.ok(item.id && !itemIds.has(item.id), `Missing or duplicate item ID: ${item.id}`);
   itemIds.add(item.id);
@@ -37,8 +74,22 @@ for (const item of data.items) {
       assert.ok(size.label?.ar && size.label?.so && size.label?.en, `Missing size labels: ${item.id}`);
     }
   }
+  if (reviewHeldIds.has(item.id)) {
+    assert.equal(item.image, null, `Ambiguous review-flagged item must remain without an invented image: ${item.id}`);
+  }
   if (item.image) {
-    assert.match(item.image, /^https:\/\/(upload\.wikimedia\.org|commons\.wikimedia\.org)\//, `Images must use approved online Commons hosts: ${item.id}`);
+    assert.ok(!seenItemImages.has(item.image), `Duplicate image reference across menu items: ${item.image}`);
+    seenItemImages.add(item.image);
+    const validated = validateImageReference(item.image, item.id, menuImagesRoot, "menu");
+    if (validated.kind === "local") {
+      assert.ok(!seenLocalFiles.has(validated.key), `Duplicate local image file: ${item.image}`);
+      seenLocalFiles.add(validated.key);
+      localMenuImageCount += 1;
+    } else {
+      remoteMenuImageCount += 1;
+    }
+  } else {
+    nullMenuImageCount += 1;
   }
 }
 
@@ -102,27 +153,40 @@ const expectedOffers = {
   "offer-sausage-sawayad": [null, 1.5],
   "offer-falafel": [null, 0.85]
 };
+const seenOfferImages = new Set();
 for (const [id, [regular, sale]] of Object.entries(expectedOffers)) {
   const offer = promotions.items.find((item) => item.id === id);
   assert.ok(offer, `Missing promotion: ${id}`);
   assert.equal(offer.regularPrice?.amount ?? null, regular, `Regular price mismatch: ${id}`);
   assert.equal(offer.offerPrice?.amount, sale, `Offer price mismatch: ${id}`);
   assert.equal(offer.offerPrice.needsConfirmation, false, `Offer price status mismatch: ${id}`);
-  if (offer.image) assert.match(offer.image, /^https:\/\/upload\.wikimedia\.org\//, `Offer image must use a verified Commons image: ${id}`);
+  if (offer.image) {
+    assert.ok(!seenOfferImages.has(offer.image), `Duplicate image reference across promotions: ${offer.image}`);
+    seenOfferImages.add(offer.image);
+    const validated = validateImageReference(offer.image, id, promoImagesRoot, "promotions");
+    if (validated.kind === "local") {
+      assert.ok(!seenLocalFiles.has(validated.key), `Duplicate local image file: ${offer.image}`);
+      seenLocalFiles.add(validated.key);
+    }
+  }
   assert.ok(offer.visualBrief, `Visual requirements must be preserved: ${id}`);
 }
 const classic = promotions.items.find((offer) => offer.id === "offer-macsoub");
 const royal = promotions.items.find((offer) => offer.id === "offer-macsoub-malaki");
 assert.notEqual(classic.image, royal.image, "Macsoub and royal Macsoub must use distinct images");
 assert.notEqual(classic.visualBrief, royal.visualBrief, "Macsoub and royal Macsoub must have different image briefs");
-assert.equal(promotions.items.find((offer) => offer.id === "offer-cudka-malawax-caano-macan").image, null, "Do not use mismatched Cudka imagery");
-assert.equal(promotions.items.find((offer) => offer.id === "offer-sausage-sawayad").image, null, "Do not use a standard sandwich photo for Sausage Sawayad");
-const cudka = promotions.items.find((offer) => offer.id === "offer-cudka-malawax-caano-macan");
-assert.match(cudka.visualBrief, /not minced/i);
-assert.match(cudka.visualBrief, /soft flexible Malawax/i);
-assert.match(cudka.visualBrief, /separate small bowl/i);
-const sausage = promotions.items.find((offer) => offer.id === "offer-sausage-sawayad");
-assert.match(sausage.visualBrief, /not a standard sandwich/i);
+const cudkaOffer = promotions.items.find((offer) => offer.id === "offer-cudka-malawax-caano-macan");
+if (cudkaOffer.image) {
+  assert.match(cudkaOffer.image, /^\.\/assets\/images\/promotions\/offer-cudka-malawax-caano-macan\.webp$/, "Cudka offer may only use its dedicated local promotion image");
+}
+const sausageOffer = promotions.items.find((offer) => offer.id === "offer-sausage-sawayad");
+if (sausageOffer.image) {
+  assert.match(sausageOffer.image, /^\.\/assets\/images\/promotions\/offer-sausage-sawayad\.webp$/, "Sausage Sawayad offer may only use its dedicated local promotion image");
+}
+assert.match(cudkaOffer.visualBrief, /not minced/i);
+assert.match(cudkaOffer.visualBrief, /soft flexible Malawax/i);
+assert.match(cudkaOffer.visualBrief, /separate small bowl/i);
+assert.match(sausageOffer.visualBrief, /not a standard sandwich/i);
 const falafelOffer = promotions.items.find((offer) => offer.id === "offer-falafel");
 assert.equal(falafelOffer.imageGallery.length, 1, "Falafel offer should show a separate natural juice reference image");
 assert.match(falafelOffer.visualBrief, /Do not show a separate plate or loose falafel balls/i);
@@ -136,4 +200,4 @@ const allSource = [read("index.html"), app, read("assets/css/style.css")].join("
 assert.doesNotMatch(allSource, /firebase|firestore|axios|fetch\(['"]https?:|XMLHttpRequest/i, "No external backend or network API integrations allowed");
 assert.doesNotMatch(allSource, /checkout|shopping cart|place order|table number|payment gateway/i, "Ordering and payment functions are prohibited");
 
-console.log(`PASS: ${data.categories.length} categories, ${data.items.length} menu items, ${promotions.items.length} hidden offers, owner-confirmed prices, 3 languages, local data only.`);
+console.log(`PASS: ${data.categories.length} categories, ${data.items.length} menu items (${localMenuImageCount} local WebP, ${remoteMenuImageCount} Wikimedia, ${nullMenuImageCount} unlinked incl. ${reviewHeldIds.size} held for review), ${promotions.items.length} offers (enabled=${promotions.enabled}), owner-confirmed prices, 3 languages, local data only.`);

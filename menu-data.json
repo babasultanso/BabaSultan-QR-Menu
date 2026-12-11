@@ -31,11 +31,12 @@
       "The five promotional offers are separate from the standard menu and are hidden while promotions.enabled is false.",
       "No customer-facing offer appears until promotions.enabled is deliberately changed to true.",
       "Batiiq is confirmed by the owner as a type of melon; Arabic display name is شمام and English display name is Melon. The Somali source name Batiiq is preserved.",
-      "Selected image fields use online Wikimedia Commons photographs for illustration only; they do not claim to show Baba Sultan food or exact restaurant plating.",
-      "Images are linked directly from their source hosts and are not bundled locally. A network connection is needed for these pictures to load."
+      "Selected image fields use local AI-generated illustrative WebP assets (under assets/images/menu/) or online Wikimedia Commons photographs for illustration only; they do not claim to show actual Baba Sultan restaurant photography.",
+      "Ambiguous items (buur-2-xabbo, burger-carabi, chicken-shibisi, shibisi) are intentionally kept without images until clarified by the owner."
     ],
     "illustrativeOnlineImagesAvailable": true,
-    "imageStatus": "Selected items use online Wikimedia Commons reference photographs. They are illustrative stock/reference images, not photographs of Baba Sultan meals. Items without a suitable match retain a neutral placeholder."
+    "illustrativeGeneratedImagesAvailable": true,
+    "imageStatus": "Selected items use local AI-generated illustrative WebP images or Wikimedia Commons reference photographs. They are illustrative only, not photographs of Baba Sultan meals. Unmatched or unclarified items retain a neutral placeholder."
   },
   "languages": [
     {
@@ -258,9 +259,10 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/rubac-digaag.webp",
       "available": true,
-      "sortOrder": 5
+      "sortOrder": 5,
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "haf-digaag",
@@ -306,9 +308,10 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/hal-digaag.webp",
       "available": true,
-      "sortOrder": 7
+      "sortOrder": 7,
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "haf-saxan-kabaab",
@@ -403,9 +406,10 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/chicken-broast.webp",
       "available": true,
       "sortOrder": 11,
+      "imageSource": "ai-generated-illustrative",
       "visualBrief": "Photograph the complete Chicken Broast meal: one chicken leg, one chicken breast, a small portion of French fries, bread, and one natural juice. Keep it clearly different from Lug Broast; do not omit or substitute components."
     },
     {
@@ -698,9 +702,10 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/cudka-malawax-caano-macan.webp",
       "available": true,
-      "sortOrder": 23
+      "sortOrder": 23,
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "shawarma",
