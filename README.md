@@ -1,0 +1,206 @@
+# Baba Sultan QR Menu — Menu V2
+
+موقع إلكتروني مستقل لعرض قائمة طعام مطعم **Baba Sultan** بثلاث لغات (العربية، الصومالية، الإنجليزية). مبني باستخدام HTML وCSS وJavaScript وملف بيانات محلي واحد `menu-data.json`.
+
+## المرجع المعتمد
+
+- المرجع الحالي: **P-04 — Menu V2**.
+- مقاس مرجع التصميم الجداري: **110 × 116 سم**.
+- استبدلت هذه النسخة بيانات المنيو السابقة بالكامل بستة أقسام و47 صنفاً.
+- الأسعار داخل الأقسام الستة أُدخلت كما أكدها المالك في 2026-12-09.
+- الترجمات العربية والإنجليزية مقترحة وما زالت قابلة للمراجعة؛ الأسماء الصومالية الأصلية محفوظة.
+
+## محتويات المنيو
+
+1. Cuntooyinka Waaweyn
+2. Digaag & Kabaab
+3. Quraac iyo Casari
+4. Cunto Fudud
+5. Cabbitaan Dabiici ah
+6. Sultan Cheek
+
+ملاحظات حفظ المصدر:
+
+- `Bariis Hilib (Issaar)` محفوظ بالاسم والسعر $1.00.
+- يستخدم `Malawax` دائماً، ولا يظهر التصحيح القديم `Mulwax`.
+- `Qaaro` يعني Watermelon / بطيخ.
+- التهجئة المعتمدة هي `Furalaato`، ومشروبه أساسه البابايا.
+- `Batiiq` يعني نوعاً من الشمام؛ الترجمة العربية `شمام` والإنجليزية `Melon`، والاسم الصومالي الأصلي محفوظ.
+- `Buur` محفوظ دون تخمين معناه.
+- `Lug Broast` و`Chicken Broast` صنفان منفصلان. لا تُعرض مكوناتهما في نص بطاقة المنيو.
+- `Falafel` له عرض السندويش، و`Falafel Ukun` له عرض الفطيرة. لا يُعرض أي منهما كطبق فلافل منفصل.
+
+## العروض الترويجية — منفصلة ومخفية افتراضياً
+
+توجد خمسة عروض في `menu-data.json` تحت `promotions.items`، ولا تُعرض للعميل ما دام:
+
+```json
+"promotions": {
+  "enabled": false
+}
+```
+
+لتشغيل العروض لاحقاً، غيّر القيمة الوحيدة إلى `true` ثم انشر التحديث. لإخفائها مجدداً أعدها إلى `false`. عند الإخفاء، لا يظهر رابط قسم العروض ولا محتواه للعميل.
+
+العروض المسجلة:
+
+| العرض | السعر العادي | سعر العرض |
+|---|---:|---:|
+| Macsoub | $2.00 | $1.50 |
+| Macsoub Malaki | $4.00 | $3.00 |
+| Cudka + Malawax + Caano Macan | $2.50 | $1.75 |
+| Sausage Sawayad | غير محدد | $1.50 |
+| Falafel | غير محدد | $0.85 |
+
+لا يُخمن سعر عادي للعرضين الرابع والخامس. وتوجد `visualBrief` لكل عرض تحفظ توجيهات الصورة. حقول `image` فارغة حالياً؛ لا تستخدم صوراً مولدة أو عشوائية على أنها صور حقيقية للمطعم. أضف الصور الفعلية بعد مراجعتها ووضعها داخل `assets/images/`.
+
+متطلبات الصور المحفوظة:
+
+- Macsoub وMacsoub Malaki لهما تكوينان بصريان مختلفان.
+- وجبة Cudka: قطع لحم صغيرة مقطعة لا لحم مفروم، Malawax طري ومرن لا مقرمش، وحليب مكثف في وعاء صغير مستقل.
+- Sausage Sawayad: فطيرة Sawayad واضحة ومحشوة بالسجق، مع بطاطس مقلية وعصير طبيعي؛ ليست سندويشاً عادياً.
+- عرض Falafel: الفلافل داخل الفطيرة، مع عصير طبيعي، ولا تظهر كرات منفصلة أو طبق فلافل.
+
+## استقلال المشروع
+
+المشروع للعرض فقط، ولا يتصل بـ Baba Sultan POS/ERP أو Firebase/Firestore أو أي API خارجي. لا توجد سلة مشتريات أو طلبات أو مدفوعات أو أرقام طاولات. بيانات القائمة تُقرأ محلياً من `menu-data.json` فقط.
+
+## تشغيل محلي
+
+يتطلب الموقع خادماً محلياً بسيطاً لأن JavaScript يقرأ ملف JSON باستخدام `fetch`.
+
+```bash
+python -m http.server 8000
+```
+
+افتح `http://localhost:8000/` في المتصفح.
+
+## إضافة صنف جديد
+
+افتح `menu-data.json` وأضف كائناً داخل مصفوفة `items`. لا يلزم تعديل التصميم أو `app.js` إذا كان الصنف يستخدم نوع سعر ثابت أو أحجاماً.
+
+### نموذج صنف بسعر ثابت
+
+```json
+{
+  "id": "new-unique-id",
+  "categoryId": "light-bites",
+  "sourceName": "Magaca asalka ah",
+  "name": {
+    "ar": "اسم الصنف بالعربية",
+    "so": "Magaca Soomaaliga",
+    "en": "English name"
+  },
+  "description": {
+    "ar": "وصف الصنف",
+    "so": "Sharaxaadda",
+    "en": "Item description"
+  },
+  "pricing": {
+    "type": "fixed",
+    "amount": 1.25,
+    "currency": "USD",
+    "needsConfirmation": false
+  },
+  "image": null,
+  "available": true,
+  "sortOrder": 100
+}
+```
+
+### نموذج مشروب بحجمين
+
+```json
+{
+  "id": "new-drink",
+  "categoryId": "natural-drinks",
+  "sourceName": "Magaca cabitaanka",
+  "name": { "ar": "اسم المشروب", "so": "Magaca", "en": "Drink name" },
+  "description": { "ar": "الوصف", "so": "Sharaxaad", "en": "Description" },
+  "pricing": {
+    "type": "sizes",
+    "currency": "USD",
+    "needsConfirmation": false,
+    "sizes": [
+      { "id": "small", "label": { "ar": "صغير", "so": "Yar", "en": "Small" }, "amount": 0.25, "needsConfirmation": false },
+      { "id": "large", "label": { "ar": "كبير", "so": "Weyn", "en": "Large" }, "amount": 0.50, "needsConfirmation": false }
+    ]
+  },
+  "image": null,
+  "available": true,
+  "sortOrder": 100
+}
+```
+
+### إضافة صورة صنف أو استبدال الصورة الحالية
+
+يمكنك استخدام رابط صورة مباشر من مصدر موثوق، وهذا أسهل لتحديث المنيو عبر الإنترنت:
+
+```json
+"image": "https://example.com/path/to/your-image.webp"
+```
+
+أو ضع صورة تملك حق استخدامها داخل `assets/images/` واربطها بمسار محلي:
+
+```json
+"image": "assets/images/new-drink.webp"
+```
+
+استخدم صوراً مرخّصة أو صور المطعم الخاصة بك فقط، وأضف اسم المصوّر والترخيص ورابط المصدر إلى `IMAGE_SOURCES.md` وصفحة `image-credits.html`. الحقول التي لا تحتوي صورة ستعرض موضعاً مخصصاً للصورة.
+
+### إضافة عرض جديد أو تشغيل العروض
+
+- العروض منفصلة عن قائمة `items` داخل `promotions.items`.
+- لا يظهر أي عرض عند `promotions.enabled: false`.
+- فعّل العرض بتغيير القيمة إلى `true` فقط بعد مراجعة بياناته وصوره.
+- `regularPrice` يمكن أن يكون `null` عندما لا يكون السعر العادي محدداً؛ لا تضع سعراً تقديرياً.
+
+## اللغات
+
+- العربية: RTL.
+- الصومالية والإنجليزية: LTR.
+- يحفظ اختيار اللغة في `localStorage` إن سمح المتصفح بذلك.
+
+## الاختبارات
+
+من مجلد المشروع شغّل:
+
+```bash
+node scripts/validate-menu.mjs
+node --check assets/js/app.js
+```
+
+يتحقق الاختبار من الأقسام الستة، وعدد الأصناف، والأسعار، والأسماء الحساسة، ووجود العروض الخمسة، وأن العروض مخفية افتراضياً، وعدم إدخال ربط POS/Firebase/طلبات/مدفوعات.
+
+## GitHub Pages
+
+المستودع: <https://github.com/babasultanso/BabaSultan-QR-Menu>
+
+الرابط المتوقع: <https://babasultanso.github.io/BabaSultan-QR-Menu/>
+
+يوجد ملف النشر `.github/workflows/pages.yml`. بعد رفع الملفات إلى `main`، افتح:
+
+`Settings → Pages → Build and deployment → Source → GitHub Actions`
+
+ثم راقب صفحة `Actions` حتى ينجح نشر `Deploy Baba Sultan QR Menu`. لا يُعلن عن النشر أو يعتمد QR قبل التأكد من نجاح سير العمل وفتح الرابط من هاتف فعلي.
+
+
+## صور الإنترنت
+
+- توجد صور توضيحية مرخّصة لعدد من الأصناف عبر روابط Wikimedia Commons.
+- لا تمثل هذه الصور تصويراً فعلياً لوجبات Baba Sultan؛ الموقع يضع علامة «صورة توضيحية» على كل صورة مرجعية.
+- بقي عرضا Cudka + Malawax + Caano Macan وSausage Sawayad دون صور حتى لا نعرض صورة بمكونات أو خبز غير مطابق.
+- مصدر كل صورة وترخيصها موضحان في `IMAGE_SOURCES.md` وصفحة `image-credits.html`.
+- الصور الخارجية تحتاج اتصالاً بالإنترنت. ويمكن استبدال أي رابط لاحقاً من `menu-data.json` دون تغيير منطق الموقع.
+
+## تشغيل المعاينة على Windows (مهم)
+
+لا تفتح `index.html` بالنقر المزدوج؛ تحميل `menu-data.json` باستخدام `fetch()` قد يُمنع من المتصفح عند استخدام `file://`، فتظهر الواجهة الرئيسية دون الأقسام.
+
+1. استخرج ملف ZIP بالكامل.
+2. افتح مجلد `project` المستخرج.
+3. انقر مرتين على `START-MENU.bat`.
+4. سيفتح المتصفح تلقائياً على عنوان محلي مثل `http://127.0.0.1:8765/`.
+5. اترك نافذة PowerShell مفتوحة أثناء استخدام المعاينة؛ أغلقها لإيقاف الخادم.
+
+يعتمد المشغل على Windows PowerShell المرفق مع Windows ولا يتصل بأي POS أو قاعدة بيانات. تحتاج صور الإنترنت إلى اتصال إنترنت حتى تظهر.
