@@ -1588,7 +1588,7 @@
     }
   ],
   "promotions": {
-    "enabled": true,
+    "enabled": false,
     "activationNote": "Set enabled=true to publish the promotions section. Keep false to hide every promotion from customers.",
     "items": [
       {
