@@ -25,18 +25,18 @@
       "Bariis Hilib (Issaar) is preserved exactly as supplied: spelling, section and $1.00 price.",
       "Only Malawax is used as the approved spelling; Mulwax is removed.",
       "Qaaro means watermelon. Furalaato is the approved spelling for the papaya-based natural drink.",
-      "Buur is retained without guessing its meaning.",
+      "Buur is confirmed by the owner as Bakhumri (باخومري).",
       "Falafel and Falafel Ukun have separate presentation notes: sandwich for Falafel; flatbread for Falafel Ukun. The promo Falafel is separately shown stuffed inside a flatbread with natural juice.",
       "Lug Broast and Chicken Broast are separate products. Their recipe details are not printed in menu descriptions.",
       "The five promotional offers are separate from the standard menu and are hidden while promotions.enabled is false.",
       "No customer-facing offer appears until promotions.enabled is deliberately changed to true.",
       "Batiiq is confirmed by the owner as a type of melon; Arabic display name is شمام and English display name is Melon. The Somali source name Batiiq is preserved.",
-      "Selected image fields use local AI-generated illustrative WebP assets (under assets/images/menu/) or online Wikimedia Commons photographs for illustration only; they do not claim to show actual Baba Sultan restaurant photography.",
-      "Ambiguous items (buur-2-xabbo, burger-carabi, chicken-shibisi, shibisi) are intentionally kept without images until clarified by the owner."
+      "All menu and promotional image fields use local AI-generated illustrative WebP assets (under assets/images/menu/ and assets/images/promotions/) for illustration only; they do not claim to show actual Baba Sultan restaurant photography.",
+      "All 47 menu items and 5 promotional offers have been clarified by the owner and paired with distinct local WebP illustrations."
     ],
-    "illustrativeOnlineImagesAvailable": true,
+    "illustrativeOnlineImagesAvailable": false,
     "illustrativeGeneratedImagesAvailable": true,
-    "imageStatus": "Selected items use local AI-generated illustrative WebP images or Wikimedia Commons reference photographs. They are illustrative only, not photographs of Baba Sultan meals. Unmatched or unclarified items retain a neutral placeholder."
+    "imageStatus": "All menu items and promotions use local AI-generated illustrative WebP images. They are illustrative only, not actual photographs of Baba Sultan meals."
   },
   "languages": [
     {
@@ -162,9 +162,10 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/bariis.webp",
       "available": true,
-      "sortOrder": 1
+      "sortOrder": 1,
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "baasto",
@@ -186,9 +187,10 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/baasto.webp",
       "available": true,
-      "sortOrder": 2
+      "sortOrder": 2,
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "bariis-digaag-issaar",
@@ -210,10 +212,10 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": "https://upload.wikimedia.org/wikipedia/commons/2/28/SOMALI_FAVORITE_MAIN_FOOD.jpg",
+      "image": "./assets/images/menu/bariis-digaag-issaar.webp",
       "available": true,
       "sortOrder": 3,
-      "imageSource": "somali-rice-chicken"
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "bariis-hilib-issaar",
@@ -235,16 +237,17 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/bariis-hilib-issaar.webp",
       "available": true,
-      "sortOrder": 4
+      "sortOrder": 4,
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "rubac-digaag",
       "categoryId": "chicken-kebab",
       "sourceName": "Rubac Digaag",
       "name": {
-        "ar": "ربع دجاج",
+        "ar": "ربع دجاج على الفحم",
         "so": "Rubac Digaag",
         "en": "Quarter Chicken"
       },
@@ -269,7 +272,7 @@
       "categoryId": "chicken-kebab",
       "sourceName": "Haf Digaag",
       "name": {
-        "ar": "نصف دجاج",
+        "ar": "نصف دجاج على الفحم",
         "so": "Haf Digaag",
         "en": "Half Chicken"
       },
@@ -284,16 +287,17 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/haf-digaag.webp",
       "available": true,
-      "sortOrder": 6
+      "sortOrder": 6,
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "hal-digaag",
       "categoryId": "chicken-kebab",
       "sourceName": "Hal Digaag",
       "name": {
-        "ar": "دجاجة كاملة",
+        "ar": "دجاجة كاملة على الفحم",
         "so": "Hal Digaag",
         "en": "Whole Chicken"
       },
@@ -333,9 +337,10 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/haf-saxan-kabaab.webp",
       "available": true,
-      "sortOrder": 8
+      "sortOrder": 8,
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "saxan-kabaab",
@@ -357,9 +362,10 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/saxan-kabaab.webp",
       "available": true,
-      "sortOrder": 9
+      "sortOrder": 9,
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "lug-broast",
@@ -381,9 +387,10 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/lug-broast.webp",
       "available": true,
       "sortOrder": 10,
+      "imageSource": "ai-generated-illustrative",
       "visualBrief": "Photograph one single broasted chicken leg with one serving of French fries. Do not add bread, juice, extra chicken pieces, or text."
     },
     {
@@ -417,7 +424,7 @@
       "categoryId": "breakfast-casari",
       "sourceName": "Shakshuuko + 2 Sawayad",
       "name": {
-        "ar": "شكشوكة + 2 سواياد",
+        "ar": "شكشوكة + 2 فطيرة",
         "so": "Shakshuuko + 2 Sawayad",
         "en": "Shakshuuko + 2 Sawayad"
       },
@@ -432,16 +439,17 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/shakshuuko-2-sawayad.webp",
       "available": true,
-      "sortOrder": 12
+      "sortOrder": 12,
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "fool-2-sawayad",
       "categoryId": "breakfast-casari",
       "sourceName": "Fool + 2 Sawayad",
       "name": {
-        "ar": "فول + 2 سواياد",
+        "ar": "فول + 2 فطيرة",
         "so": "Fool + 2 Sawayad",
         "en": "Fool + 2 Sawayad"
       },
@@ -456,16 +464,17 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/fool-2-sawayad.webp",
       "available": true,
-      "sortOrder": 13
+      "sortOrder": 13,
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "beer-2-sawayad",
       "categoryId": "breakfast-casari",
       "sourceName": "Beer + 2 Sawayad",
       "name": {
-        "ar": "كبدة + 2 سواياد",
+        "ar": "كبدة + 2 فطيرة",
         "so": "Beer + 2 Sawayad",
         "en": "Liver + 2 Sawayad"
       },
@@ -480,16 +489,17 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/beer-2-sawayad.webp",
       "available": true,
-      "sortOrder": 14
+      "sortOrder": 14,
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "sawayad",
       "categoryId": "breakfast-casari",
       "sourceName": "Sawayad",
       "name": {
-        "ar": "سواياد",
+        "ar": "فطيرة",
         "so": "Sawayad",
         "en": "Sawayad"
       },
@@ -504,9 +514,10 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/sawayad.webp",
       "available": true,
-      "sortOrder": 15
+      "sortOrder": 15,
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "malawax",
@@ -528,10 +539,10 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/malawax.webp",
       "available": true,
       "sortOrder": 16,
-      "imageSource": null
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "canjeero",
@@ -553,9 +564,10 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/canjeero.webp",
       "available": true,
-      "sortOrder": 17
+      "sortOrder": 17,
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "sambuus-2-xabbo",
@@ -577,23 +589,24 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/sambuus-2-xabbo.webp",
       "available": true,
-      "sortOrder": 18
+      "sortOrder": 18,
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "buur-2-xabbo",
       "categoryId": "breakfast-casari",
       "sourceName": "Buur (2 xabbo)",
       "name": {
-        "ar": "Buur (قطعتان)",
+        "ar": "باخومري (قطعتان)",
         "so": "Buur (2 xabbo)",
-        "en": "Buur (2 pieces)"
+        "en": "Bakhumri (2 pieces)"
       },
       "description": {
-        "ar": "",
-        "so": "",
-        "en": ""
+        "ar": "قطعتان من الباخومري الذهبي المقلي.",
+        "so": "Laba xabbo oo buur ah.",
+        "en": "Two pieces of golden fried Bakhumri."
       },
       "pricing": {
         "type": "fixed",
@@ -601,14 +614,10 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/buur-2-xabbo.webp",
       "available": true,
       "sortOrder": 19,
-      "reviewNote": {
-        "ar": "المقصود بالاسم يحتاج تأكيداً.",
-        "so": "Magaca waxa loola jeedo dib ha loo xaqiijiyo.",
-        "en": "Meaning of the name needs confirmation."
-      }
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "ukun",
@@ -630,16 +639,17 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/ukun.webp",
       "available": true,
-      "sortOrder": 20
+      "sortOrder": 20,
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "macsoub",
       "categoryId": "breakfast-casari",
       "sourceName": "Macsoub",
       "name": {
-        "ar": "مكسوب",
+        "ar": "معصوب",
         "so": "Macsoub",
         "en": "Macsoub"
       },
@@ -654,16 +664,17 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/macsoub.webp",
       "available": true,
-      "sortOrder": 21
+      "sortOrder": 21,
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "macsoub-malaki",
       "categoryId": "breakfast-casari",
       "sourceName": "Macsoub Malaki",
       "name": {
-        "ar": "مكسوب ملكي",
+        "ar": "معصوب ملكي",
         "so": "Macsoub Malaki",
         "en": "Royal Macsoub"
       },
@@ -678,16 +689,17 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/macsoub-malaki.webp",
       "available": true,
-      "sortOrder": 22
+      "sortOrder": 22,
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "cudka-malawax-caano-macan",
       "categoryId": "breakfast-casari",
       "sourceName": "Cudka + Malawax + Caano Macan",
       "name": {
-        "ar": "قطع لحم + Malawax + Caano Macan",
+        "ar": "قطع لحم + ملوح + حليب مكثف",
         "so": "Cudka + Malawax + Caano Macan",
         "en": "Cudka + Malawax + Caano Macan"
       },
@@ -727,17 +739,17 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Chicken_Shawarma_Wrap_-_Lavash_2024-09-11.jpg/3024px-Chicken_Shawarma_Wrap_-_Lavash_2024-09-11.jpg",
+      "image": "./assets/images/menu/shawarma.webp",
       "available": true,
       "sortOrder": 24,
-      "imageSource": "shawarma-wrap"
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "shawarma-gumbala",
       "categoryId": "light-bites",
       "sourceName": "Shawarma Gumbala",
       "name": {
-        "ar": "شاورما جمبلة",
+        "ar": "شاورما قمبلة",
         "so": "Shawarma Gumbala",
         "en": "Shawarma Gumbala"
       },
@@ -752,9 +764,10 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/shawarma-gumbala.webp",
       "available": true,
-      "sortOrder": 25
+      "sortOrder": 25,
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "burger",
@@ -776,10 +789,10 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": "https://upload.wikimedia.org/wikipedia/commons/8/83/Burger.jpg",
+      "image": "./assets/images/menu/burger.webp",
       "available": true,
       "sortOrder": 26,
-      "imageSource": "burger"
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "burger-carabi",
@@ -791,9 +804,9 @@
         "en": "Arabic Burger"
       },
       "description": {
-        "ar": "",
-        "so": "",
-        "en": ""
+        "ar": "برغر داخل خبز دائري مضغوط بالسخان.",
+        "so": "Burger ku jira rooti wareegsan oo lagu cadaadiyey.",
+        "en": "Burger in a round bun pressed in a grill press."
       },
       "pricing": {
         "type": "fixed",
@@ -801,9 +814,10 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/burger-carabi.webp",
       "available": true,
-      "sortOrder": 27
+      "sortOrder": 27,
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "falafel",
@@ -825,11 +839,11 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": "https://upload.wikimedia.org/wikipedia/commons/5/54/Falafel_in_a_pita.jpg",
+      "image": "./assets/images/menu/falafel.webp",
       "available": true,
       "sortOrder": 28,
       "visualBrief": "Photograph falafel served inside a sandwich, with the filling visible. Do not show a separate plate of falafel balls.",
-      "imageSource": "falafel-in-pita"
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "falafel-ukun",
@@ -851,24 +865,25 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/falafel-ukun.webp",
       "available": true,
       "sortOrder": 29,
-      "visualBrief": "Photograph Falafel Ukun stuffed inside a flatbread/pie, clearly distinct from the regular Falafel sandwich. Do not show a separate plate."
+      "visualBrief": "Photograph Falafel Ukun stuffed inside a flatbread/pie, clearly distinct from the regular Falafel sandwich. Do not show a separate plate.",
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "chicken-shibisi",
       "categoryId": "light-bites",
       "sourceName": "Chicken Shibisi",
       "name": {
-        "ar": "Chicken Shibisi",
+        "ar": "بطاطس بالدجاج والصوصات",
         "so": "Chicken Shibisi",
-        "en": "Chicken Shibisi"
+        "en": "Chicken Fries with Sauces"
       },
       "description": {
-        "ar": "",
-        "so": "",
-        "en": ""
+        "ar": "بطاطس مقلية مع قطع دجاج صغيرة ومغرقة بالصوصات.",
+        "so": "Baradho shiilan, cad yar-yar oo digaag ah iyo suugo badan.",
+        "en": "French fries topped with small chicken pieces and drenched in sauces."
       },
       "pricing": {
         "type": "fixed",
@@ -876,23 +891,24 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/chicken-shibisi.webp",
       "available": true,
-      "sortOrder": 30
+      "sortOrder": 30,
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "shibisi",
       "categoryId": "light-bites",
       "sourceName": "Shibisi",
       "name": {
-        "ar": "Shibisi",
+        "ar": "بطاطس",
         "so": "Shibisi",
-        "en": "Shibisi"
+        "en": "French Fries"
       },
       "description": {
-        "ar": "",
-        "so": "",
-        "en": ""
+        "ar": "بطاطس مقلية.",
+        "so": "Baradho shiilan.",
+        "en": "French fries."
       },
       "pricing": {
         "type": "fixed",
@@ -900,9 +916,10 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/shibisi.webp",
       "available": true,
-      "sortOrder": 31
+      "sortOrder": 31,
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "sausage-sandwich",
@@ -924,17 +941,17 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Sausage_Sandwich.jpg",
+      "image": "./assets/images/menu/sausage-sandwich.webp",
       "available": true,
       "sortOrder": 32,
-      "imageSource": "sausage-sandwich"
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "sausage-sawayad",
       "categoryId": "light-bites",
       "sourceName": "Sausage Sawayad",
       "name": {
-        "ar": "سواياد بالسجق",
+        "ar": "فطيرة بالسجق",
         "so": "Sausage Sawayad",
         "en": "Sausage Sawayad"
       },
@@ -949,9 +966,10 @@
         "currency": "USD",
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/sausage-sawayad.webp",
       "available": true,
-      "sortOrder": 33
+      "sortOrder": 33,
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "cambe",
@@ -994,10 +1012,10 @@
         ],
         "needsConfirmation": false
       },
-      "image": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Glass_of_Mango_Juice.jpg",
+      "image": "./assets/images/menu/cambe.webp",
       "available": true,
       "sortOrder": 34,
-      "imageSource": "mango-juice"
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "qaaro",
@@ -1040,10 +1058,10 @@
         ],
         "needsConfirmation": false
       },
-      "image": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Watermelon_juice_in_a_glass.jpg",
+      "image": "./assets/images/menu/qaaro.webp",
       "available": true,
       "sortOrder": 35,
-      "imageSource": "watermelon-juice"
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "furalaato",
@@ -1086,10 +1104,10 @@
         ],
         "needsConfirmation": false
       },
-      "image": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Papaya_juice.JPG",
+      "image": "./assets/images/menu/furalaato.webp",
       "available": true,
       "sortOrder": 36,
-      "imageSource": "papaya-juice"
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "caano-moos",
@@ -1132,10 +1150,10 @@
         ],
         "needsConfirmation": false
       },
-      "image": "https://upload.wikimedia.org/wikipedia/commons/4/41/Banana_Milkshake.jpg",
+      "image": "./assets/images/menu/caano-moos.webp",
       "available": true,
       "sortOrder": 37,
-      "imageSource": "banana-milkshake"
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "caano-loos",
@@ -1178,9 +1196,10 @@
         ],
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/caano-loos.webp",
       "available": true,
-      "sortOrder": 38
+      "sortOrder": 38,
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "orange",
@@ -1223,10 +1242,10 @@
         ],
         "needsConfirmation": false
       },
-      "image": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Glass_of_Fresh_Orange_Juice.jpg",
+      "image": "./assets/images/menu/orange.webp",
       "available": true,
       "sortOrder": 39,
-      "imageSource": "orange-juice"
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "batiiq",
@@ -1269,10 +1288,10 @@
         ],
         "needsConfirmation": false
       },
-      "image": "https://upload.wikimedia.org/wikipedia/commons/5/56/Melon_Juice.jpg",
+      "image": "./assets/images/menu/batiiq.webp",
       "available": true,
       "sortOrder": 40,
-      "imageSource": "melon-juice"
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "cocktail",
@@ -1315,9 +1334,10 @@
         ],
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/cocktail.webp",
       "available": true,
-      "sortOrder": 41
+      "sortOrder": 41,
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "chocolate-cheek",
@@ -1360,10 +1380,10 @@
         ],
         "needsConfirmation": false
       },
-      "image": "https://upload.wikimedia.org/wikipedia/commons/1/11/Chocolate_milkshake.JPG",
+      "image": "./assets/images/menu/chocolate-cheek.webp",
       "available": true,
       "sortOrder": 42,
-      "imageSource": "chocolate-milkshake"
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "vanilla-cheek",
@@ -1406,9 +1426,10 @@
         ],
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/vanilla-cheek.webp",
       "available": true,
-      "sortOrder": 43
+      "sortOrder": 43,
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "cambe-cheek",
@@ -1451,9 +1472,10 @@
         ],
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/cambe-cheek.webp",
       "available": true,
-      "sortOrder": 44
+      "sortOrder": 44,
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "strawberry-cheek",
@@ -1496,10 +1518,10 @@
         ],
         "needsConfirmation": false
       },
-      "image": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Strawberry_milk_shake.jpg",
+      "image": "./assets/images/menu/strawberry-cheek.webp",
       "available": true,
       "sortOrder": 45,
-      "imageSource": "strawberry-milkshake"
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "qaaro-cheek",
@@ -1542,9 +1564,10 @@
         ],
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/qaaro-cheek.webp",
       "available": true,
-      "sortOrder": 46
+      "sortOrder": 46,
+      "imageSource": "ai-generated-illustrative"
     },
     {
       "id": "milk-cheek",
@@ -1587,9 +1610,10 @@
         ],
         "needsConfirmation": false
       },
-      "image": null,
+      "image": "./assets/images/menu/milk-cheek.webp",
       "available": true,
-      "sortOrder": 47
+      "sortOrder": 47,
+      "imageSource": "ai-generated-illustrative"
     }
   ],
   "promotions": {
@@ -1599,7 +1623,7 @@
       {
         "id": "offer-macsoub",
         "name": {
-          "ar": "مكسوب",
+          "ar": "معصوب",
           "so": "Macsoub",
           "en": "Macsoub"
         },
@@ -1614,25 +1638,25 @@
           "needsConfirmation": false
         },
         "description": {
-          "ar": "عرض مكسوب بالسعر الترويجي.",
+          "ar": "عرض معصوب بالسعر الترويجي.",
           "so": "Macsoub qiimo dalab gaar ah leh.",
           "en": "Macsoub at the promotional price."
         },
         "includes": [],
-        "image": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Yemeni_Masoob_1.jpg",
+        "image": "./assets/images/promotions/offer-macsoub.webp",
         "visualBrief": "Photorealistic serving of traditional Macsoub; distinct classic presentation; no unrelated ingredients; no text or prices embedded in image.",
         "imageAlt": {
-          "ar": "مكسوب",
+          "ar": "معصوب",
           "so": "Macsoub",
           "en": "Macsoub"
         },
         "imageFormat": "16:10",
-        "imageSource": "masoub-classic"
+        "imageSource": "ai-generated-illustrative"
       },
       {
         "id": "offer-macsoub-malaki",
         "name": {
-          "ar": "مكسوب ملكي",
+          "ar": "معصوب ملكي",
           "so": "Macsoub Malaki",
           "en": "Macsoub Malaki"
         },
@@ -1647,25 +1671,25 @@
           "needsConfirmation": false
         },
         "description": {
-          "ar": "عرض مكسوب ملكي بالسعر الترويجي.",
+          "ar": "عرض معصوب ملكي بالسعر الترويجي.",
           "so": "Macsoub Malaki qiimo dalab gaar ah leh.",
           "en": "Macsoub Malaki at the promotional price."
         },
         "includes": [],
-        "image": "https://upload.wikimedia.org/wikipedia/commons/3/31/Yemeni_Masoob_2.jpg",
+        "image": "./assets/images/promotions/offer-macsoub-malaki.webp",
         "visualBrief": "Photorealistic royal Macsoub, visually luxurious and clearly different from the classic Macsoub image; do not invent or add unapproved toppings.",
         "imageAlt": {
-          "ar": "مكسوب ملكي",
+          "ar": "معصوب ملكي",
           "so": "Macsoub Malaki",
           "en": "Macsoub Malaki"
         },
         "imageFormat": "16:10",
-        "imageSource": "masoub-malaki"
+        "imageSource": "ai-generated-illustrative"
       },
       {
         "id": "offer-cudka-malawax-caano-macan",
         "name": {
-          "ar": "Cudka + Malawax + Caano Macan",
+          "ar": "قطع لحم + ملوح + حليب مكثف",
           "so": "Cudka + Malawax + Caano Macan",
           "en": "Cudka + Malawax + Caano Macan"
         },
@@ -1691,7 +1715,7 @@
             "en": "Small diced meat pieces, not minced meat."
           },
           {
-            "ar": "Malawax طري ومرن.",
+            "ar": "ملوح طري ومرن.",
             "so": "Malawax jilicsan oo dabacsan.",
             "en": "Soft, pliable Malawax."
           },
@@ -1701,20 +1725,20 @@
             "en": "Condensed milk in a separate small bowl beside the meal."
           }
         ],
-        "image": null,
+        "image": "./assets/images/promotions/offer-cudka-malawax-caano-macan.webp",
         "visualBrief": "One complete plated meal only: small diced meat pieces (not minced), soft flexible Malawax (not crispy), plus condensed milk in a separate small bowl beside the meal. Keep all components clearly distinguishable; do not swap or mix ingredients.",
         "imageAlt": {
-          "ar": "Cudka + Malawax + Caano Macan",
+          "ar": "قطع لحم + ملوح + حليب مكثف",
           "so": "Cudka + Malawax + Caano Macan",
           "en": "Cudka + Malawax + Caano Macan"
         },
         "imageFormat": "16:10",
-        "imageSource": null
+        "imageSource": "ai-generated-illustrative"
       },
       {
         "id": "offer-sausage-sawayad",
         "name": {
-          "ar": "سواياد بالسجق",
+          "ar": "فطيرة بالسجق",
           "so": "Sausage Sawayad",
           "en": "Sausage Sawayad"
         },
@@ -1725,13 +1749,13 @@
           "needsConfirmation": false
         },
         "description": {
-          "ar": "فطيرة Sawayad محشوة بالسجق مع بطاطس مقلية وعصير طبيعي.",
+          "ar": "فطيرة محشوة بالسجق مع بطاطس مقلية وعصير طبيعي.",
           "so": "Sawayad sausage lagu buuxiyey, baradho shiilan iyo casiir dabiici ah.",
           "en": "Sawayad flatbread filled with sausage, served with fries and natural juice."
         },
         "includes": [
           {
-            "ar": "فطيرة Sawayad محشوة بالسجق.",
+            "ar": "فطيرة محشوة بالسجق.",
             "so": "Sawayad sausage lagu buuxiyey.",
             "en": "Sawayad flatbread stuffed with sausage."
           },
@@ -1746,15 +1770,15 @@
             "en": "Natural juice."
           }
         ],
-        "image": null,
+        "image": "./assets/images/promotions/offer-sausage-sawayad.webp",
         "visualBrief": "Clearly show a folded/rolled Sawayad flatbread with sausage filling visible; it must read as Sawayad flatbread, not a standard sandwich. Include a side of French fries and a glass of natural juice.",
         "imageAlt": {
-          "ar": "سواياد بالسجق",
+          "ar": "فطيرة بالسجق",
           "so": "Sausage Sawayad",
           "en": "Sausage Sawayad"
         },
         "imageFormat": "16:10",
-        "imageSource": null
+        "imageSource": "ai-generated-illustrative"
       },
       {
         "id": "offer-falafel",
@@ -1786,7 +1810,7 @@
             "en": "Natural juice."
           }
         ],
-        "image": "https://upload.wikimedia.org/wikipedia/commons/5/54/Falafel_in_a_pita.jpg",
+        "image": "./assets/images/promotions/offer-falafel.webp",
         "visualBrief": "Show falafel filling inside a cut-open flatbread/pie so the filling is visible. Do not show a separate plate or loose falafel balls. Include a glass of natural juice.",
         "imageAlt": {
           "ar": "فلافل",
@@ -1794,7 +1818,7 @@
           "en": "Falafel"
         },
         "imageFormat": "16:10",
-        "imageSource": "falafel-in-pita",
+        "imageSource": "ai-generated-illustrative",
         "imageGallery": [
           {
             "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Watermelon_juice_in_a_glass.jpg",

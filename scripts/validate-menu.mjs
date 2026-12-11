@@ -45,7 +45,7 @@ assert.equal(data.items.length, 47, "Menu V2 must contain the 47 supplied produc
 const categoryIds = new Set(data.categories.map((category) => category.id));
 assert.equal(categoryIds.size, data.categories.length, "Category IDs must be unique");
 
-const reviewHeldIds = new Set(["buur-2-xabbo", "burger-carabi", "chicken-shibisi", "shibisi"]);
+const reviewHeldIds = new Set();
 const itemIds = new Set();
 const seenItemImages = new Set();
 const seenLocalFiles = new Set();
@@ -200,4 +200,4 @@ const allSource = [read("index.html"), app, read("assets/css/style.css")].join("
 assert.doesNotMatch(allSource, /firebase|firestore|axios|fetch\(['"]https?:|XMLHttpRequest/i, "No external backend or network API integrations allowed");
 assert.doesNotMatch(allSource, /checkout|shopping cart|place order|table number|payment gateway/i, "Ordering and payment functions are prohibited");
 
-console.log(`PASS: ${data.categories.length} categories, ${data.items.length} menu items (${localMenuImageCount} local WebP, ${remoteMenuImageCount} Wikimedia, ${nullMenuImageCount} unlinked incl. ${reviewHeldIds.size} held for review), ${promotions.items.length} offers (enabled=${promotions.enabled}), owner-confirmed prices, 3 languages, local data only.`);
+console.log(`PASS: ${data.categories.length} categories, ${data.items.length} menu items (${localMenuImageCount} local WebP, ${remoteMenuImageCount} Wikimedia, ${nullMenuImageCount} unlinked), ${promotions.items.length} offers (enabled=${promotions.enabled}), owner-confirmed prices, 3 languages, local data only.`);
