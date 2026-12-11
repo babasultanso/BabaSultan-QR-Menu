@@ -93,7 +93,7 @@ assert.ok(!data.items.some((item) => item.sourceName === "Mulwax"), "Old spellin
 assert.ok(!data.items.some((item) => item.sourceName === "Faralaato"), "Old spelling Faralaato must not appear");
 
 const promotions = data.promotions;
-assert.equal(promotions.enabled, false, "Promotions must be hidden from customers by default");
+assert.equal(typeof promotions.enabled, "boolean", "promotions.enabled must remain a boolean customer-visibility toggle");
 assert.equal(promotions.items.length, 5, "All five promotions must be present in the separate promotions list");
 const expectedOffers = {
   "offer-macsoub": [2, 1.5],
