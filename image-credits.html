@@ -1,6 +1,58 @@
 <!doctype html>
-<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Baba Sultan — Image Credits</title><link rel="stylesheet" href="./assets/css/style.css"></head>
-<body><main class="credits-page"><header class="section-heading"><h1>Baba Sultan — Image Credits</h1><a href="./index.html">Back to menu</a></header><p>Some menu pictures are illustrative online reference images, not photographs of Baba Sultan meals. Each image remains under its source licence.</p><div id="credits"></div><script>
-const rows = [{"name": "somali-rice-chicken", "author": "Naimaisse", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:SOMALI_FAVORITE_MAIN_FOOD.jpg"}, {"name": "masoub-classic", "author": "AhmadElq", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Yemeni_Masoob_1.jpg"}, {"name": "masoub-malaki", "author": "AhmadElq", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Yemeni_Masoob_2.jpg"}, {"name": "falafel-in-pita", "author": "Israel_photo_gallery (photo by Dana Friedlander for the Israeli Ministry of Tourism)", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/", "page": "https://commons.wikimedia.org/wiki/File:Falafel_in_a_pita.jpg"}, {"name": "shawarma-wrap", "author": "Andy Li", "license": "CC0 1.0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "page": "https://commons.wikimedia.org/wiki/File:Chicken_Shawarma_Wrap_-_Lavash_2024-09-11.jpg"}, {"name": "burger", "author": "Minaxibose1992", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Burger.jpg"}, {"name": "sausage-sandwich", "author": "LoopZilla", "license": "CC BY-SA 1.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/1.0/", "page": "https://commons.wikimedia.org/wiki/File:Sausage_Sandwich.jpg"}, {"name": "mango-juice", "author": "Lisa Pinehill", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/", "page": "https://commons.wikimedia.org/wiki/File:Glass_of_Mango_Juice.jpg"}, {"name": "watermelon-juice", "author": "Susan Slater", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Watermelon_juice_in_a_glass.jpg"}, {"name": "melon-juice", "author": "Mervat", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Melon_Juice.jpg"}, {"name": "papaya-juice", "author": "Midori", "license": "CC BY 3.0", "licenseUrl": "https://creativecommons.org/licenses/by/3.0/", "page": "https://commons.wikimedia.org/wiki/File:Papaya_juice.JPG"}, {"name": "banana-milkshake", "author": "Deepak Official Id", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Banana_Milkshake.jpg"}, {"name": "orange-juice", "author": "Rebeloasisx", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Glass_of_Fresh_Orange_Juice.jpg"}, {"name": "strawberry-milkshake", "author": "Renee Comet (National Cancer Institute)", "license": "Public domain", "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/", "page": "https://commons.wikimedia.org/wiki/File:Strawberry_milk_shake.jpg"}, {"name": "chocolate-milkshake", "author": "D.W. Fisher-Freberg", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/", "page": "https://commons.wikimedia.org/wiki/File:Chocolate_milkshake.JPG"}];
-document.getElementById('credits').innerHTML=rows.map(x=>`<article class="credit-row"><h2>${x.name}</h2><p>Author: ${x.author} · Licence: <a href="${x.licenseUrl}" rel="noopener">${x.license}</a></p><a href="${x.page}" rel="noopener">Source file page</a></article>`).join('');
-</script></main></body></html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b32">
+  <meta name="description" content="Image sources and licences used in the Baba Sultan menu.">
+  <title>Baba Sultan | Image Credits</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/brand-refresh.css">
+</head>
+<body>
+  <a class="skip-link" href="#credits-main">Skip to image credits</a>
+  <header class="site-header">
+    <a class="brand" href="./index.html" aria-label="Baba Sultan — Menu home">
+      <img class="brand-logo" src="./assets/images/baba-sultan-logo.webp" alt="Baba Sultan gold calligraphy logo" width="220" height="165">
+      <span class="brand-tagline">Dhadhan badan hal meel.</span>
+    </a>
+    <div class="header-tools"><a class="back-to-menu" href="./index.html">Back to menu</a></div>
+  </header>
+  <main id="credits-main" class="credits-page">
+    <section class="credits-hero" aria-labelledby="credits-title">
+      <p class="credits-kicker">BABA SULTAN · TRANSPARENCY</p>
+      <h1 id="credits-title">Image credits</h1>
+      <p>Some menu pictures are illustrative online reference images, not photographs of Baba Sultan meals. Each image remains under its listed source licence.</p>
+    </section>
+    <section class="credits-panel" aria-label="Image attribution list">
+      <div class="credits-panel-heading">
+        <h2>Image sources and licences</h2>
+        <span class="credits-count" id="credits-count"></span>
+      </div>
+      <div id="credits" class="credit-list"></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-brand">BABA SULTAN</div>
+    <p>Thank you for visiting.</p>
+    <p class="footer-small"><a href="./index.html">Return to the menu</a></p>
+    <p class="footer-small">© <span id="current-year"></span> Baba Sultan</p>
+  </footer>
+  <script>
+    const rows = [{"name": "somali-rice-chicken", "author": "Naimaisse", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:SOMALI_FAVORITE_MAIN_FOOD.jpg"}, {"name": "masoub-classic", "author": "AhmadElq", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Yemeni_Masoob_1.jpg"}, {"name": "masoub-malaki", "author": "AhmadElq", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Yemeni_Masoob_2.jpg"}, {"name": "falafel-in-pita", "author": "Israel_photo_gallery (photo by Dana Friedlander for the Israeli Ministry of Tourism)", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/", "page": "https://commons.wikimedia.org/wiki/File:Falafel_in_a_pita.jpg"}, {"name": "shawarma-wrap", "author": "Andy Li", "license": "CC0 1.0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "page": "https://commons.wikimedia.org/wiki/File:Chicken_Shawarma_Wrap_-_Lavash_2024-09-11.jpg"}, {"name": "burger", "author": "Minaxibose1992", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Burger.jpg"}, {"name": "sausage-sandwich", "author": "LoopZilla", "license": "CC BY-SA 1.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/1.0/", "page": "https://commons.wikimedia.org/wiki/File:Sausage_Sandwich.jpg"}, {"name": "mango-juice", "author": "Lisa Pinehill", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/", "page": "https://commons.wikimedia.org/wiki/File:Glass_of_Mango_Juice.jpg"}, {"name": "watermelon-juice", "author": "Susan Slater", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Watermelon_juice_in_a_glass.jpg"}, {"name": "melon-juice", "author": "Mervat", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Melon_Juice.jpg"}, {"name": "papaya-juice", "author": "Midori", "license": "CC BY 3.0", "licenseUrl": "https://creativecommons.org/licenses/by/3.0/", "page": "https://commons.wikimedia.org/wiki/File:Papaya_juice.JPG"}, {"name": "banana-milkshake", "author": "Deepak Official Id", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Banana_Milkshake.jpg"}, {"name": "orange-juice", "author": "Rebeloasisx", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Glass_of_Fresh_Orange_Juice.jpg"}, {"name": "strawberry-milkshake", "author": "Renee Comet (National Cancer Institute)", "license": "Public domain", "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/", "page": "https://commons.wikimedia.org/wiki/File:Strawberry_milk_shake.jpg"}, {"name": "chocolate-milkshake", "author": "D.W. Fisher-Freberg", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/", "page": "https://commons.wikimedia.org/wiki/File:Chocolate_milkshake.JPG"}];
+    const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[char]));
+    document.getElementById('credits').innerHTML = rows.map((item) =>
+      '<article class="credit-row">' +
+      '<h3>' + escapeHtml(item.name) + '</h3>' +
+      '<p><span>Author</span> ' + escapeHtml(item.author) + '</p>' +
+      '<p><span>Licence</span> <a href="' + escapeHtml(item.licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.license) + '</a></p>' +
+      '<a class="source-link" href="' + escapeHtml(item.page) + '" target="_blank" rel="noopener noreferrer">View source file page <span aria-hidden="true">↗</span></a>' +
+      '</article>'
+    ).join('');
+    document.getElementById('credits-count').textContent = rows.length + ' images';
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

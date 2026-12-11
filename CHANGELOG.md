@@ -26,3 +26,10 @@
 - Added a visible `Illustrative image` label so stock photos are not mistaken for restaurant photography.
 - Kept Cudka combo and Sausage Sawayad offer photos blank because a suitable exact-match image was not found.
 - Promotions remain disabled by default.
+
+
+## 2026-12-10 — Owner-controlled promotion visibility
+
+- Documented the single `promotions.enabled` switch for publishing or hiding all current promotions.
+- Verified disabled promotions do not appear in customer navigation or menu content.
+- Added an Arabic owner guide; promotion records remain stored separately and unchanged.

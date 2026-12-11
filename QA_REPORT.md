@@ -40,3 +40,12 @@ This is a locally prepared project package. Do not treat it as deployed until th
 - تم فحص صياغة `app.js` وملف التحقق، وصحة JSON (6 أقسام، 47 صنفاً، 5 عروض مخفية).
 - تحقق HTTP محلي ببايثون من استجابة index.html وmenu-data.json وstyle.css وapp.js: 200 OK.
 - ملاحظة: لم يُنفذ PowerShell launcher داخل Windows في بيئة البناء هذه؛ يفترض اختباره على جهاز Windows عند أول تشغيل.
+
+
+## Promotion visibility control
+
+- `renderMenu()` checks `data.promotions?.enabled === true` before adding the offers navigation link or promotional section.
+- With `enabled: false`, customers receive neither the promotions section nor its navigation link.
+- With `enabled: true`, existing promotion records render in the menu without copying or moving them.
+- Added `PROMOTIONS-CONTROL-AR.md` with the owner's exact show/hide steps.
+- The flag is changed by a repository editor and deployed through GitHub Pages; no public-facing admin toggle was added.
