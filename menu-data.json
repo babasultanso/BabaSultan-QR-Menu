@@ -1634,7 +1634,7 @@
         "regularPrice": {
           "amount": 4.0,
           "currency": "USD",
-          "needsConfirmation": false
+          "needsConfirmation": true
         },
         "offerPrice": {
           "amount": 3.0,
