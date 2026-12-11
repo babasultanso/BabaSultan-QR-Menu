@@ -1588,7 +1588,7 @@
     }
   ],
   "promotions": {
-    "enabled": false,
+    "enabled": true,
     "activationNote": "Set enabled=true to publish the promotions section. Keep false to hide every promotion from customers.",
     "items": [
       {
@@ -1601,12 +1601,12 @@
         "regularPrice": {
           "amount": 2.0,
           "currency": "USD",
-          "needsConfirmation": false
+          "needsConfirmation": true
         },
         "offerPrice": {
           "amount": 1.5,
           "currency": "USD",
-          "needsConfirmation": false
+          "needsConfirmation": true
         },
         "description": {
           "ar": "عرض مكسوب بالسعر الترويجي.",
@@ -1639,7 +1639,7 @@
         "offerPrice": {
           "amount": 3.0,
           "currency": "USD",
-          "needsConfirmation": false
+          "needsConfirmation": true
         },
         "description": {
           "ar": "عرض مكسوب ملكي بالسعر الترويجي.",
