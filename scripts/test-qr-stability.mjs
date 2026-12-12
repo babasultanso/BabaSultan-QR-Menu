@@ -44,6 +44,7 @@ function renderMenuAtOfficialUrl(menuObj) {
   dom.window.__BABA_SULTAN_TEST__ = true;
   const ctrl = createMenuController(dom.window.document, dom.window);
   ctrl.loadDataObject(menuObj);
+  ctrl.setLanguage("en");
   return { dom, doc: dom.window.document, ctrl };
 }
 
@@ -62,10 +63,7 @@ try {
         const bariis = m.items.find((i) => i.id === "bariis");
         bariis.name.en = "Spiced Basmati Rice";
       },
-      ({ doc, ctrl }) => {
-        ctrl.setLanguage("en");
-        assert.match(doc.querySelector("[data-item-id='bariis']").textContent, /Spiced Basmati Rice/);
-      }
+      (doc) => assert.match(doc.querySelector("[data-item-id='bariis']").textContent, /Spiced Basmati Rice/)
     ],
     [
       "Case A.2: Changing an item price does NOT alter QR",
