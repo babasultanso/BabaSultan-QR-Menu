@@ -14,8 +14,8 @@
     <div class="qr-print-stack">
       <div class="qr-print-actions">
         <button type="button" class="qr-action-btn" id="print-qr-btn">Print QR Card / طباعة</button>
-        <a class="qr-action-link" href="./assets/qr/baba-sultan-qr.svg" download="baba-sultan-qr.svg">Download SVG</a>
-        <a class="qr-action-link" href="./assets/qr/baba-sultan-qr.png" download="baba-sultan-qr.png">Download PNG</a>
+        <a class="qr-action-link" id="download-svg-link" href="./assets/qr/baba-sultan-qr.svg" download="baba-sultan-qr.svg">Download SVG</a>
+        <a class="qr-action-link" id="download-png-link" href="./assets/qr/baba-sultan-qr.png" download="baba-sultan-qr.png">Download PNG</a>
         <a class="qr-action-link" href="./index.html">Back to Menu</a>
       </div>
 
@@ -27,6 +27,7 @@
         <div class="qr-code-frame">
           <img
             class="qr-code-img"
+            id="qr-code-img"
             src="./assets/qr/baba-sultan-qr.svg"
             alt="QR code linking to https://babasultanso.github.io/BabaSultan-QR-Menu/"
             width="320"
@@ -34,7 +35,7 @@
           >
         </div>
 
-        <p class="qr-print-url">https://babasultanso.github.io/BabaSultan-QR-Menu/</p>
+        <p class="qr-print-url" id="qr-print-url">https://babasultanso.github.io/BabaSultan-QR-Menu/</p>
         <p class="qr-print-contact" id="qr-whatsapp-line">WhatsApp Orders</p>
       </article>
     </div>
@@ -47,6 +48,24 @@
     if (printBtn) {
       printBtn.addEventListener("click", () => window.print());
     }
+
+    fetch("./site-config.json", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((cfg) => {
+        if (!cfg || !cfg.siteUrl) return;
+        const urlEl = document.getElementById("qr-print-url");
+        if (urlEl) urlEl.textContent = cfg.siteUrl;
+        const qrImg = document.getElementById("qr-code-img");
+        if (qrImg) {
+          if (cfg.qr?.svgPath) qrImg.setAttribute("src", cfg.qr.svgPath);
+          qrImg.setAttribute("alt", `QR code linking to ${cfg.siteUrl}`);
+        }
+        const svgLink = document.getElementById("download-svg-link");
+        if (svgLink && cfg.qr?.svgPath) svgLink.setAttribute("href", cfg.qr.svgPath);
+        const pngLink = document.getElementById("download-png-link");
+        if (pngLink && cfg.qr?.pngPath) pngLink.setAttribute("href", cfg.qr.pngPath);
+      })
+      .catch(() => {});
 
     fetch("./menu-data.json", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))

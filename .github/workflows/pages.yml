@@ -3,6 +3,8 @@ name: Deploy Baba Sultan QR Menu
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -13,7 +15,50 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  validate-and-deploy:
+  quality-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "npm"
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Lint JavaScript modules
+        run: npm run lint
+
+      - name: Validate menu data, assets, and standalone boundaries
+        run: node scripts/validate-menu.mjs
+
+      - name: Run Phase 2.1 & Phase 2.2 QR stability tests
+        run: npm test
+
+      - name: Verify QR codes against central site-config.json
+        run: npm run verify:qr
+
+      - name: Build static site and verify packaged files/images
+        run: npm run build
+
+      - name: Upload site artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: quality-gates
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -26,24 +71,28 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Set up Node.js 20
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: "npm"
 
-      - name: Validate menu data and standalone constraints
-        run: node scripts/validate-menu.mjs
+      - name: Install dependencies for post-deploy health check
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --no-audit --no-fund
+          fi
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
 
-      - name: Upload site artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
-
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Run post-deploy live Health Check
+        run: node scripts/health-check.mjs --strict-phase22

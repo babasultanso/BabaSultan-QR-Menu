@@ -1,0 +1,13 @@
+{
+  "siteName": "Baba Sultan QR Menu",
+  "siteUrl": "https://babasultanso.github.io/BabaSultan-QR-Menu/",
+  "qr": {
+    "svgPath": "./assets/qr/baba-sultan-qr.svg",
+    "pngPath": "./assets/qr/baba-sultan-qr.png",
+    "errorCorrectionLevel": "Q",
+    "margin": 4,
+    "pngWidth": 1200,
+    "foreground": "#000000",
+    "background": "#ffffff"
+  }
+}

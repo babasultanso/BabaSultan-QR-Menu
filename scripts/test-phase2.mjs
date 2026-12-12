@@ -30,7 +30,8 @@ import { createMenuController, UI_TEXT } from "../assets/js/app.js";
 const root = process.cwd();
 const read = (rel) => readFileSync(resolve(root, rel), "utf8");
 const baseData = JSON.parse(read("menu-data.json"));
-const OFFICIAL_URL = "https://babasultanso.github.io/BabaSultan-QR-Menu/";
+const siteConfig = JSON.parse(read("site-config.json"));
+const OFFICIAL_URL = siteConfig.siteUrl;
 
 let passed = 0;
 function test(name, fn) {
@@ -196,7 +197,7 @@ test("UI_TEXT parity across SO, AR, and EN with zero English leaks in ordering l
 // 6. Full jsdom DOM Integration: Languages, RTL/LTR, Search, Modal, Drawer, Promotions Toggle
 function createDomEnvironment() {
   const html = read("index.html");
-  const dom = new JSDOM(html, { url: "https://babasultanso.github.io/BabaSultan-QR-Menu/" });
+  const dom = new JSDOM(html, { url: OFFICIAL_URL });
   dom.window.__BABA_SULTAN_TEST__ = true;
   globalThis.window = dom.window;
   globalThis.document = dom.window.document;

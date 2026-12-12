@@ -6,9 +6,12 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "test": "node scripts/test-phase2.mjs",
-    "build": "node scripts/validate-menu.mjs && node scripts/test-phase2.mjs && node --check assets/js/order-utils.js && node --check assets/js/app.js && node --check server.js",
-    "lint": "node --check server.js && node --check assets/js/order-utils.js && node --check assets/js/app.js && node --check scripts/generate-qr.mjs && node --check scripts/test-phase2.mjs"
+    "lint": "node --check server.js && node --check assets/js/order-utils.js && node --check assets/js/app.js && node --check scripts/generate-qr.mjs && node --check scripts/verify-qr.mjs && node --check scripts/validate-menu.mjs && node --check scripts/test-phase2.mjs && node --check scripts/test-qr-stability.mjs && node --check scripts/health-check.mjs && node --check scripts/build-site.mjs",
+    "validate": "node scripts/validate-menu.mjs",
+    "verify:qr": "node scripts/verify-qr.mjs",
+    "test": "node scripts/test-phase2.mjs && node scripts/test-qr-stability.mjs",
+    "build": "node scripts/build-site.mjs",
+    "health-check": "node scripts/health-check.mjs"
   },
   "dependencies": {
     "express": "^5.3.0"

@@ -276,6 +276,7 @@ assert.match(falafelOffer.visualBrief, /Do not show a separate plate or loose fa
 const requiredFiles = [
   "index.html",
   "qr-print.html",
+  "site-config.json",
   "assets/js/app.js",
   "assets/js/order-utils.js",
   "assets/css/style.css",
@@ -287,6 +288,16 @@ for (const path of requiredFiles) {
   assert.ok(existsSync(resolve(root, path)), `Missing required file: ${path}`);
 }
 
+const siteConfig = JSON.parse(read("site-config.json"));
+assert.ok(typeof siteConfig.siteUrl === "string" && /^https:\/\/.+/.test(siteConfig.siteUrl), "site-config.json must define valid https:// siteUrl");
+assert.doesNotMatch(siteConfig.siteUrl, /menu-data\.json|[?&](v|ver|version|updated|item)=/i, "siteUrl must remain independent from menu-data.json");
+assert.equal(siteConfig.qr?.svgPath, "./assets/qr/baba-sultan-qr.svg", "QR SVG path must stay stable for print card");
+assert.equal(siteConfig.qr?.pngPath, "./assets/qr/baba-sultan-qr.png", "QR PNG path must stay stable for print card");
+assert.ok(["Q", "H"].includes(siteConfig.qr?.errorCorrectionLevel), "QR errorCorrectionLevel must be Q or H");
+assert.ok(Number(siteConfig.qr?.margin) >= 4, "QR Quiet Zone margin must be >= 4");
+assert.ok(Number(siteConfig.qr?.pngWidth) >= 1200, "QR PNG width must be >= 1200px");
+assert.doesNotMatch(JSON.stringify(siteConfig), /0618717152|252618717152|0614891115/, "Do not duplicate WhatsApp number inside site-config.json");
+
 const app = read("assets/js/app.js");
 const orderUtils = read("assets/js/order-utils.js");
 const indexHtml = read("index.html");
@@ -295,6 +306,8 @@ const styleCss = read("assets/css/style.css");
 const brandCss = read("assets/css/brand-refresh.css");
 const qrSvg = read("assets/qr/baba-sultan-qr.svg");
 
+assert.match(qrPrintHtml, /fetch\("\.\/site-config\.json"/, "qr-print.html must load central siteUrl from site-config.json");
+assert.ok(qrPrintHtml.includes(siteConfig.siteUrl), "qr-print.html fallback display must match site-config.json");
 assert.match(app, /fetch\("\.\/menu-data\.json"/, "Only the local menu JSON should be fetched");
 assert.match(app, /data\.promotions\?\.enabled === true/, "Offers must render only when manually enabled");
 assert.doesNotMatch(app, /localizedText\(item\.reviewNote|localizedText\(category\.reviewNote/, "Internal review notes must not be shown to customers");
@@ -331,6 +344,10 @@ for (const [fileName, source] of Object.entries(frontEndFiles)) {
   );
 }
 
+for (const jsFile of ["assets/js/app.js", "assets/js/order-utils.js"]) {
+  assert.ok(!read(jsFile).includes(siteConfig.siteUrl), `${jsFile} must not hardcode siteUrl`);
+}
+
 console.log(
-  `PASS: ${data.categories.length} categories, ${data.items.length} menu items (${localMenuImageCount} local WebP, ${remoteMenuImageCount} Wikimedia, ${nullMenuImageCount} unlinked), ${promotions.items.length} offers (enabled=${promotions.enabled}), centralized WhatsApp (${contact.whatsappDisplay}), QR assets verified.`
+  `PASS: ${data.categories.length} categories, ${data.items.length} menu items (${localMenuImageCount} local WebP, ${remoteMenuImageCount} Wikimedia, ${nullMenuImageCount} unlinked), ${promotions.items.length} offers (enabled=${promotions.enabled}), centralized WhatsApp (${contact.whatsappDisplay}), central siteUrl (${siteConfig.siteUrl}), QR assets verified.`
 );
