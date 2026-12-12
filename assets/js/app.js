@@ -3,7 +3,7 @@ const UI_TEXT = {
     skip: "U gudub liiska cuntada", tagline: "Dhadhan badan hal meel.", welcome: "Ku Soo Dhawoow",
     menuTitle: "Liiska Cuntada", heroCopy: "Cunto iyo cabitaannada Baba Sultan.",
     priceAlert: "Qiimayaasha menu-ga waa la xaqiijiyey.", loading: "Liiska cuntada ayaa la soo gelinayaa…",
-    translationNote: "Magacyada asalka ah ee Soomaaliga waa la ilaaliyey.",
+    translationNote: "Magacyada asalka ah ee Soomaaliga, tarjumaadaha, iyo qiimayaasha waa la xaqiijiyey.",
     photoNote: "Sawirradu waa tusaalooyin AI ah; ma aha sawirro dhab ah oo cuntooyinka Baba Sultan.",
     footerText: "Mahadsanid booqashadaada.", itemCount: "shay", pricePending: "Qiimaha wali lama xaqiijin",
     confirmation: "Qiime sugaya xaqiijin", photoPlaceholder: "Sawir sax ah ayaa halkan lagu dari doonaa", illustrative: "Sawir tusaale ah",
@@ -11,33 +11,36 @@ const UI_TEXT = {
     loadError: "Liiska lama soo gelin. Hubi in dhammaan faylasha mashruucu ku jiraan hal gal.",
     fileMode: "Waxaad furtay HTML si toos ah. Xir boggan, kadib laba jeer guji START-MENU.bat.",
     offersTitle: "Dalabyada Gaarka ah", regularPrice: "Qiimaha caadiga ah", offerPrice: "Qiimaha dalabka",
-    offerIncluded: "Waxa ku jira", noImage: "Sawir dhab ah ayaa lagu dari doonaa"
+    offerIncluded: "Waxa ku jira", noImage: "Sawir dhab ah ayaa lagu dari doonaa",
+    whatsappCta: "Dalbo WhatsApp · 0618717152", whatsappFab: "Dalabka WhatsApp", whatsappFooter: "Dalabyada WhatsApp: 0618717152"
   },
   ar: {
     skip: "انتقل إلى قائمة الطعام", tagline: "نكهة مميزة في مكان واحد.", welcome: "أهلاً وسهلاً",
     menuTitle: "قائمة الطعام", heroCopy: "أطعمة ومشروبات بابا سلطان.",
     priceAlert: "تم اعتماد أسعار قائمة الطعام.", loading: "يتم تحميل قائمة الطعام…",
-    translationNote: "تم الحفاظ على أسماء الأصناف الأصلية بالصومالية.",
+    translationNote: "تم اعتماد جميع الأصناف واللغات والأسعار من إدارة بابا سلطان.",
     photoNote: "الصور المعروضة توضيحية مولّدة بالذكاء الاصطناعي، وليست صوراً فعلية لأطباق بابا سلطان.", footerText: "شكراً لزيارتكم.", itemCount: "صنف", pricePending: "السعر لم يُعتمد بعد",
     confirmation: "السعر بانتظار التأكيد", photoPlaceholder: "ستُضاف صورة مناسبة لاحقاً", illustrative: "صورة توضيحية",
     spellingReview: "يرجى مراجعة الاسم", unavailable: "غير متوفر حالياً", small: "صغير", large: "كبير",
     loadError: "تعذر تحميل القائمة. تأكد من وجود جميع ملفات المشروع داخل مجلد واحد.",
     fileMode: "تم فتح HTML مباشرة. أغلق الصفحة ثم انقر مرتين على START-MENU.bat لتشغيل الموقع.",
     offersTitle: "العروض الخاصة", regularPrice: "السعر العادي", offerPrice: "سعر العرض",
-    offerIncluded: "محتويات العرض", noImage: "ستُضاف الصورة الفعلية لاحقاً"
+    offerIncluded: "محتويات العرض", noImage: "ستُضاف الصورة الفعلية لاحقاً",
+    whatsappCta: "اطلب عبر واتساب · 0618717152", whatsappFab: "طلبات واتساب", whatsappFooter: "للطلب عبر واتساب: 0618717152"
   },
   en: {
     skip: "Skip to menu", tagline: "Great taste, all in one place.", welcome: "Welcome",
     menuTitle: "Our Menu", heroCopy: "Food and drinks at Baba Sultan.",
     priceAlert: "Menu prices have been confirmed.", loading: "Loading the menu…",
-    translationNote: "Original Somali item names have been preserved.",
+    translationNote: "All menu items, translations, and prices have been confirmed.",
     photoNote: "These are AI-generated illustrative images, not actual photographs of Baba Sultan meals.", footerText: "Thank you for visiting.", itemCount: "items", pricePending: "Price not confirmed yet",
     confirmation: "Price pending confirmation", photoPlaceholder: "A suitable photo will be added here", illustrative: "Illustrative image",
     spellingReview: "Please review the name", unavailable: "Currently unavailable", small: "Small", large: "Large",
     loadError: "The menu could not be loaded. Make sure all project files are in the same folder.",
     fileMode: "You opened the HTML file directly. Close this tab, then double-click START-MENU.bat.",
     offersTitle: "Special Offers", regularPrice: "Regular price", offerPrice: "Offer price",
-    offerIncluded: "Offer includes", noImage: "Actual photo will be added later"
+    offerIncluded: "Offer includes", noImage: "Actual photo will be added later",
+    whatsappCta: "Order via WhatsApp · 0618717152", whatsappFab: "WhatsApp Orders", whatsappFooter: "WhatsApp Orders: 0618717152"
   }
 };
 

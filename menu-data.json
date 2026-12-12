@@ -37,11 +37,11 @@
       "No customer-facing offer appears until promotions.enabled is deliberately changed to true.",
       "Batiiq is confirmed by the owner as a type of melon; Arabic display name is شمام and English display name is Melon. The Somali source name Batiiq is preserved.",
       "All 47 menu items and 5 promotional offers have been clarified by the owner and paired with distinct local WebP illustrations.",
-      "All 47 menu items and 5 promotional offers have distinct local AI-generated illustrative WebP primary images. The Falafel promotion gallery additionally uses one Wikimedia Commons juice reference image; no image represents actual Baba Sultan food photography."
+      "All 47 menu items, 5 promotional offers, and the falafel offer juice gallery image use distinct local AI-generated illustrative WebP assets; no online Wikimedia URLs remain and no image represents actual Baba Sultan food photography."
     ],
-    "illustrativeOnlineImagesAvailable": true,
+    "illustrativeOnlineImagesAvailable": false,
     "illustrativeGeneratedImagesAvailable": true,
-    "imageStatus": "All 47 menu items and 5 promotional offers use distinct local AI-generated illustrative WebP images for their primary pictures. The Falafel promotion gallery also includes one supplementary Wikimedia Commons juice reference image. None of the images are photographs of actual Baba Sultan meals."
+    "imageStatus": "All 47 menu items, 5 promotional offers, and gallery assets use distinct local AI-generated illustrative WebP images. None of the images are photographs of actual Baba Sultan meals."
   },
   "languages": [
     {
