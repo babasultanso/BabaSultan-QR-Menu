@@ -31,6 +31,11 @@ function makeTempWorkspace() {
   mkdirSync(resolve(dir, "assets/qr"), { recursive: true });
   cpSync(resolve(root, "assets/qr/baba-sultan-qr.svg"), resolve(dir, "assets/qr/baba-sultan-qr.svg"));
   cpSync(resolve(root, "assets/qr/baba-sultan-qr.png"), resolve(dir, "assets/qr/baba-sultan-qr.png"));
+  const baastoImage = baseMenu.items.find((item) => item.id === "baasto")?.image;
+  if (!baastoImage?.startsWith("./")) throw new Error("Baasto must use a local relative image path for the QR stability fixture.");
+  const fixtureRelativePath = "assets/images/menu/baasto-qr-stability-fixture.webp";
+  mkdirSync(resolve(dir, "assets/images/menu"), { recursive: true });
+  cpSync(resolve(root, baastoImage.slice(2)), resolve(dir, fixtureRelativePath));
   return dir;
 }
 
@@ -39,7 +44,8 @@ function renderMenuAtOfficialUrl(menuObj) {
   dom.window.__BABA_SULTAN_TEST__ = true;
   const ctrl = createMenuController(dom.window.document, dom.window);
   ctrl.loadDataObject(menuObj);
-  return { dom, doc: dom.window.document };
+  ctrl.setLanguage("en");
+  return { dom, doc: dom.window.document, ctrl };
 }
 
 const tempDir = makeTempWorkspace();
@@ -57,7 +63,7 @@ try {
         const bariis = m.items.find((i) => i.id === "bariis");
         bariis.name.en = "Spiced Basmati Rice";
       },
-      (doc) => assert.match(doc.querySelector("[data-item-id='bariis']").textContent, /Spiced Basmati Rice|Bariis/)
+      (doc) => assert.match(doc.querySelector("[data-item-id='bariis']").textContent, /Spiced Basmati Rice/)
     ],
     [
       "Case A.2: Changing an item price does NOT alter QR",
@@ -89,9 +95,9 @@ try {
       "Case A.5: Changing an item image path does NOT alter QR",
       (m) => {
         const baasto = m.items.find((i) => i.id === "baasto");
-        baasto.image = "./assets/images/menu/bariis.webp";
+        baasto.image = "./assets/images/menu/baasto-qr-stability-fixture.webp";
       },
-      (doc) => assert.match(doc.querySelector("[data-item-id='baasto'] img").getAttribute("src"), /bariis\.webp/)
+      (doc) => assert.match(doc.querySelector("[data-item-id='baasto'] img").getAttribute("src"), /baasto-qr-stability-fixture\.webp/)
     ],
     [
       "Case A.6: Toggling promotions.enabled (true/false) does NOT alter QR",
@@ -134,7 +140,7 @@ try {
     });
   }
 
-  await testAsync("Case A.8: Deployed QR opens updated menu via same siteUrl without reprinting", async () => {
+  await testAsync("Case A.8: Local QR assets continue to encode the official siteUrl", async () => {
     const verification = verifyQrAssets(tempDir);
     assert.equal(verification.valid, true);
     assert.equal(verification.decodedUrl, siteConfig.siteUrl);
