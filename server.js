@@ -11,7 +11,12 @@ const HOST = "0.0.0.0";
 
 app.use(express.static(__dirname, {
   extensions: ["html"],
-  dotfiles: "ignore"
+  dotfiles: "ignore",
+  setHeaders(res, filePath) {
+    if (/\.(html|js|css|json)$/i.test(filePath)) {
+      res.setHeader("Cache-Control", "no-store");
+    }
+  }
 }));
 
 app.get("/", (_req, res) => {

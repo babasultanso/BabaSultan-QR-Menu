@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b32">
+  <meta name="description" content="Baba Sultan QR Menu — Printable table and storefront QR card.">
+  <title>Baba Sultan | QR Print Card</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/brand-refresh.css">
+</head>
+<body>
+  <main class="qr-print-shell">
+    <div class="qr-print-stack">
+      <div class="qr-print-actions">
+        <button type="button" class="qr-action-btn" id="print-qr-btn">Print QR Card / طباعة</button>
+        <a class="qr-action-link" href="./assets/qr/baba-sultan-qr.svg" download="baba-sultan-qr.svg">Download SVG</a>
+        <a class="qr-action-link" href="./assets/qr/baba-sultan-qr.png" download="baba-sultan-qr.png">Download PNG</a>
+        <a class="qr-action-link" href="./index.html">Back to Menu</a>
+      </div>
+
+      <article class="qr-print-card" aria-label="Baba Sultan QR Menu Card">
+        <img class="qr-print-logo" src="./assets/images/baba-sultan-logo.webp" alt="Baba Sultan logo" width="220" height="165">
+        <h1 class="qr-print-title">BABA SULTAN</h1>
+        <p class="qr-print-subtitle">Scan Menu · Sawir · امسح الرمز لقائمة الطعام</p>
+
+        <div class="qr-code-frame">
+          <img
+            class="qr-code-img"
+            src="./assets/qr/baba-sultan-qr.svg"
+            alt="QR code linking to https://babasultanso.github.io/BabaSultan-QR-Menu/"
+            width="320"
+            height="320"
+          >
+        </div>
+
+        <p class="qr-print-url">https://babasultanso.github.io/BabaSultan-QR-Menu/</p>
+        <p class="qr-print-contact" id="qr-whatsapp-line">WhatsApp Orders</p>
+      </article>
+    </div>
+  </main>
+
+  <script type="module">
+    import { resolveContact } from "./assets/js/order-utils.js";
+
+    const printBtn = document.getElementById("print-qr-btn");
+    if (printBtn) {
+      printBtn.addEventListener("click", () => window.print());
+    }
+
+    fetch("./menu-data.json", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data) return;
+        const contact = resolveContact(data);
+        const line = document.getElementById("qr-whatsapp-line");
+        if (line && contact.whatsappDisplay) {
+          line.textContent = `WhatsApp: ${contact.whatsappDisplay}`;
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>

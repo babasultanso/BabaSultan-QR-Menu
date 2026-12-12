@@ -4,18 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101b32">
-  <meta name="description" content="Baba Sultan — Liiska cuntada iyo cabitaannada.">
+  <meta name="description" content="Baba Sultan — Liiska cuntada iyo cabitaannada. Order easily via WhatsApp.">
+  <meta property="og:title" content="Baba Sultan | Liiska Cuntada">
+  <meta property="og:description" content="Baba Sultan — Liiska cuntada iyo cabitaannada. Order easily via WhatsApp.">
   <title>Baba Sultan | Liiska Cuntada</title>
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/brand-refresh.css">
-  <script src="./assets/js/app.js" defer></script>
+  <script type="module" src="./assets/js/app.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#menu-main" data-i18n="skip">Skip to menu</a>
+  <a class="skip-link" href="#menu-main" data-i18n="skip">U gudub liiska cuntada</a>
+
   <header class="site-header">
     <a class="brand" href="#menu-main" aria-label="Baba Sultan — Home">
-      <img class="brand-logo" src="./assets/images/baba-sultan-logo.webp" alt="شعار بابا سلطان — BABA SULTAN" width="220" height="165" fetchpriority="high">
-      <span class="brand-tagline" data-i18n="tagline">Dhadhan wanaagsan, hal meel.</span>
+      <img class="brand-logo" src="./assets/images/baba-sultan-logo.webp" alt="Baba Sultan logo" width="220" height="165" fetchpriority="high">
+      <span class="brand-tagline" data-i18n="tagline">Dhadhan badan hal meel.</span>
     </a>
     <div class="header-tools">
       <div class="language-switch" role="group" aria-label="Choose language">
@@ -31,20 +34,27 @@
       <div class="hero-ornament" aria-hidden="true"></div>
       <p class="hero-kicker" data-i18n="welcome">Ku Soo Dhawoow</p>
       <h2 id="menu-title" data-i18n="menuTitle">Liiska Cuntada</h2>
-      <p class="hero-copy" data-i18n="heroCopy">Cunto iyo cabitaanno laga helo Baba Sultan.</p>
+      <p class="hero-copy" data-i18n="heroCopy">Cunto iyo cabitaannada Baba Sultan.</p>
       <div class="price-alert" id="price-alert" role="status" hidden>
-        <span class="alert-dot" aria-hidden="true"></span>
         <span data-i18n="priceAlert">Qiimayaasha menu-ga waa la xaqiijiyey.</span>
       </div>
       <div class="hero-actions">
-        <a class="hero-whatsapp" href="https://wa.me/252618717152" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 0618717152">
+        <button type="button" class="hero-primary-btn" id="hero-order-btn">
           <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.78 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.84 9.84 0 0 0 12.04 2Zm5.78 14.08c-.24.68-1.42 1.31-1.95 1.39-.51.08-1.16.11-1.87-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.68.52.24.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.14 1.01 2.1 1.33 2.4 1.48.3.15.47.12.65-.08.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.08.12.08.72-.16 1.4Z"/></svg>
-          <span data-i18n="whatsappCta">Dalbo WhatsApp · 0618717152</span>
-        </a>
+          <span data-i18n="heroOrderCta">Diyaari Dalabkaaga WhatsApp</span>
+        </button>
       </div>
     </section>
 
-    <nav id="category-nav" class="category-nav" aria-label="Menu categories"></nav>
+    <section class="menu-controls" aria-label="Menu search and filters">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="menu-search" type="search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="Raadi cunto ama cabitaan…" aria-label="Search menu">
+        <button type="button" id="clear-search" class="clear-search-btn" hidden aria-label="Clear search">×</button>
+      </div>
+      <nav id="category-nav" class="category-nav" aria-label="Menu categories"></nav>
+      <p id="menu-status-line" class="menu-status-line" aria-live="polite"></p>
+    </section>
 
     <section id="menu-content" class="menu-content" aria-live="polite">
       <div class="loading-state" data-i18n="loading">Liiska cuntada ayaa la soo gelinayaa…</div>
@@ -56,18 +66,96 @@
     </section>
   </main>
 
-  <a class="whatsapp-fab" href="https://wa.me/252618717152" target="_blank" rel="noopener noreferrer" aria-label="Dalabka WhatsApp — 0618717152">
+  <div class="order-bar" id="order-bar" hidden>
+    <div class="order-bar-inner">
+      <div class="order-bar-summary">
+        <span class="order-bar-count" id="order-bar-count"></span>
+        <span class="order-bar-sep" aria-hidden="true">·</span>
+        <strong class="order-bar-total" id="order-bar-total"></strong>
+      </div>
+      <button type="button" class="order-bar-btn" id="open-order-drawer">
+        <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.78 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.84 9.84 0 0 0 12.04 2Zm5.78 14.08c-.24.68-1.42 1.31-1.95 1.39-.51.08-1.16.11-1.87-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.68.52.24.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.14 1.01 2.1 1.33 2.4 1.48.3.15.47.12.65-.08.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.08.12.08.72-.16 1.4Z"/></svg>
+        <span data-i18n="reviewOrder">Eeg oo Dir Dalabka</span>
+      </button>
+    </div>
+  </div>
+
+  <button type="button" class="whatsapp-fab" id="whatsapp-fab" aria-label="WhatsApp Orders">
     <span class="whatsapp-fab-badge" aria-hidden="true">
       <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.78 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.84 9.84 0 0 0 12.04 2Zm5.78 14.08c-.24.68-1.42 1.31-1.95 1.39-.51.08-1.16.11-1.87-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.68.52.24.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.14 1.01 2.1 1.33 2.4 1.48.3.15.47.12.65-.08.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.08.12.08.72-.16 1.4Z"/></svg>
     </span>
     <span class="whatsapp-fab-text" data-i18n="whatsappFab">Dalabka WhatsApp</span>
-  </a>
+  </button>
+
+  <div class="modal-backdrop" id="item-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close">×</button>
+      <div class="modal-media" id="modal-media"></div>
+      <div class="modal-body">
+        <p class="modal-source" id="modal-source"></p>
+        <h3 class="modal-title" id="modal-title"></h3>
+        <p class="modal-description" id="modal-description"></p>
+        <div class="modal-includes" id="modal-includes" hidden></div>
+        <div class="modal-sizes" id="modal-sizes" hidden></div>
+        <div class="modal-addons" id="modal-addons" hidden></div>
+        <div class="modal-qty-row">
+          <span class="modal-qty-label" data-i18n="quantityLabel">Tirada</span>
+          <div class="qty-stepper">
+            <button type="button" id="modal-qty-dec" class="qty-btn" aria-label="Decrease quantity">−</button>
+            <span id="modal-qty-val" class="qty-val">1</span>
+            <button type="button" id="modal-qty-inc" class="qty-btn" aria-label="Increase quantity">+</button>
+          </div>
+          <strong class="modal-subtotal" id="modal-subtotal"></strong>
+        </div>
+        <button type="button" class="modal-add-btn" id="modal-add-btn" data-i18n="addToOrder">Ku dar Dalabka</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="order-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <aside class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <h3 id="drawer-title" data-i18n="orderSummaryTitle">Faahfaahinta Dalabka</h3>
+          <p class="drawer-contact-line" id="drawer-contact-line"></p>
+        </div>
+        <button type="button" class="modal-close" id="drawer-close" aria-label="Close">×</button>
+      </div>
+
+      <div class="drawer-body" id="drawer-body"></div>
+
+      <div class="drawer-footer" id="drawer-footer">
+        <label class="note-label" for="order-note" data-i18n="customerNoteLabel">Faahfaahin dheeraad ah (ikhtiyaari)</label>
+        <textarea id="order-note" class="order-note-input" rows="2" maxlength="400" data-i18n-placeholder="customerNotePlaceholder" placeholder="Tusaale: basbaas yar ama wax codsi ah…"></textarea>
+
+        <div class="drawer-total-row">
+          <span data-i18n="totalLabel">Wadarta Guud</span>
+          <strong id="drawer-total">$0.00</strong>
+        </div>
+        <p class="drawer-fee-note" data-i18n="noExtraFeesNote">Qiimayaashu waa kuwo toos ah oo menu-ga ah; laguma darin khidmad dheeraad ah.</p>
+        <p class="drawer-confirm-note" data-i18n="whatsappConfirmNote">Markaad gujiso Dir, WhatsApp ayaa kuu furmaya si aad u hubiso una dirto dalabkaaga.</p>
+        <p class="drawer-error" id="drawer-error" hidden role="alert"></p>
+
+        <div class="drawer-actions">
+          <button type="button" class="drawer-clear-btn" id="clear-order-btn" data-i18n="clearOrder">Masax Dalabka</button>
+          <a id="whatsapp-send-link" class="drawer-send-btn" href="#menu-main" target="_blank" rel="noopener noreferrer">
+            <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.78 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.84 9.84 0 0 0 12.04 2Zm5.78 14.08c-.24.68-1.42 1.31-1.95 1.39-.51.08-1.16.11-1.87-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.68.52.24.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.14 1.01 2.1 1.33 2.4 1.48.3.15.47.12.65-.08.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.08.12.08.72-.16 1.4Z"/></svg>
+            <span data-i18n="sendViaWhatsApp">U dir WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+  </div>
 
   <footer class="site-footer">
     <div class="footer-brand">BABA SULTAN</div>
     <p data-i18n="footerText">Mahadsanid booqashadaada.</p>
-    <p class="footer-whatsapp"><a href="https://wa.me/252618717152" target="_blank" rel="noopener noreferrer" data-i18n="whatsappFooter">Dalabyada WhatsApp: 0618717152</a></p>
-    <p class="footer-small"><a href="./image-credits.html">Image credits / مصادر الصور</a></p>
+    <p class="footer-whatsapp"><a id="footer-whatsapp-link" href="#order-drawer"></a></p>
+    <p class="footer-small">
+      <a href="./qr-print.html" data-i18n="qrPrintLink">QR Print Card</a>
+      <span aria-hidden="true"> · </span>
+      <a href="./image-credits.html" data-i18n="imageCreditsLink">Image credits</a>
+    </p>
     <p class="footer-small">© <span id="current-year"></span> Baba Sultan</p>
   </footer>
 </body>

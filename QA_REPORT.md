@@ -1,51 +1,38 @@
-# Menu V2 QA Report — 2026-12-10
+# Baba Sultan QR Menu — Phase 2 QA Report
 
-## Passed
+## 1. Automated Verification Summary
 
-- `node scripts/validate-menu.mjs` — passed.
-- `node --check assets/js/app.js` — passed.
-- `menu-data.json` parses successfully.
-- Exact structure checked: 6 categories, 47 menu items, 5 separate promotions.
-- Owner-confirmed prices and size prices validated against Menu V2.
-- Qaaro = watermelon, Furalaato = papaya drink, Batiiq = melon are preserved.
-- Promotions remain hidden because `promotions.enabled` is `false`.
-- 13 menu items now have online illustrative image references; three promotional cards have image references (Macsoub, Macsoub Malaki and Falafel). Falafel's offer card also includes a separate natural-juice reference image.
-- Image credits and licences are listed in `IMAGE_SOURCES.md` and `image-credits.html`.
-- Items without a suitable matching stock photo retain placeholders. In particular, no mismatched photo was assigned to Cudka + Malawax + Caano Macan or Sausage Sawayad.
-- Source inspection: no Firebase, Firestore, POS, order, cart, payment, or external API integration. The only remote resources are static image files hosted by Wikimedia Commons.
+- `node scripts/validate-menu.mjs` — **PASSED** (zero external dependencies; GitHub Pages workflow compatible).
+- `node scripts/test-phase2.mjs` (`npm test`) — **PASSED** (11/11 Phase 2 acceptance tests in `jsdom` + real QR pixel decode via `jsQR`).
+- `npm run build` — **PASSED** (`validate-menu.mjs`, `test-phase2.mjs`, and `node --check` syntax verification across all JS modules).
 
-## Not yet verified
+## 2. Data & Asset Protection Audit
 
-- External image loading from the customer's network still needs a real mobile-browser check; this environment could not complete a full Chromium navigation within the test window.
-- GitHub push and GitHub Pages deployment remain blocked: the GitHub integration previously rejected content writes with HTTP 403. The repository is still empty and no deployment run exists.
-- No QR code is issued until public deployment succeeds and its final URL is confirmed.
+- **Structure preserved**: 6 categories, 47 menu items, 5 promotional offers, owner-approved USD prices, and distinct Somali/Arabic/English names.
+- **Image integrity**: 47 unique local menu WebPs (`./assets/images/menu/*.webp`) + 5 local promo WebPs + 1 local falafel juice gallery WebP (`53` local food/promo assets total, `0` missing files, `0` duplicates).
+- **Chicken disambiguation**: Verified distinct images and prices for `rubac-digaag` ($1.85), `haf-digaag` ($3.70), `hal-digaag` ($7.25), `lug-broast` ($1.00), and `chicken-broast` ($2.50).
+- **Standalone boundaries**: Zero Firebase/Firestore, POS, ERP, payment gateway, checkout, tax, or invented delivery fee code.
 
-## Important photo note
+## 3. WhatsApp Number Conflict Report (Owner Approval Required)
 
-The online stock/reference photographs are not photographs of Baba Sultan's own food and are visibly labelled as illustrative in the menu. They should be replaced with restaurant photography when available, especially for the Cudka meal and Sausage Sawayad promotion where a precise matching photo was not found.
+- **Active number preserved from latest codebase**: `0618717152` (`https://wa.me/252618717152`) stored centrally in `menu-data.json` under `meta.contact`.
+- **Conflicting historical record found**: `0614891115`.
+- **Action taken**: Centralized the contact configuration strictly inside `menu-data.json -> meta.contact` with zero hardcoded phone digits in `index.html`, `qr-print.html`, `assets/js/app.js`, `assets/js/order-utils.js`, or stylesheets, and flagged `whatsappNeedsOwnerConfirmation: true`.
+- **Action required before commercial launch**: The owner must confirm whether `0618717152` or `0614891115` is the official live WhatsApp ordering number; updating `menu-data.json -> meta.contact` updates the entire website and print card immediately.
 
-## Deployment note
+## 4. WhatsApp Ordering, UX, & Language Testing
 
-This is a locally prepared project package. Do not treat it as deployed until the repository contains the files, the Pages workflow succeeds, and the public URL is checked on a phone.
+- **Ordering**: Verified adding fixed items, drink size variants (`Small`/`Large`), multi-item combinations, quantity increment/decrement/removal, optional customer notes, empty-order validation, `Clear Order`, `localStorage` draft persistence with JSON-resolved unit prices, and `URLSearchParams` `https://wa.me/...` generation without automatic sending.
+- **Languages (`ar` RTL, `so` LTR, `en` LTR)**: Verified `dir` and `lang` attributes, key parity across all UI labels, and WhatsApp order message formatting with zero English label leakage when `ar` or `so` is active.
+- **Promotions toggle**: Verified both states in `jsdom` (`enabled: false` hides offers tab & section; `enabled: true` displays all 5 offers and falafel juice gallery and permits adding offers at `offerPrice`). Public release keeps `promotions.enabled: false`.
 
-## Owner clarification update — 2026-12-09
+## 5. Official QR Code Verification
 
-- Batiiq confirmed as a type of melon. Arabic name `شمام`, English name `Melon`, Somali source spelling `Batiiq` retained.
+- Generated `assets/qr/baba-sultan-qr.svg` and `assets/qr/baba-sultan-qr.png` (`1200×1200px`, `#000000` on `#ffffff`, margin `4` modules, error correction `Q`).
+- Pixel-decoded `assets/qr/baba-sultan-qr.png` via `jsQR` + `pngjs` — decoded output strictly equals `https://babasultanso.github.io/BabaSultan-QR-Menu/`.
+- Created printable card page `qr-print.html` displaying the Baba Sultan logo above (never overlapping) the white-framed SVG QR code.
 
+## 6. Deployment & GitHub Branch Status
 
-## إصلاح المعاينة المحلية
-- السبب: فتح `index.html` مباشرة عبر `file://` يمنع بعض المتصفحات من جلب `menu-data.json` بواسطة Fetch API.
-- الإصلاح: إضافة `START-MENU.bat` و`START-MENU.ps1` لتقديم الملفات عبر خادم HTTP محلي على 127.0.0.1.
-- تحسين رسالة الفشل: عند فتح `file://` تظهر تعليمات تشغيل START-MENU.bat بدلاً من رسالة عامة.
-- تم فحص صياغة `app.js` وملف التحقق، وصحة JSON (6 أقسام، 47 صنفاً، 5 عروض مخفية).
-- تحقق HTTP محلي ببايثون من استجابة index.html وmenu-data.json وstyle.css وapp.js: 200 OK.
-- ملاحظة: لم يُنفذ PowerShell launcher داخل Windows في بيئة البناء هذه؛ يفترض اختباره على جهاز Windows عند أول تشغيل.
-
-
-## Promotion visibility control
-
-- `renderMenu()` checks `data.promotions?.enabled === true` before adding the offers navigation link or promotional section.
-- With `enabled: false`, customers receive neither the promotions section nor its navigation link.
-- With `enabled: true`, existing promotion records render in the menu without copying or moving them.
-- Added `PROMOTIONS-CONTROL-AR.md` with the owner's exact show/hide steps.
-- The flag is changed by a repository editor and deployed through GitHub Pages; no public-facing admin toggle was added.
+- The sandbox workspace has no `.git` repository or GitHub remote credentials.
+- Push changes from the repository folder into branch `phase-2-whatsapp-ordering` and open a Pull Request to `main` (never merge unreviewed code directly if branch review is desired).

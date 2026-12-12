@@ -42,6 +42,18 @@ assert.deepEqual(data.project.posterReference.dimensionsCm, { width: 110, height
 assert.equal(data.categories.length, 6, "Menu V2 must contain exactly six sections");
 assert.equal(data.items.length, 47, "Menu V2 must contain the 47 supplied products");
 
+// Centralized WhatsApp contact check
+const contact = data.meta?.contact;
+assert.ok(contact && typeof contact === "object", "Central contact settings missing under meta.contact");
+assert.match(String(contact.whatsappDisplay || ""), /^\d{7,15}$/, "whatsappDisplay must be a valid local phone number");
+assert.match(String(contact.whatsappInternational || ""), /^\d{9,15}$/, "whatsappInternational must be digits only");
+assert.equal(
+  contact.whatsappUrl,
+  `https://wa.me/${contact.whatsappInternational}`,
+  "whatsappUrl must match https://wa.me/<whatsappInternational>"
+);
+assert.equal(typeof contact.whatsappNeedsOwnerConfirmation, "boolean", "whatsappNeedsOwnerConfirmation boolean missing");
+
 const categoryIds = new Set(data.categories.map((category) => category.id));
 assert.equal(categoryIds.size, data.categories.length, "Category IDs must be unique");
 
@@ -58,7 +70,10 @@ for (const item of data.items) {
   itemIds.add(item.id);
   assert.ok(categoryIds.has(item.categoryId), `Unknown category for ${item.id}`);
   assert.ok(item.name?.ar && item.name?.so && item.name?.en, `Missing translated name: ${item.id}`);
-  assert.ok(item.description && ["ar", "so", "en"].every((language) => typeof item.description[language] === "string"), `Missing description fields: ${item.id}`);
+  assert.ok(
+    item.description && ["ar", "so", "en"].every((language) => typeof item.description[language] === "string"),
+    `Missing description fields: ${item.id}`
+  );
   assert.equal(typeof item.available, "boolean", `Availability flag missing: ${item.id}`);
   assert.ok(Number.isInteger(item.sortOrder), `Sort order missing: ${item.id}`);
   assert.ok(Object.hasOwn(item, "image"), `Image field missing: ${item.id}`);
@@ -92,6 +107,14 @@ for (const item of data.items) {
     nullMenuImageCount += 1;
   }
 }
+
+assert.equal(localMenuImageCount, 47, "All 47 menu items must have unique local WebP images");
+assert.equal(nullMenuImageCount, 0, "No menu item may be missing an image");
+
+// Chicken disambiguation integrity check (distinct dishes, prices, and images)
+const chickenIds = ["rubac-digaag", "haf-digaag", "hal-digaag", "lug-broast", "chicken-broast"];
+const chickenImages = new Set(chickenIds.map((id) => data.items.find((i) => i.id === id)?.image));
+assert.equal(chickenImages.size, 5, "Chicken grill portions and broasted chicken must have 5 distinct images");
 
 const required = {
   "bariis-hilib-issaar": ["Bariis Hilib (Issaar)", 1],
@@ -196,13 +219,63 @@ if (galleryValidated.kind === "local") {
 }
 assert.match(falafelOffer.visualBrief, /Do not show a separate plate or loose falafel balls/i);
 
-for (const path of ["index.html", "assets/js/app.js", "assets/css/style.css"]) assert.ok(existsSync(resolve(root, path)), `Missing required file: ${path}`);
+const requiredFiles = [
+  "index.html",
+  "qr-print.html",
+  "assets/js/app.js",
+  "assets/js/order-utils.js",
+  "assets/css/style.css",
+  "assets/css/brand-refresh.css",
+  "assets/qr/baba-sultan-qr.svg",
+  "assets/qr/baba-sultan-qr.png"
+];
+for (const path of requiredFiles) {
+  assert.ok(existsSync(resolve(root, path)), `Missing required file: ${path}`);
+}
+
 const app = read("assets/js/app.js");
+const orderUtils = read("assets/js/order-utils.js");
+const indexHtml = read("index.html");
+const qrPrintHtml = read("qr-print.html");
+const styleCss = read("assets/css/style.css");
+const brandCss = read("assets/css/brand-refresh.css");
+const qrSvg = read("assets/qr/baba-sultan-qr.svg");
+
 assert.match(app, /fetch\("\.\/menu-data\.json"/, "Only the local menu JSON should be fetched");
 assert.match(app, /data\.promotions\?\.enabled === true/, "Offers must render only when manually enabled");
-assert.doesNotMatch(app, /localized\(item\.reviewNote|localized\(category\.reviewNote/, "Internal review notes must not be shown to customers");
-const allSource = [read("index.html"), app, read("assets/css/style.css")].join("\n");
-assert.doesNotMatch(allSource, /firebase|firestore|axios|fetch\(['"]https?:|XMLHttpRequest/i, "No external backend or network API integrations allowed");
-assert.doesNotMatch(allSource, /checkout|shopping cart|place order|table number|payment gateway/i, "Ordering and payment functions are prohibited");
+assert.doesNotMatch(app, /localizedText\(item\.reviewNote|localizedText\(category\.reviewNote/, "Internal review notes must not be shown to customers");
+assert.match(orderUtils, /new URLSearchParams/, "WhatsApp message URL must use URLSearchParams");
+assert.match(orderUtils, /https:\/\/wa\.me\//, "WhatsApp order builder must target https://wa.me/");
+assert.match(qrSvg, /<svg[^>]+>/i, "QR SVG must contain valid <svg> markup");
 
-console.log(`PASS: ${data.categories.length} categories, ${data.items.length} menu items (${localMenuImageCount} local WebP, ${remoteMenuImageCount} Wikimedia, ${nullMenuImageCount} unlinked), ${promotions.items.length} offers (enabled=${promotions.enabled}), owner-confirmed prices, 3 languages, local data only.`);
+const frontEndFiles = {
+  "index.html": indexHtml,
+  "qr-print.html": qrPrintHtml,
+  "assets/js/app.js": app,
+  "assets/js/order-utils.js": orderUtils,
+  "assets/css/style.css": styleCss,
+  "assets/css/brand-refresh.css": brandCss
+};
+
+// Enforce single centralized WhatsApp source inside menu-data.json -> meta.contact
+for (const [fileName, source] of Object.entries(frontEndFiles)) {
+  assert.doesNotMatch(
+    source,
+    /0618717152|252618717152|0614891115|252614891115/,
+    `Hardcoded WhatsApp phone digits found in ${fileName}; must read from menu-data.json -> meta.contact`
+  );
+  assert.doesNotMatch(
+    source,
+    /firebase|firestore|axios|XMLHttpRequest/i,
+    `External database or network client prohibited in ${fileName}`
+  );
+  assert.doesNotMatch(
+    source,
+    /stripe|paypal|payment gateway|credit card|\bcheckout\b|delivery fee|tax rate|service charge/i,
+    `Payment, checkout, tax, or invented fee logic prohibited in ${fileName}`
+  );
+}
+
+console.log(
+  `PASS: ${data.categories.length} categories, ${data.items.length} menu items (${localMenuImageCount} local WebP, ${remoteMenuImageCount} Wikimedia, ${nullMenuImageCount} unlinked), ${promotions.items.length} offers (enabled=${promotions.enabled}), centralized WhatsApp (${contact.whatsappDisplay}), QR assets verified.`
+);

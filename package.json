@@ -6,10 +6,17 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node scripts/validate-menu.mjs && node --check assets/js/app.js && node --check server.js",
-    "lint": "node --check server.js && node --check assets/js/app.js"
+    "test": "node scripts/test-phase2.mjs",
+    "build": "node scripts/validate-menu.mjs && node scripts/test-phase2.mjs && node --check assets/js/order-utils.js && node --check assets/js/app.js && node --check server.js",
+    "lint": "node --check server.js && node --check assets/js/order-utils.js && node --check assets/js/app.js && node --check scripts/generate-qr.mjs && node --check scripts/test-phase2.mjs"
   },
   "dependencies": {
     "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "jsdom": "^31.2.0",
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0",
+    "qrcode": "^1.5.4"
   }
 }

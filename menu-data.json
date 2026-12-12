@@ -22,7 +22,10 @@
     "contact": {
       "whatsappDisplay": "0618717152",
       "whatsappInternational": "252618717152",
-      "whatsappUrl": "https://wa.me/252618717152"
+      "whatsappUrl": "https://wa.me/252618717152",
+      "whatsappNeedsOwnerConfirmation": true,
+      "whatsappAlternateCandidate": "0614891115",
+      "whatsappAuditNote": "Conflict detected between current menu config (0618717152) and prior restaurant identity record (0614891115). Retained 0618717152 from latest codebase pending final commercial confirmation by owner."
     },
     "realFoodPhotosAvailable": false,
     "notes": [
@@ -1622,7 +1625,7 @@
     }
   ],
   "promotions": {
-    "enabled": true,
+    "enabled": false,
     "activationNote": "Set enabled=true to publish the promotions section. Keep false to hide every promotion from customers.",
     "items": [
       {
