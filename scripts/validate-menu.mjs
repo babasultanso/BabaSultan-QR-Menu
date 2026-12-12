@@ -42,17 +42,13 @@ assert.deepEqual(data.project.posterReference.dimensionsCm, { width: 110, height
 assert.equal(data.categories.length, 6, "Menu V2 must contain exactly six sections");
 assert.equal(data.items.length, 47, "Menu V2 must contain the 47 supplied products");
 
-// Centralized WhatsApp contact check
+// Centralized WhatsApp contact check (Phase 2.1 owner-confirmed 0618717152)
 const contact = data.meta?.contact;
 assert.ok(contact && typeof contact === "object", "Central contact settings missing under meta.contact");
-assert.match(String(contact.whatsappDisplay || ""), /^\d{7,15}$/, "whatsappDisplay must be a valid local phone number");
-assert.match(String(contact.whatsappInternational || ""), /^\d{9,15}$/, "whatsappInternational must be digits only");
-assert.equal(
-  contact.whatsappUrl,
-  `https://wa.me/${contact.whatsappInternational}`,
-  "whatsappUrl must match https://wa.me/<whatsappInternational>"
-);
-assert.equal(typeof contact.whatsappNeedsOwnerConfirmation, "boolean", "whatsappNeedsOwnerConfirmation boolean missing");
+assert.equal(contact.whatsappDisplay, "0618717152", "whatsappDisplay must be owner-confirmed 0618717152");
+assert.equal(contact.whatsappInternational, "252618717152", "whatsappInternational must be 252618717152");
+assert.equal(contact.whatsappUrl, "https://wa.me/252618717152", "whatsappUrl must match https://wa.me/252618717152");
+assert.equal(contact.whatsappNeedsOwnerConfirmation, false, "whatsappNeedsOwnerConfirmation must be false after owner confirmation");
 
 const categoryIds = new Set(data.categories.map((category) => category.id));
 assert.equal(categoryIds.size, data.categories.length, "Category IDs must be unique");
@@ -106,15 +102,72 @@ for (const item of data.items) {
   } else {
     nullMenuImageCount += 1;
   }
+
+  validateCustomization(item, `item:${item.id}`);
+}
+
+function validateCustomization(entry, labelPrefix) {
+  const custom = entry.customization;
+  assert.ok(custom && typeof custom === "object", `Missing customization object on ${labelPrefix}`);
+  assert.equal(typeof custom.enabled, "boolean", `customization.enabled must be boolean on ${labelPrefix}`);
+  assert.ok(Array.isArray(custom.groups), `customization.groups must be an array on ${labelPrefix}`);
+
+  if (!custom.enabled) {
+    assert.equal(custom.groups.length, 0, `Disabled customization must have empty groups on ${labelPrefix}`);
+    return;
+  }
+
+  assert.ok(custom.groups.length > 0, `Enabled customization must define at least one group on ${labelPrefix}`);
+  const groupIds = new Set();
+  for (const group of custom.groups) {
+    assert.ok(group.id && !groupIds.has(group.id), `Missing or duplicate customization group ID on ${labelPrefix}: ${group?.id}`);
+    groupIds.add(group.id);
+    assert.ok(group.type === "single" || group.type === "multi", `Group type must be single or multi on ${labelPrefix}:${group.id}`);
+    assert.ok(
+      group.label?.ar && group.label?.so && group.label?.en,
+      `Missing translated labels on customization group ${labelPrefix}:${group.id}`
+    );
+    assert.ok(Array.isArray(group.options) && group.options.length > 0, `Customization group must have options on ${labelPrefix}:${group.id}`);
+    const optionIds = new Set();
+    for (const opt of group.options) {
+      assert.ok(opt.id && !optionIds.has(opt.id), `Duplicate/missing option ID on ${labelPrefix}:${group.id}:${opt?.id}`);
+      optionIds.add(opt.id);
+      assert.ok(
+        opt.label?.ar && opt.label?.so && opt.label?.en,
+        `Missing translated labels on option ${labelPrefix}:${group.id}:${opt.id}`
+      );
+      assert.equal(opt.additionalPrice, 0, `Customization options must remain free ($0 additionalPrice): ${labelPrefix}:${group.id}:${opt.id}`);
+    }
+  }
 }
 
 assert.equal(localMenuImageCount, 47, "All 47 menu items must have unique local WebP images");
 assert.equal(nullMenuImageCount, 0, "No menu item may be missing an image");
 
-// Chicken disambiguation integrity check (distinct dishes, prices, and images)
+// Chicken & dish disambiguation + item-appropriate customization integrity checks
 const chickenIds = ["rubac-digaag", "haf-digaag", "hal-digaag", "lug-broast", "chicken-broast"];
 const chickenImages = new Set(chickenIds.map((id) => data.items.find((i) => i.id === id)?.image));
 assert.equal(chickenImages.size, 5, "Chicken grill portions and broasted chicken must have 5 distinct images");
+
+const byId = new Map(data.items.map((item) => [item.id, item]));
+const groupIdsOf = (id) => (byId.get(id)?.customization?.groups || []).map((g) => g.id);
+
+for (const drink of data.items.filter((i) => ["natural-drinks", "sultan-cheek"].includes(i.categoryId))) {
+  const gIds = groupIdsOf(drink.id);
+  for (const forbidden of ["sauce-choice", "spice-level", "burger-removals", "fries-choice", "salt-level"]) {
+    assert.ok(!gIds.includes(forbidden), `Drink ${drink.id} must not have food customization group ${forbidden}`);
+  }
+}
+for (const grillId of ["rubac-digaag", "haf-digaag", "hal-digaag"]) {
+  const gIds = groupIdsOf(grillId);
+  assert.ok(!gIds.includes("sugar-level") && !gIds.includes("ice-level"), `Grilled chicken ${grillId} must not have drink groups`);
+}
+assert.deepEqual(groupIdsOf("burger"), ["sauce-choice", "burger-removals"]);
+assert.notDeepEqual(groupIdsOf("lug-broast"), groupIdsOf("chicken-broast"), "lug-broast and chicken-broast must keep distinct customization profiles");
+assert.ok(groupIdsOf("chicken-broast").includes("fries-choice") && !groupIdsOf("lug-broast").includes("fries-choice"));
+assert.notDeepEqual(groupIdsOf("shibisi"), groupIdsOf("chicken-shibisi"), "shibisi and chicken-shibisi must keep distinct customization profiles");
+assert.ok(groupIdsOf("shibisi").includes("salt-level") && !groupIdsOf("chicken-shibisi").includes("salt-level"));
+assert.notDeepEqual(groupIdsOf("falafel"), groupIdsOf("falafel-ukun"), "falafel and falafel-ukun must keep distinct customization profiles");
 
 const required = {
   "bariis-hilib-issaar": ["Bariis Hilib (Issaar)", 1],
@@ -193,6 +246,7 @@ for (const [id, [regular, sale]] of Object.entries(expectedOffers)) {
     }
   }
   assert.ok(offer.visualBrief, `Visual requirements must be preserved: ${id}`);
+  validateCustomization(offer, `offer:${offer.id}`);
 }
 const classic = promotions.items.find((offer) => offer.id === "offer-macsoub");
 const royal = promotions.items.find((offer) => offer.id === "offer-macsoub-malaki");
@@ -246,6 +300,7 @@ assert.match(app, /data\.promotions\?\.enabled === true/, "Offers must render on
 assert.doesNotMatch(app, /localizedText\(item\.reviewNote|localizedText\(category\.reviewNote/, "Internal review notes must not be shown to customers");
 assert.match(orderUtils, /new URLSearchParams/, "WhatsApp message URL must use URLSearchParams");
 assert.match(orderUtils, /https:\/\/wa\.me\//, "WhatsApp order builder must target https://wa.me/");
+assert.doesNotMatch(orderUtils, /FOOD_ADDON_OPTIONS/, "Generic food add-ons list must not exist in Phase 2.1");
 assert.match(qrSvg, /<svg[^>]+>/i, "QR SVG must contain valid <svg> markup");
 
 const frontEndFiles = {

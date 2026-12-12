@@ -12,13 +12,17 @@ import {
   createEmptyOrder,
   filterMenuItems,
   formatWhatsAppOrderMessage,
+  getCatalogEntry,
+  getCustomizationGroups,
   makeOrderLineKey,
+  normalizeCustomizations,
   removeOrderLine,
   resolveContact,
   safeClearOrderDraft,
   safeLoadOrderDraft,
   safeSaveOrderDraft,
   setOrderNote,
+  updateOrderLineDetails,
   updateOrderLineQuantity
 } from "../assets/js/order-utils.js";
 import { createMenuController, UI_TEXT } from "../assets/js/app.js";
@@ -37,14 +41,13 @@ function test(name, fn) {
 
 console.log("Running Baba Sultan QR Menu — Phase 2 Acceptance Suite...");
 
-// 1. Contact & Number Conflict Check
-test("Centralized WhatsApp contact & no hardcoded phone digits", () => {
+// 1. Contact Confirmation & No Hardcoded Phone Digits Check
+test("Confirmed WhatsApp contact (0618717152) & no hardcoded phone digits", () => {
   const contact = resolveContact(baseData);
   assert.equal(contact.whatsappDisplay, "0618717152");
   assert.equal(contact.whatsappInternational, "252618717152");
   assert.equal(contact.whatsappUrl, "https://wa.me/252618717152");
-  assert.equal(contact.needsConfirmation, true);
-  assert.equal(contact.alternateCandidate, "0614891115");
+  assert.equal(contact.needsConfirmation, false);
 
   const direct = buildDirectWhatsAppUrl(baseData);
   assert.equal(direct, "https://wa.me/252618717152");
@@ -174,12 +177,16 @@ test("UI_TEXT parity across SO, AR, and EN with zero English leaks in ordering l
   for (const orderKey of [
     "orderNow",
     "addToOrder",
+    "saveChanges",
     "reviewOrder",
     "quantityLabel",
     "totalLabel",
     "clearOrder",
     "sendViaWhatsApp",
-    "removeItem"
+    "removeItem",
+    "customizeItem",
+    "freeOptionsHint",
+    "editOptions"
   ]) {
     assert.notEqual(UI_TEXT.ar[orderKey], UI_TEXT.en[orderKey], `Arabic leaked English for ${orderKey}`);
     assert.notEqual(UI_TEXT.so[orderKey], UI_TEXT.en[orderKey], `Somali leaked English for ${orderKey}`);
@@ -197,13 +204,15 @@ function createDomEnvironment() {
   return dom;
 }
 
-test("DOM flow (promotions.enabled=false): language switch, search, modal, drawer & empty guard", () => {
+test("DOM flow (promotions.enabled=false toggle): language switch, search, modal, drawer & empty guard", () => {
   const dom = createDomEnvironment();
   const doc = dom.window.document;
   const controller = createMenuController(doc, dom.window);
-  controller.loadDataObject(structuredClone(baseData));
+  const disabledData = structuredClone(baseData);
+  disabledData.promotions.enabled = false;
+  controller.loadDataObject(disabledData);
 
-  // Promotions hidden when enabled=false
+  // Promotions hidden when explicitly set enabled=false
   assert.equal(doc.querySelectorAll(".offer-card").length, 0);
   assert.equal(doc.querySelectorAll("[data-cat='special-offers']").length, 0);
   assert.equal(doc.querySelectorAll(".menu-card").length, 47);
@@ -266,13 +275,12 @@ test("DOM flow (promotions.enabled=false): language switch, search, modal, drawe
   assert.equal(doc.getElementById("footer-whatsapp-link").getAttribute("href"), "https://wa.me/252618717152");
 });
 
-test("DOM flow (promotions.enabled=true): displays all 5 offers + juice gallery & allows ordering offer", () => {
+test("DOM flow (default approved promotions.enabled=true): displays all 5 offers + juice gallery & allows ordering offer", () => {
+  assert.equal(baseData.promotions.enabled, true, "Promotions must be active by default in approved Phase 2.1 menu-data.json");
   const dom = createDomEnvironment();
   const doc = dom.window.document;
   const controller = createMenuController(doc, dom.window);
-  const enabledData = structuredClone(baseData);
-  enabledData.promotions.enabled = true;
-  controller.loadDataObject(enabledData);
+  controller.loadDataObject(structuredClone(baseData));
 
   assert.equal(doc.querySelectorAll("[data-cat='special-offers']").length, 1);
   assert.equal(doc.querySelectorAll(".offer-card").length, 5);
@@ -311,41 +319,172 @@ test("Single click on card Order Now / + / - adds or updates strictly 1 item eve
   assert.equal(doc.getElementById("order-bar-total").textContent, "$1.75");
 });
 
-test("Optional sauces & extra garlic add-ons work on food items in Modal & Cart Drawer, excluded on drinks, zero extra fee", () => {
+test("Phase 2.1 per-item customization profile isolation & disambiguation rules", () => {
+  const groupsOf = (id) => getCustomizationGroups(getCatalogEntry(baseData, id)).map((g) => g.id);
+
+  // Grilled chicken: spice + sauce only, never sugar/ice
+  assert.deepEqual(groupsOf("rubac-digaag"), ["spice-level", "sauce-choice"]);
+  assert.deepEqual(groupsOf("haf-digaag"), ["spice-level", "sauce-choice"]);
+  assert.deepEqual(groupsOf("hal-digaag"), ["spice-level", "sauce-choice"]);
+
+  // Drinks: never show sauce, spice, onion, salt, or fries
+  assert.deepEqual(groupsOf("cambe"), ["sugar-level", "ice-level"]);
+  assert.deepEqual(groupsOf("chocolate-cheek"), ["sugar-level"]);
+
+  // Burger: sauce-choice + burger-removals (no-onion) only
+  assert.deepEqual(groupsOf("burger"), ["sauce-choice", "burger-removals"]);
+
+  // Disambiguation: distinct profiles for Falafel vs Falafel Ukun, Shibisi vs Chicken Shibisi, Lug Broast vs Chicken Broast
+  assert.deepEqual(groupsOf("falafel"), ["sauce-choice", "spice-level"]);
+  assert.deepEqual(groupsOf("falafel-ukun"), ["spice-level"]);
+  assert.deepEqual(groupsOf("shibisi"), ["salt-level", "spice-level"]);
+  assert.deepEqual(groupsOf("chicken-shibisi"), ["sauce-choice", "spice-level"]);
+  assert.deepEqual(groupsOf("lug-broast"), ["sauce-choice", "spice-level"]);
+  assert.deepEqual(groupsOf("chicken-broast"), ["sauce-choice", "spice-level", "fries-choice"]);
+
+  // Non-customizable items remain clean
+  assert.deepEqual(groupsOf("bariis"), []);
+  assert.deepEqual(groupsOf("malawax"), []);
+  assert.deepEqual(groupsOf("offer-macsoub"), []);
+});
+
+test("Modal radios/checkboxes start unselected, keep distinct lines, allow Drawer Edit Options, preserve zero surcharge & trilingual WhatsApp text", () => {
   const dom = createDomEnvironment();
   const doc = dom.window.document;
   const controller = createMenuController(doc, dom.window);
   controller.loadDataObject(structuredClone(baseData));
 
-  // Drinks must NOT display garlic/sauce food add-ons
-  controller.openItemModal("cambe");
+  // Unspecified items hide customize trigger on card and in modal
+  assert.equal(doc.querySelector("[data-item-id='bariis'] .card-customize-btn"), null);
+  assert.ok(doc.querySelector("[data-item-id='chicken-broast'] .card-customize-btn"));
+  controller.openItemModal("bariis");
   assert.equal(doc.getElementById("modal-addons").hidden, true);
   controller.closeItemModal();
 
-  // Food items DO display sauces & extra garlic options
-  controller.openItemModal("shawarma");
+  // Drinks only display drink options (no food options)
+  controller.openItemModal("cambe");
   assert.equal(doc.getElementById("modal-addons").hidden, false);
-  doc.querySelector("#modal-addons [data-addon='extra-garlic']").click();
-  doc.querySelector("#modal-addons [data-addon='hot-sauce']").click();
+  assert.ok(doc.querySelector("#modal-addons [data-group='sugar-level']"));
+  assert.ok(doc.querySelector("#modal-addons [data-group='ice-level']"));
+  assert.equal(doc.querySelector("#modal-addons [data-group='sauce-choice']"), null);
+  assert.equal(doc.querySelector("#modal-addons [data-group='spice-level']"), null);
+  controller.closeItemModal();
+
+  // Open Chicken Broast ($2.50): verify NO radio/checkbox is pre-selected by default
+  controller.openItemModal("chicken-broast");
+  const initialInputs = [...doc.querySelectorAll("#modal-addons input")];
+  assert.ok(initialInputs.length >= 6);
+  assert.equal(initialInputs.some((input) => input.checked), false, "No customization option should be pre-selected");
+
+  // Select Hot sauce, Hot spice, No Fries -> Line 1 ($2.50)
+  const checkInput = (groupId, value) => {
+    const input = doc.querySelector(`#modal-addons input[data-group-id='${groupId}'][value='${value}']`);
+    assert.ok(input, `Missing option ${groupId}=${value}`);
+    input.checked = true;
+    input.dispatchEvent(new dom.window.Event("change", { bubbles: true }));
+  };
+  checkInput("sauce-choice", "hot");
+  checkInput("spice-level", "hot");
+  checkInput("fries-choice", "no-fries");
+  doc.getElementById("modal-add-btn").click();
+  assert.equal(doc.getElementById("order-bar-total").textContent, "$2.50");
+
+  // Add second Chicken Broast with Regular sauce + With Fries -> creates SEPARATE cart line ($5.00 total)
+  controller.openItemModal("chicken-broast");
+  checkInput("sauce-choice", "normal");
+  checkInput("fries-choice", "with-fries");
+  doc.getElementById("modal-add-btn").click();
+  assert.equal(doc.getElementById("order-bar-total").textContent, "$5.00");
+
+  // Add Burger with multi checkbox removal (no-onion) -> $1.25 -> total $6.25
+  controller.openItemModal("burger");
+  checkInput("burger-removals", "no-onion");
+  doc.getElementById("modal-add-btn").click();
+  assert.equal(doc.getElementById("order-bar-total").textContent, "$6.25");
+
+  // Add Large Cambe qty 2 ($0.50 * 2 = $1.00) with No Sugar + Less Ice -> total $7.25
+  controller.openItemModal("cambe");
+  doc.querySelector("#modal-sizes [data-size='large']").click();
+  checkInput("sugar-level", "no-sugar");
+  checkInput("ice-level", "less");
+  doc.getElementById("modal-qty-inc").click();
+  doc.getElementById("modal-add-btn").click();
+  assert.equal(doc.getElementById("order-bar-total").textContent, "$7.25");
+
+  // Open Cart Drawer: verify 4 distinct lines, Edit Options button works, & WhatsApp message formatting in AR/SO/EN
+  controller.openOrderDrawer();
+  assert.equal(doc.querySelectorAll(".drawer-line").length, 4);
+  const editBtns = doc.querySelectorAll(".drawer-edit-btn");
+  assert.equal(editBtns.length, 4);
+
+  // Edit Burger line in drawer to switch sauce-choice to no-sauce
+  const burgerLine = [...doc.querySelectorAll(".drawer-line")].find((li) => li.dataset.lineKey.startsWith("burger::"));
+  assert.ok(burgerLine);
+  burgerLine.querySelector(".drawer-edit-btn").click();
+  assert.equal(doc.getElementById("item-modal").hidden, false);
+  assert.equal(doc.getElementById("modal-add-btn").textContent, UI_TEXT.so.saveChanges);
+  assert.equal(doc.querySelector("#modal-addons input[value='no-onion']").checked, true);
+  checkInput("sauce-choice", "no-sauce");
   doc.getElementById("modal-add-btn").click();
 
-  assert.equal(doc.getElementById("order-bar-total").textContent, "$1.25");
+  // Total remains $7.25 (zero extra charges)
+  assert.equal(doc.getElementById("drawer-total").textContent, "$7.25");
 
-  // Open Cart Drawer, verify add-ons rendered & toggle extra-sauce directly in Cart
+  // Verify Arabic WhatsApp message with customizations (zero English leakage)
   controller.setLanguage("ar");
-  controller.openOrderDrawer();
-  assert.ok(doc.querySelector(".drawer-line-thumb"), "Cart renders food thumbnail");
-  const extraSauceChip = doc.querySelector(".drawer-addon-chip[data-addon='extra-sauce']");
-  assert.ok(extraSauceChip);
-  extraSauceChip.click();
+  const arHref = doc.getElementById("whatsapp-send-link").getAttribute("href");
+  const arMsg = new URL(arHref).searchParams.get("text");
+  assert.match(arMsg, /اختيار الصوص: حار/);
+  assert.match(arMsg, /البطاطس: بدون بطاطس/);
+  assert.match(arMsg, /استبعاد مكونات: بدون بصل/);
+  assert.match(arMsg, /مستوى السكر: بدون سكر/);
+  assert.match(arMsg, /الإجمالي: \$7\.25/);
+  assert.doesNotMatch(arMsg, /\b(Sauce Choice|Sugar Level|Quantity|Subtotal|Total)\b/);
 
-  const href = doc.getElementById("whatsapp-send-link").getAttribute("href");
-  const msg = new URL(href).searchParams.get("text");
-  assert.match(msg, /الإضافات:.*ثوم إضافي/);
-  assert.match(msg, /الإضافات:.*صوص إضافي/);
-  assert.match(msg, /الإضافات:.*صوص حار/);
-  assert.match(msg, /الإجمالي: \$1\.25/);
-  assert.doesNotMatch(msg, /\b(Add-ons|Quantity|Total)\b/);
+  // Verify Somali WhatsApp message
+  controller.setLanguage("so");
+  const soMsg = new URL(doc.getElementById("whatsapp-send-link").getAttribute("href")).searchParams.get("text");
+  assert.match(soMsg, /Doorashada Suugada: Basbaas/);
+  assert.match(soMsg, /Baradhada: Baradho la'aan/);
+  assert.match(soMsg, /Wax laga saaro: Basal la'aan/);
+  assert.match(soMsg, /Heerka Sonkorta: Sonkor la'aan/);
+  assert.match(soMsg, /Wadarta Guud: \$7\.25/);
+  assert.doesNotMatch(soMsg, /\b(Sauce Choice|Sugar|Fries|Quantity|Subtotal|Total)\b/);
+
+  // Verify English WhatsApp message
+  controller.setLanguage("en");
+  const enMsg = new URL(doc.getElementById("whatsapp-send-link").getAttribute("href")).searchParams.get("text");
+  assert.match(enMsg, /Sauce Choice: Spicy/);
+  assert.match(enMsg, /Fries: No Fries/);
+  assert.match(enMsg, /Remove Ingredients: No Onion/);
+  assert.match(enMsg, /Sugar: No Sugar/);
+  assert.match(enMsg, /Total: \$7\.25/);
+});
+
+test("Draft persistence preserves valid customizations & strips forged/inappropriate options", () => {
+  const mem = new Map();
+  const fakeStorage = {
+    getItem: (k) => (mem.has(k) ? mem.get(k) : null),
+    setItem: (k, v) => mem.set(k, String(v)),
+    removeItem: (k) => mem.delete(k)
+  };
+  fakeStorage.setItem(
+    "baba-sultan-order-draft-v2",
+    JSON.stringify({
+      lines: [
+        { id: "cambe", sizeId: "small", quantity: 1, customizations: { "sugar-level": "no-sugar", "sauce-choice": "hot" } },
+        { id: "bariis", sizeId: null, quantity: 1, customizations: { "extra-garlic": "yes" } }
+      ],
+      note: "Keep ice minimal"
+    })
+  );
+
+  const loaded = safeLoadOrderDraft(fakeStorage, baseData);
+  const summary = calculateOrderSummary(loaded, baseData, "en");
+  assert.equal(summary.lines.length, 2);
+  assert.deepEqual(summary.lines[0].customizations, { "sugar-level": "no-sugar" });
+  assert.deepEqual(summary.lines[1].customizations, {});
+  assert.equal(summary.totalAmount, 1.0);
 });
 
 // 7. QR Code Pixel Decode & Print Page Verification
@@ -370,9 +509,10 @@ test("QR PNG pixel decode matches official GitHub Pages URL & print card is vali
 test("Responsive stylesheets define mobile/tablet/desktop rules and >=44px touch targets", () => {
   const css = read("assets/css/brand-refresh.css");
   assert.match(css, /min-height:\s*44px/);
+  assert.match(css, /\.custom-option[^}]*min-height:\s*44px/);
   assert.match(css, /@media\(min-width:700px\)/);
   assert.match(css, /@media\(max-width:520px\)/);
   assert.match(css, /@media print/);
 });
 
-console.log(`\nALL ${passed} PHASE 2 ACCEPTANCE TESTS PASSED.`);
+console.log(`\nALL ${passed} PHASE 2.1 ACCEPTANCE TESTS PASSED.`);

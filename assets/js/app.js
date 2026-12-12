@@ -1,15 +1,13 @@
 import {
   addOrderLine,
-  ADDON_ELIGIBLE_CATEGORIES,
   buildDirectWhatsAppUrl,
   buildWhatsAppOrderUrl,
   calculateOrderSummary,
   createEmptyOrder,
   filterMenuItems,
-  FOOD_ADDON_OPTIONS,
   formatMoney,
-  getAvailableAddonsForEntry,
   getCatalogEntry,
+  getCustomizationGroups,
   localizedText,
   makeOrderLineKey,
   removeOrderLine,
@@ -19,7 +17,7 @@ import {
   safeLoadOrderDraft,
   safeSaveOrderDraft,
   setOrderNote,
-  toggleOrderLineAddon,
+  updateOrderLineDetails,
   updateOrderLineQuantity
 } from "./order-utils.js";
 
@@ -60,6 +58,7 @@ export const UI_TEXT = {
     offerIncluded: "Waxa ku jira",
     orderNow: "Dalbo Hadda",
     addToOrder: "Ku dar Dalabka",
+    saveChanges: "Kaydi Isbeddelka",
     reviewOrder: "Eeg oo Dir Dalabka",
     whatsappFab: "Dalabka WhatsApp",
     whatsappFooterPrefix: "Dalabyada WhatsApp",
@@ -83,9 +82,9 @@ export const UI_TEXT = {
     increaseQty: "Kordhi tirada",
     qrPrintLink: "Kaarka QR ee Daabacaadda",
     imageCreditsLink: "Ilaha Sawirrada",
-    addonsTitle: "Dheeraad ikhtiyaari ah (Bilaash)",
-    addonsHint: "Dooro soos ama toon dheeraad ah haddii aad rabto",
-    customizeItem: "Soos & Toon"
+    customizeItem: "Dooro Ikhtiyaar",
+    freeOptionsHint: "Doorashooyin bilaash ah (ikhtiyaari)",
+    editOptions: "Beddel Doorashada"
   },
   ar: {
     skip: "انتقل إلى قائمة الطعام",
@@ -123,6 +122,7 @@ export const UI_TEXT = {
     offerIncluded: "محتويات العرض",
     orderNow: "اطلب الآن",
     addToOrder: "أضف إلى الطلب",
+    saveChanges: "حفظ التعديلات",
     reviewOrder: "مراجعة وإرسال الطلب",
     whatsappFab: "طلبات واتساب",
     whatsappFooterPrefix: "للطلب عبر واتساب",
@@ -146,9 +146,9 @@ export const UI_TEXT = {
     increaseQty: "زيادة الكمية",
     qrPrintLink: "صفحة طباعة رمز QR",
     imageCreditsLink: "مصادر الصور",
-    addonsTitle: "إضافات ومكونات اختيارية (مجانية)",
-    addonsHint: "اختر الصوصات أو زيادة الثوم حسب رغبتك",
-    customizeItem: "صوصات / ثوم إضافي"
+    customizeItem: "تخصيص الخيارات",
+    freeOptionsHint: "خيارات تحضير مجانية (اختياري)",
+    editOptions: "تعديل الخيارات"
   },
   en: {
     skip: "Skip to menu",
@@ -186,6 +186,7 @@ export const UI_TEXT = {
     offerIncluded: "Offer includes",
     orderNow: "Order Now",
     addToOrder: "Add to Order",
+    saveChanges: "Save Changes",
     reviewOrder: "Review & Send Order",
     whatsappFab: "WhatsApp Orders",
     whatsappFooterPrefix: "WhatsApp Orders",
@@ -209,9 +210,9 @@ export const UI_TEXT = {
     increaseQty: "Increase quantity",
     qrPrintLink: "QR Print Page",
     imageCreditsLink: "Image credits",
-    addonsTitle: "Optional Add-ons (Free)",
-    addonsHint: "Choose extra garlic or sauces if desired",
-    customizeItem: "Sauces & Extra Garlic"
+    customizeItem: "Customize Options",
+    freeOptionsHint: "Free preparation options (optional)",
+    editOptions: "Edit Options"
   }
 };
 
@@ -248,7 +249,8 @@ export function createMenuController(doc = document, win = window) {
     modalEntryId: null,
     modalSizeId: null,
     modalQty: 1,
-    modalAddons: []
+    modalCustomizations: {},
+    editingLineKey: null
   };
 
   function safeInitialLanguage() {
@@ -348,7 +350,13 @@ export function createMenuController(doc = document, win = window) {
       renderOrderBar();
       if (!doc.getElementById("order-drawer")?.hidden) renderOrderDrawer();
       if (!doc.getElementById("item-modal")?.hidden && state.modalEntryId) {
-        openItemModal(state.modalEntryId, state.modalSizeId, state.modalQty);
+        openItemModal(
+          state.modalEntryId,
+          state.modalSizeId,
+          state.modalQty,
+          state.modalCustomizations,
+          state.editingLineKey
+        );
       }
     }
   }
@@ -420,14 +428,14 @@ export function createMenuController(doc = document, win = window) {
     const name = localizedText(item.name, lang);
     const description = localizedText(item.description, lang);
     const selectedSizeId = getSelectedSizeId(item);
-    const supportsAddons = ADDON_ELIGIBLE_CATEGORIES.has(item.categoryId);
+    const groups = getCustomizationGroups({ kind: "item", entry: item });
     const subtitleMarkup =
       item.sourceName && item.sourceName !== name
         ? `<p class="item-source-sub">${escapeHtml(item.sourceName)}</p>`
         : "";
     const descriptionMarkup = description ? `<p class="item-description">${escapeHtml(description)}</p>` : "";
     const customizeMarkup =
-      supportsAddons && item.available !== false
+      groups.length > 0 && item.available !== false
         ? `<button type="button" class="card-customize-btn" data-action="open-modal" data-id="${escapeHtml(item.id)}">+ ${escapeHtml(labels.customizeItem)}</button>`
         : "";
 
@@ -455,6 +463,7 @@ export function createMenuController(doc = document, win = window) {
     const labels = UI_TEXT[lang];
     const name = localizedText(offer.name, lang);
     const included = (offer.includes || []).map((line) => localizedText(line, lang)).filter(Boolean);
+    const groups = getCustomizationGroups({ kind: "offer", entry: offer });
     const normalPrice =
       offer.regularPrice && Number.isFinite(offer.regularPrice.amount)
         ? `<div class="offer-regular"><span>${escapeHtml(labels.regularPrice)}</span><s>${formatMoney(offer.regularPrice.amount, offer.regularPrice.currency)}</s></div>`
@@ -467,6 +476,10 @@ export function createMenuController(doc = document, win = window) {
       ? `<div class="offer-includes"><h5>${escapeHtml(labels.offerIncluded)}</h5><ul>${included.map((text) => `<li>${escapeHtml(text)}</li>`).join("")}</ul></div>`
       : "";
     const description = localizedText(offer.description, lang);
+    const customizeMarkup =
+      groups.length > 0
+        ? `<button type="button" class="card-customize-btn" data-action="open-modal" data-id="${escapeHtml(offer.id)}">+ ${escapeHtml(labels.customizeItem)}</button>`
+        : "";
 
     return `<article class="offer-card" data-item-id="${escapeHtml(offer.id)}">
       <button type="button" class="card-media-trigger" data-action="open-modal" data-id="${escapeHtml(offer.id)}" aria-label="${escapeHtml(name)}">
@@ -480,7 +493,7 @@ export function createMenuController(doc = document, win = window) {
         <div class="card-order-slot">
           ${renderCardOrderControl(offer.id, null, true)}
         </div>
-        <button type="button" class="card-customize-btn" data-action="open-modal" data-id="${escapeHtml(offer.id)}">+ ${escapeHtml(labels.customizeItem)}</button>
+        ${customizeMarkup}
       </div>
     </article>`;
   }
@@ -663,14 +676,15 @@ export function createMenuController(doc = document, win = window) {
           const thumbMarkup = line.image
             ? `<img class="drawer-line-thumb" src="${escapeHtml(line.image)}" alt="${escapeHtml(line.name)}" width="52" height="52" loading="lazy">`
             : "";
-          const addonsMarkup = line.supportsAddons
-            ? `<div class="drawer-line-addons" role="group" aria-label="${escapeHtml(labels.addonsTitle)}">
-                ${FOOD_ADDON_OPTIONS.map((opt) => {
-                  const pressed = line.addons.includes(opt.id);
-                  return `<button type="button" class="drawer-addon-chip" data-action="drawer-addon" data-key="${escapeHtml(line.key)}" data-addon="${escapeHtml(opt.id)}" aria-pressed="${pressed}">${pressed ? "✓ " : "+ "}${escapeHtml(localizedText(opt.label, state.lang))}</button>`;
-                }).join("")}
-              </div>`
+          const detailsMarkup = line.customizationDetails.length
+            ? `<ul class="drawer-line-customizations">${line.customizationDetails
+                .map((d) => `<li><span>${escapeHtml(d.groupLabel)}:</span> <strong>${escapeHtml(d.valueText)}</strong></li>`)
+                .join("")}</ul>`
             : "";
+          const editBtnMarkup = line.supportsCustomization
+            ? `<button type="button" class="drawer-edit-btn" data-action="drawer-edit" data-key="${escapeHtml(line.key)}">${escapeHtml(labels.editOptions)}</button>`
+            : "";
+
           return `<li class="drawer-line" data-line-key="${escapeHtml(line.key)}">
             <div class="drawer-line-main">
               <div class="drawer-line-head">
@@ -686,13 +700,14 @@ export function createMenuController(doc = document, win = window) {
                 </div>
                 <button type="button" class="drawer-remove-btn" data-action="drawer-remove" data-key="${escapeHtml(line.key)}" aria-label="${escapeHtml(labels.removeItem)}">×</button>
               </div>
-              ${addonsMarkup}
+              ${detailsMarkup}
               <div class="drawer-line-controls">
                 <div class="qty-stepper">
                   <button type="button" class="qty-btn" data-action="drawer-dec" data-key="${escapeHtml(line.key)}" aria-label="${escapeHtml(labels.decreaseQty)}">−</button>
                   <span class="qty-val">${line.quantity}</span>
                   <button type="button" class="qty-btn" data-action="drawer-inc" data-key="${escapeHtml(line.key)}" aria-label="${escapeHtml(labels.increaseQty)}">+</button>
                 </div>
+                ${editBtnMarkup}
                 <strong class="drawer-line-subtotal">${formatMoney(line.subtotal, line.currency)}</strong>
               </div>
             </div>
@@ -722,9 +737,13 @@ export function createMenuController(doc = document, win = window) {
     if (!state.data || !state.modalEntryId) return;
     const match = getCatalogEntry(state.data, state.modalEntryId);
     const priceInfo = resolveEntryUnitPrice(match, state.modalSizeId);
+    const unitPriceNode = doc.getElementById("modal-unit-price");
     const subtotalNode = doc.getElementById("modal-subtotal");
     const qtyNode = doc.getElementById("modal-qty-val");
     if (qtyNode) qtyNode.textContent = String(state.modalQty);
+    if (unitPriceNode) {
+      unitPriceNode.textContent = priceInfo ? formatMoney(priceInfo.amount, priceInfo.currency) : "";
+    }
     if (subtotalNode) {
       subtotalNode.textContent = priceInfo
         ? formatMoney(priceInfo.amount * state.modalQty, priceInfo.currency)
@@ -732,7 +751,13 @@ export function createMenuController(doc = document, win = window) {
     }
   }
 
-  function openItemModal(entryId, presetSizeId = null, presetQty = 1) {
+  function openItemModal(
+    entryId,
+    presetSizeId = null,
+    presetQty = 1,
+    presetCustomizations = null,
+    editingLineKey = null
+  ) {
     if (!state.data) return;
     const match = getCatalogEntry(state.data, entryId);
     if (!match) return;
@@ -749,11 +774,16 @@ export function createMenuController(doc = document, win = window) {
     const addonsNode = doc.getElementById("modal-addons");
     const addBtn = doc.getElementById("modal-add-btn");
 
-    const switchingLanguageOnSameModal = state.modalEntryId === entryId;
+    const sameSessionReRender = state.modalEntryId === entryId && state.editingLineKey === editingLineKey && presetCustomizations === null;
     state.modalEntryId = entryId;
+    state.editingLineKey = editingLineKey;
     state.modalQty = Math.max(1, presetQty);
-    if (!switchingLanguageOnSameModal) {
-      state.modalAddons = [];
+
+    if (presetCustomizations && typeof presetCustomizations === "object") {
+      state.modalCustomizations = structuredClone(presetCustomizations);
+    } else if (!sameSessionReRender) {
+      // Do not pre-select unnecessary defaults (§7)
+      state.modalCustomizations = {};
     }
 
     const name = localizedText(entry.name, lang);
@@ -816,22 +846,43 @@ export function createMenuController(doc = document, win = window) {
       sizesNode.hidden = true;
     }
 
-    const availableAddons = getAvailableAddonsForEntry(match);
+    const groups = getCustomizationGroups(match);
     if (addonsNode) {
-      if (availableAddons.length && (match.kind === "offer" || entry.available !== false)) {
+      if (groups.length && (match.kind === "offer" || entry.available !== false)) {
         addonsNode.innerHTML = `
           <div class="modal-addons-head">
-            <h4>${escapeHtml(labels.addonsTitle)}</h4>
-            <p>${escapeHtml(labels.addonsHint)}</p>
+            <p>${escapeHtml(labels.freeOptionsHint)}</p>
           </div>
-          <div class="addon-chips">
-            ${availableAddons
-              .map((opt) => {
-                const pressed = state.modalAddons.includes(opt.id);
-                return `<button type="button" class="addon-chip" data-action="modal-addon" data-addon="${escapeHtml(opt.id)}" aria-pressed="${pressed}">${pressed ? "✓ " : "+ "}${escapeHtml(localizedText(opt.label, lang))}</button>`;
-              })
-              .join("")}
-          </div>`;
+          ${groups
+            .map((group) => {
+              const isMulti = group.type === "multi";
+              const inputType = isMulti ? "checkbox" : "radio";
+              const currentSelection = state.modalCustomizations[group.id];
+              const optionsHtml = group.options
+                .map((opt) => {
+                  const checked = isMulti
+                    ? Array.isArray(currentSelection) && currentSelection.includes(opt.id)
+                    : currentSelection === opt.id;
+                  return `<label class="custom-option${checked ? " is-selected" : ""}">
+                    <input
+                      type="${inputType}"
+                      name="custom-${escapeHtml(group.id)}"
+                      value="${escapeHtml(opt.id)}"
+                      data-group-id="${escapeHtml(group.id)}"
+                      data-group-type="${escapeHtml(group.type || "single")}"
+                      ${checked ? "checked" : ""}
+                    >
+                    <span>${escapeHtml(localizedText(opt.label, lang))}</span>
+                  </label>`;
+                })
+                .join("");
+
+              return `<fieldset class="custom-group" data-group="${escapeHtml(group.id)}">
+                <legend class="custom-group-title">${escapeHtml(localizedText(group.label, lang))}</legend>
+                <div class="custom-options-grid">${optionsHtml}</div>
+              </fieldset>`;
+            })
+            .join("")}`;
         addonsNode.hidden = false;
       } else {
         addonsNode.innerHTML = "";
@@ -842,7 +893,11 @@ export function createMenuController(doc = document, win = window) {
     if (addBtn) {
       const available = match.kind === "offer" || entry.available !== false;
       addBtn.disabled = !available;
-      addBtn.textContent = available ? labels.addToOrder : labels.unavailable;
+      if (!available) {
+        addBtn.textContent = labels.unavailable;
+      } else {
+        addBtn.textContent = state.editingLineKey ? labels.saveChanges : labels.addToOrder;
+      }
     }
 
     updateModalSubtotal();
@@ -853,7 +908,8 @@ export function createMenuController(doc = document, win = window) {
     const modal = doc.getElementById("item-modal");
     if (modal) modal.hidden = true;
     state.modalEntryId = null;
-    state.modalAddons = [];
+    state.editingLineKey = null;
+    state.modalCustomizations = {};
   }
 
   function openOrderDrawer() {
@@ -961,22 +1017,37 @@ export function createMenuController(doc = document, win = window) {
           });
           updateModalSubtotal();
         }
-        const addonBtn = event.target.closest("[data-action='modal-addon']");
-        if (addonBtn) {
-          const addonId = addonBtn.dataset.addon;
-          if (addonId) {
-            state.modalAddons = state.modalAddons.includes(addonId)
-              ? state.modalAddons.filter((id) => id !== addonId)
-              : [...state.modalAddons, addonId];
-            itemModal.querySelectorAll("[data-action='modal-addon']").forEach((btn) => {
-              const active = state.modalAddons.includes(btn.dataset.addon);
-              const opt = FOOD_ADDON_OPTIONS.find((item) => item.id === btn.dataset.addon);
-              btn.setAttribute("aria-pressed", String(active));
-              if (opt) {
-                btn.textContent = `${active ? "✓ " : "+ "}${localizedText(opt.label, state.lang)}`;
-              }
-            });
+      }, listenerOpts);
+
+      itemModal.addEventListener("change", (event) => {
+        const input = event.target.closest("input[data-group-id]");
+        if (!input) return;
+        const groupId = input.dataset.groupId;
+        const groupType = input.dataset.groupType || "single";
+        const optionValue = input.value;
+
+        if (groupType === "multi") {
+          const prev = Array.isArray(state.modalCustomizations[groupId]) ? state.modalCustomizations[groupId] : [];
+          const next = input.checked
+            ? [...new Set([...prev, optionValue])]
+            : prev.filter((id) => id !== optionValue);
+          if (next.length) {
+            state.modalCustomizations[groupId] = next;
+          } else {
+            delete state.modalCustomizations[groupId];
           }
+        } else {
+          if (input.checked) {
+            state.modalCustomizations[groupId] = optionValue;
+          }
+        }
+
+        const fieldset = input.closest(".custom-group");
+        if (fieldset) {
+          fieldset.querySelectorAll(".custom-option").forEach((labelEl) => {
+            const box = labelEl.querySelector("input");
+            labelEl.classList.toggle("is-selected", Boolean(box?.checked));
+          });
         }
       }, listenerOpts);
     }
@@ -1004,14 +1075,20 @@ export function createMenuController(doc = document, win = window) {
         if (state.modalSizeId) {
           state.selectedSizes.set(state.modalEntryId, state.modalSizeId);
         }
-        const next = addOrderLine(
-          state.order,
-          state.data,
-          state.modalEntryId,
-          state.modalSizeId,
-          state.modalQty,
-          state.modalAddons
-        );
+        const next = state.editingLineKey
+          ? updateOrderLineDetails(state.order, state.data, state.editingLineKey, {
+              sizeId: state.modalSizeId,
+              quantity: state.modalQty,
+              customizations: state.modalCustomizations
+            })
+          : addOrderLine(
+              state.order,
+              state.data,
+              state.modalEntryId,
+              state.modalSizeId,
+              state.modalQty,
+              state.modalCustomizations
+            );
         commitOrder(next);
         closeItemModal();
       }, listenerOpts);
@@ -1035,8 +1112,17 @@ export function createMenuController(doc = document, win = window) {
           commitOrder(updateOrderLineQuantity(state.order, key, current - 1));
         } else if (action === "drawer-remove" && key) {
           commitOrder(removeOrderLine(state.order, key));
-        } else if (action === "drawer-addon" && key && actionEl.dataset.addon) {
-          commitOrder(toggleOrderLineAddon(state.order, state.data, key, actionEl.dataset.addon));
+        } else if (action === "drawer-edit" && key) {
+          const targetLine = state.order.lines.find((l) => l.key === key);
+          if (targetLine) {
+            openItemModal(
+              targetLine.id,
+              targetLine.sizeId || null,
+              targetLine.quantity,
+              targetLine.customizations || {},
+              targetLine.key
+            );
+          }
         }
       }, listenerOpts);
     }

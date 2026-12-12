@@ -23,9 +23,8 @@
       "whatsappDisplay": "0618717152",
       "whatsappInternational": "252618717152",
       "whatsappUrl": "https://wa.me/252618717152",
-      "whatsappNeedsOwnerConfirmation": true,
-      "whatsappAlternateCandidate": "0614891115",
-      "whatsappAuditNote": "Conflict detected between current menu config (0618717152) and prior restaurant identity record (0614891115). Retained 0618717152 from latest codebase pending final commercial confirmation by owner."
+      "whatsappNeedsOwnerConfirmation": false,
+      "historicalAlternateNote": "Owner confirmed 0618717152 (252618717152) as official active WhatsApp number for Phase 2.1; historical candidate 0614891115 retired from operational links."
     },
     "realFoodPhotosAvailable": false,
     "notes": [
@@ -173,7 +172,11 @@
       "image": "./assets/images/menu/bariis.webp",
       "available": true,
       "sortOrder": 1,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": false,
+        "groups": []
+      }
     },
     {
       "id": "baasto",
@@ -198,7 +201,11 @@
       "image": "./assets/images/menu/baasto.webp",
       "available": true,
       "sortOrder": 2,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": false,
+        "groups": []
+      }
     },
     {
       "id": "bariis-digaag-issaar",
@@ -223,7 +230,11 @@
       "image": "./assets/images/menu/bariis-digaag-issaar.webp",
       "available": true,
       "sortOrder": 3,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": false,
+        "groups": []
+      }
     },
     {
       "id": "bariis-hilib-issaar",
@@ -248,7 +259,11 @@
       "image": "./assets/images/menu/bariis-hilib-issaar.webp",
       "available": true,
       "sortOrder": 4,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": false,
+        "groups": []
+      }
     },
     {
       "id": "rubac-digaag",
@@ -273,7 +288,97 @@
       "image": "./assets/images/menu/rubac-digaag.webp",
       "available": true,
       "sortOrder": 5,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "spice-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى الشطة",
+              "so": "Heerka Basbaaska",
+              "en": "Spice Level"
+            },
+            "options": [
+              {
+                "id": "no-spice",
+                "label": {
+                  "ar": "بدون شطة",
+                  "so": "Basbaas la'aan",
+                  "en": "No Spice"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "mild",
+                "label": {
+                  "ar": "خفيف",
+                  "so": "Dhexdhexaad yar",
+                  "en": "Mild"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "عادي",
+                  "so": "Caadi",
+                  "en": "Regular"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "hot",
+                "label": {
+                  "ar": "حار",
+                  "so": "Basbaas kulul",
+                  "en": "Spicy"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          },
+          {
+            "id": "sauce-choice",
+            "type": "single",
+            "label": {
+              "ar": "اختيار الصوص",
+              "so": "Doorashada Suugada",
+              "en": "Sauce Choice"
+            },
+            "options": [
+              {
+                "id": "normal",
+                "label": {
+                  "ar": "عادي",
+                  "so": "Caadi",
+                  "en": "Regular"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "hot",
+                "label": {
+                  "ar": "حار",
+                  "so": "Basbaas",
+                  "en": "Spicy"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "no-sauce",
+                "label": {
+                  "ar": "بدون صوص",
+                  "so": "Suugo la'aan",
+                  "en": "No Sauce"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "haf-digaag",
@@ -298,7 +403,97 @@
       "image": "./assets/images/menu/haf-digaag.webp",
       "available": true,
       "sortOrder": 6,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "spice-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى الشطة",
+              "so": "Heerka Basbaaska",
+              "en": "Spice Level"
+            },
+            "options": [
+              {
+                "id": "no-spice",
+                "label": {
+                  "ar": "بدون شطة",
+                  "so": "Basbaas la'aan",
+                  "en": "No Spice"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "mild",
+                "label": {
+                  "ar": "خفيف",
+                  "so": "Dhexdhexaad yar",
+                  "en": "Mild"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "عادي",
+                  "so": "Caadi",
+                  "en": "Regular"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "hot",
+                "label": {
+                  "ar": "حار",
+                  "so": "Basbaas kulul",
+                  "en": "Spicy"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          },
+          {
+            "id": "sauce-choice",
+            "type": "single",
+            "label": {
+              "ar": "اختيار الصوص",
+              "so": "Doorashada Suugada",
+              "en": "Sauce Choice"
+            },
+            "options": [
+              {
+                "id": "normal",
+                "label": {
+                  "ar": "عادي",
+                  "so": "Caadi",
+                  "en": "Regular"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "hot",
+                "label": {
+                  "ar": "حار",
+                  "so": "Basbaas",
+                  "en": "Spicy"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "no-sauce",
+                "label": {
+                  "ar": "بدون صوص",
+                  "so": "Suugo la'aan",
+                  "en": "No Sauce"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "hal-digaag",
@@ -323,7 +518,97 @@
       "image": "./assets/images/menu/hal-digaag.webp",
       "available": true,
       "sortOrder": 7,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "spice-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى الشطة",
+              "so": "Heerka Basbaaska",
+              "en": "Spice Level"
+            },
+            "options": [
+              {
+                "id": "no-spice",
+                "label": {
+                  "ar": "بدون شطة",
+                  "so": "Basbaas la'aan",
+                  "en": "No Spice"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "mild",
+                "label": {
+                  "ar": "خفيف",
+                  "so": "Dhexdhexaad yar",
+                  "en": "Mild"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "عادي",
+                  "so": "Caadi",
+                  "en": "Regular"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "hot",
+                "label": {
+                  "ar": "حار",
+                  "so": "Basbaas kulul",
+                  "en": "Spicy"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          },
+          {
+            "id": "sauce-choice",
+            "type": "single",
+            "label": {
+              "ar": "اختيار الصوص",
+              "so": "Doorashada Suugada",
+              "en": "Sauce Choice"
+            },
+            "options": [
+              {
+                "id": "normal",
+                "label": {
+                  "ar": "عادي",
+                  "so": "Caadi",
+                  "en": "Regular"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "hot",
+                "label": {
+                  "ar": "حار",
+                  "so": "Basbaas",
+                  "en": "Spicy"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "no-sauce",
+                "label": {
+                  "ar": "بدون صوص",
+                  "so": "Suugo la'aan",
+                  "en": "No Sauce"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "haf-saxan-kabaab",
@@ -348,7 +633,11 @@
       "image": "./assets/images/menu/haf-saxan-kabaab.webp",
       "available": true,
       "sortOrder": 8,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": false,
+        "groups": []
+      }
     },
     {
       "id": "saxan-kabaab",
@@ -373,7 +662,11 @@
       "image": "./assets/images/menu/saxan-kabaab.webp",
       "available": true,
       "sortOrder": 9,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": false,
+        "groups": []
+      }
     },
     {
       "id": "lug-broast",
@@ -399,7 +692,88 @@
       "available": true,
       "sortOrder": 10,
       "imageSource": "ai-generated-illustrative",
-      "visualBrief": "Photograph one single broasted chicken leg with one serving of French fries. Do not add bread, juice, extra chicken pieces, or text."
+      "visualBrief": "Photograph one single broasted chicken leg with one serving of French fries. Do not add bread, juice, extra chicken pieces, or text.",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "sauce-choice",
+            "type": "single",
+            "label": {
+              "ar": "اختيار الصوص",
+              "so": "Doorashada Suugada",
+              "en": "Sauce Choice"
+            },
+            "options": [
+              {
+                "id": "normal",
+                "label": {
+                  "ar": "عادي",
+                  "so": "Caadi",
+                  "en": "Regular"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "hot",
+                "label": {
+                  "ar": "حار",
+                  "so": "Basbaas",
+                  "en": "Spicy"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "no-sauce",
+                "label": {
+                  "ar": "بدون صوص",
+                  "so": "Suugo la'aan",
+                  "en": "No Sauce"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          },
+          {
+            "id": "spice-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى الشطة",
+              "so": "Heerka Basbaaska",
+              "en": "Spice Level"
+            },
+            "options": [
+              {
+                "id": "mild",
+                "label": {
+                  "ar": "خفيف",
+                  "so": "Dhexdhexaad yar",
+                  "en": "Mild"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "عادي",
+                  "so": "Caadi",
+                  "en": "Regular"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "hot",
+                "label": {
+                  "ar": "حار",
+                  "so": "Basbaas kulul",
+                  "en": "Spicy"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "chicken-broast",
@@ -425,7 +799,117 @@
       "available": true,
       "sortOrder": 11,
       "imageSource": "ai-generated-illustrative",
-      "visualBrief": "Photograph the complete Chicken Broast meal: one chicken leg, one chicken breast, a small portion of French fries, bread, and one natural juice. Keep it clearly different from Lug Broast; do not omit or substitute components."
+      "visualBrief": "Photograph the complete Chicken Broast meal: one chicken leg, one chicken breast, a small portion of French fries, bread, and one natural juice. Keep it clearly different from Lug Broast; do not omit or substitute components.",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "sauce-choice",
+            "type": "single",
+            "label": {
+              "ar": "اختيار الصوص",
+              "so": "Doorashada Suugada",
+              "en": "Sauce Choice"
+            },
+            "options": [
+              {
+                "id": "normal",
+                "label": {
+                  "ar": "عادي",
+                  "so": "Caadi",
+                  "en": "Regular"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "hot",
+                "label": {
+                  "ar": "حار",
+                  "so": "Basbaas",
+                  "en": "Spicy"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "no-sauce",
+                "label": {
+                  "ar": "بدون صوص",
+                  "so": "Suugo la'aan",
+                  "en": "No Sauce"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          },
+          {
+            "id": "spice-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى الشطة",
+              "so": "Heerka Basbaaska",
+              "en": "Spice Level"
+            },
+            "options": [
+              {
+                "id": "mild",
+                "label": {
+                  "ar": "خفيف",
+                  "so": "Dhexdhexaad yar",
+                  "en": "Mild"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "عادي",
+                  "so": "Caadi",
+                  "en": "Regular"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "hot",
+                "label": {
+                  "ar": "حار",
+                  "so": "Basbaas kulul",
+                  "en": "Spicy"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          },
+          {
+            "id": "fries-choice",
+            "type": "single",
+            "label": {
+              "ar": "البطاطس",
+              "so": "Baradhada",
+              "en": "Fries"
+            },
+            "options": [
+              {
+                "id": "with-fries",
+                "label": {
+                  "ar": "عادي (مع بطاطس)",
+                  "so": "Caadi (Baradho leh)",
+                  "en": "Regular (With Fries)"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "no-fries",
+                "label": {
+                  "ar": "بدون بطاطس",
+                  "so": "Baradho la'aan",
+                  "en": "No Fries"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "shakshuuko-2-sawayad",
@@ -450,7 +934,59 @@
       "image": "./assets/images/menu/shakshuuko-2-sawayad.webp",
       "available": true,
       "sortOrder": 12,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "spice-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى الشطة",
+              "so": "Heerka Basbaaska",
+              "en": "Spice Level"
+            },
+            "options": [
+              {
+                "id": "no-spice",
+                "label": {
+                  "ar": "بدون شطة",
+                  "so": "Basbaas la'aan",
+                  "en": "No Spice"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "mild",
+                "label": {
+                  "ar": "خفيف",
+                  "so": "Dhexdhexaad yar",
+                  "en": "Mild"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "عادي",
+                  "so": "Caadi",
+                  "en": "Regular"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "hot",
+                "label": {
+                  "ar": "حار",
+                  "so": "Basbaas kulul",
+                  "en": "Spicy"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "fool-2-sawayad",
@@ -475,7 +1011,59 @@
       "image": "./assets/images/menu/fool-2-sawayad.webp",
       "available": true,
       "sortOrder": 13,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "spice-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى الشطة",
+              "so": "Heerka Basbaaska",
+              "en": "Spice Level"
+            },
+            "options": [
+              {
+                "id": "no-spice",
+                "label": {
+                  "ar": "بدون شطة",
+                  "so": "Basbaas la'aan",
+                  "en": "No Spice"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "mild",
+                "label": {
+                  "ar": "خفيف",
+                  "so": "Dhexdhexaad yar",
+                  "en": "Mild"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "عادي",
+                  "so": "Caadi",
+                  "en": "Regular"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "hot",
+                "label": {
+                  "ar": "حار",
+                  "so": "Basbaas kulul",
+                  "en": "Spicy"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "beer-2-sawayad",
@@ -500,7 +1088,59 @@
       "image": "./assets/images/menu/beer-2-sawayad.webp",
       "available": true,
       "sortOrder": 14,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "spice-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى الشطة",
+              "so": "Heerka Basbaaska",
+              "en": "Spice Level"
+            },
+            "options": [
+              {
+                "id": "no-spice",
+                "label": {
+                  "ar": "بدون شطة",
+                  "so": "Basbaas la'aan",
+                  "en": "No Spice"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "mild",
+                "label": {
+                  "ar": "خفيف",
+                  "so": "Dhexdhexaad yar",
+                  "en": "Mild"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "عادي",
+                  "so": "Caadi",
+                  "en": "Regular"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "hot",
+                "label": {
+                  "ar": "حار",
+                  "so": "Basbaas kulul",
+                  "en": "Spicy"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "sawayad",
@@ -525,7 +1165,11 @@
       "image": "./assets/images/menu/sawayad.webp",
       "available": true,
       "sortOrder": 15,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": false,
+        "groups": []
+      }
     },
     {
       "id": "malawax",
@@ -550,7 +1194,11 @@
       "image": "./assets/images/menu/malawax.webp",
       "available": true,
       "sortOrder": 16,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": false,
+        "groups": []
+      }
     },
     {
       "id": "canjeero",
@@ -575,7 +1223,11 @@
       "image": "./assets/images/menu/canjeero.webp",
       "available": true,
       "sortOrder": 17,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": false,
+        "groups": []
+      }
     },
     {
       "id": "sambuus-2-xabbo",
@@ -600,7 +1252,11 @@
       "image": "./assets/images/menu/sambuus-2-xabbo.webp",
       "available": true,
       "sortOrder": 18,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": false,
+        "groups": []
+      }
     },
     {
       "id": "buur-2-xabbo",
@@ -625,7 +1281,11 @@
       "image": "./assets/images/menu/buur-2-xabbo.webp",
       "available": true,
       "sortOrder": 19,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": false,
+        "groups": []
+      }
     },
     {
       "id": "ukun",
@@ -650,7 +1310,11 @@
       "image": "./assets/images/menu/ukun.webp",
       "available": true,
       "sortOrder": 20,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": false,
+        "groups": []
+      }
     },
     {
       "id": "macsoub",
@@ -675,7 +1339,11 @@
       "image": "./assets/images/menu/macsoub.webp",
       "available": true,
       "sortOrder": 21,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": false,
+        "groups": []
+      }
     },
     {
       "id": "macsoub-malaki",
@@ -700,7 +1368,11 @@
       "image": "./assets/images/menu/macsoub-malaki.webp",
       "available": true,
       "sortOrder": 22,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": false,
+        "groups": []
+      }
     },
     {
       "id": "cudka-malawax-caano-macan",
@@ -725,7 +1397,11 @@
       "image": "./assets/images/menu/cudka-malawax-caano-macan.webp",
       "available": true,
       "sortOrder": 23,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": false,
+        "groups": []
+      }
     },
     {
       "id": "shawarma",
@@ -750,7 +1426,97 @@
       "image": "./assets/images/menu/shawarma.webp",
       "available": true,
       "sortOrder": 24,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "sauce-choice",
+            "type": "single",
+            "label": {
+              "ar": "اختيار الصوص",
+              "so": "Doorashada Suugada",
+              "en": "Sauce Choice"
+            },
+            "options": [
+              {
+                "id": "normal",
+                "label": {
+                  "ar": "عادي",
+                  "so": "Caadi",
+                  "en": "Regular"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "hot",
+                "label": {
+                  "ar": "حار",
+                  "so": "Basbaas",
+                  "en": "Spicy"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "no-sauce",
+                "label": {
+                  "ar": "بدون صوص",
+                  "so": "Suugo la'aan",
+                  "en": "No Sauce"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          },
+          {
+            "id": "spice-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى الشطة",
+              "so": "Heerka Basbaaska",
+              "en": "Spice Level"
+            },
+            "options": [
+              {
+                "id": "no-spice",
+                "label": {
+                  "ar": "بدون شطة",
+                  "so": "Basbaas la'aan",
+                  "en": "No Spice"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "mild",
+                "label": {
+                  "ar": "خفيف",
+                  "so": "Dhexdhexaad yar",
+                  "en": "Mild"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "عادي",
+                  "so": "Caadi",
+                  "en": "Regular"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "hot",
+                "label": {
+                  "ar": "حار",
+                  "so": "Basbaas kulul",
+                  "en": "Spicy"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "shawarma-gumbala",
@@ -775,7 +1541,88 @@
       "image": "./assets/images/menu/shawarma-gumbala.webp",
       "available": true,
       "sortOrder": 25,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "sauce-choice",
+            "type": "single",
+            "label": {
+              "ar": "اختيار الصوص",
+              "so": "Doorashada Suugada",
+              "en": "Sauce Choice"
+            },
+            "options": [
+              {
+                "id": "normal",
+                "label": {
+                  "ar": "عادي",
+                  "so": "Caadi",
+                  "en": "Regular"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "hot",
+                "label": {
+                  "ar": "حار",
+                  "so": "Basbaas",
+                  "en": "Spicy"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "no-sauce",
+                "label": {
+                  "ar": "بدون صوص",
+                  "so": "Suugo la'aan",
+                  "en": "No Sauce"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          },
+          {
+            "id": "spice-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى الشطة",
+              "so": "Heerka Basbaaska",
+              "en": "Spice Level"
+            },
+            "options": [
+              {
+                "id": "mild",
+                "label": {
+                  "ar": "خفيف",
+                  "so": "Dhexdhexaad yar",
+                  "en": "Mild"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "عادي",
+                  "so": "Caadi",
+                  "en": "Regular"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "hot",
+                "label": {
+                  "ar": "حار",
+                  "so": "Basbaas kulul",
+                  "en": "Spicy"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "burger",
@@ -800,7 +1647,70 @@
       "image": "./assets/images/menu/burger.webp",
       "available": true,
       "sortOrder": 26,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "sauce-choice",
+            "type": "single",
+            "label": {
+              "ar": "اختيار الصوص",
+              "so": "Doorashada Suugada",
+              "en": "Sauce Choice"
+            },
+            "options": [
+              {
+                "id": "normal",
+                "label": {
+                  "ar": "عادي",
+                  "so": "Caadi",
+                  "en": "Regular"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "hot",
+                "label": {
+                  "ar": "حار",
+                  "so": "Basbaas",
+                  "en": "Spicy"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "no-sauce",
+                "label": {
+                  "ar": "بدون صوص",
+                  "so": "Suugo la'aan",
+                  "en": "No Sauce"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          },
+          {
+            "id": "burger-removals",
+            "type": "multi",
+            "label": {
+              "ar": "استبعاد مكونات",
+              "so": "Wax laga saaro",
+              "en": "Remove Ingredients"
+            },
+            "options": [
+              {
+                "id": "no-onion",
+                "label": {
+                  "ar": "بدون بصل",
+                  "so": "Basal la'aan",
+                  "en": "No Onion"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "burger-carabi",
@@ -825,7 +1735,88 @@
       "image": "./assets/images/menu/burger-carabi.webp",
       "available": true,
       "sortOrder": 27,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "sauce-choice",
+            "type": "single",
+            "label": {
+              "ar": "اختيار الصوص",
+              "so": "Doorashada Suugada",
+              "en": "Sauce Choice"
+            },
+            "options": [
+              {
+                "id": "normal",
+                "label": {
+                  "ar": "عادي",
+                  "so": "Caadi",
+                  "en": "Regular"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "hot",
+                "label": {
+                  "ar": "حار",
+                  "so": "Basbaas",
+                  "en": "Spicy"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "no-sauce",
+                "label": {
+                  "ar": "بدون صوص",
+                  "so": "Suugo la'aan",
+                  "en": "No Sauce"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          },
+          {
+            "id": "spice-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى الشطة",
+              "so": "Heerka Basbaaska",
+              "en": "Spice Level"
+            },
+            "options": [
+              {
+                "id": "mild",
+                "label": {
+                  "ar": "خفيف",
+                  "so": "Dhexdhexaad yar",
+                  "en": "Mild"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "عادي",
+                  "so": "Caadi",
+                  "en": "Regular"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "hot",
+                "label": {
+                  "ar": "حار",
+                  "so": "Basbaas kulul",
+                  "en": "Spicy"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "falafel",
@@ -851,7 +1842,88 @@
       "available": true,
       "sortOrder": 28,
       "visualBrief": "Photograph falafel served inside a sandwich, with the filling visible. Do not show a separate plate of falafel balls.",
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "sauce-choice",
+            "type": "single",
+            "label": {
+              "ar": "اختيار الصوص",
+              "so": "Doorashada Suugada",
+              "en": "Sauce Choice"
+            },
+            "options": [
+              {
+                "id": "normal",
+                "label": {
+                  "ar": "عادي",
+                  "so": "Caadi",
+                  "en": "Regular"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "hot",
+                "label": {
+                  "ar": "حار",
+                  "so": "Basbaas",
+                  "en": "Spicy"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "no-sauce",
+                "label": {
+                  "ar": "بدون صوص",
+                  "so": "Suugo la'aan",
+                  "en": "No Sauce"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          },
+          {
+            "id": "spice-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى الشطة",
+              "so": "Heerka Basbaaska",
+              "en": "Spice Level"
+            },
+            "options": [
+              {
+                "id": "no-spice",
+                "label": {
+                  "ar": "بدون شطة",
+                  "so": "Basbaas la'aan",
+                  "en": "No Spice"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "عادي",
+                  "so": "Caadi",
+                  "en": "Regular"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "hot",
+                "label": {
+                  "ar": "حار",
+                  "so": "Basbaas kulul",
+                  "en": "Spicy"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "falafel-ukun",
@@ -877,7 +1949,59 @@
       "available": true,
       "sortOrder": 29,
       "visualBrief": "Photograph Falafel Ukun stuffed inside a flatbread/pie, clearly distinct from the regular Falafel sandwich. Do not show a separate plate.",
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "spice-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى الشطة",
+              "so": "Heerka Basbaaska",
+              "en": "Spice Level"
+            },
+            "options": [
+              {
+                "id": "no-spice",
+                "label": {
+                  "ar": "بدون شطة",
+                  "so": "Basbaas la'aan",
+                  "en": "No Spice"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "mild",
+                "label": {
+                  "ar": "خفيف",
+                  "so": "Dhexdhexaad yar",
+                  "en": "Mild"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "عادي",
+                  "so": "Caadi",
+                  "en": "Regular"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "hot",
+                "label": {
+                  "ar": "حار",
+                  "so": "Basbaas kulul",
+                  "en": "Spicy"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "chicken-shibisi",
@@ -902,7 +2026,106 @@
       "image": "./assets/images/menu/chicken-shibisi.webp",
       "available": true,
       "sortOrder": 30,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "sauce-choice",
+            "type": "single",
+            "label": {
+              "ar": "كمية ونوع الصوص",
+              "so": "Nooca Suugada",
+              "en": "Sauce Preference"
+            },
+            "options": [
+              {
+                "id": "normal",
+                "label": {
+                  "ar": "عادي",
+                  "so": "Caadi",
+                  "en": "Regular"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "hot",
+                "label": {
+                  "ar": "حار",
+                  "so": "Basbaas",
+                  "en": "Spicy"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "light",
+                "label": {
+                  "ar": "صوص خفيف",
+                  "so": "Suugo yar",
+                  "en": "Light Sauce"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "no-sauce",
+                "label": {
+                  "ar": "بدون صوص",
+                  "so": "Suugo la'aan",
+                  "en": "No Sauce"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          },
+          {
+            "id": "spice-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى الشطة",
+              "so": "Heerka Basbaaska",
+              "en": "Spice Level"
+            },
+            "options": [
+              {
+                "id": "no-spice",
+                "label": {
+                  "ar": "بدون شطة",
+                  "so": "Basbaas la'aan",
+                  "en": "No Spice"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "mild",
+                "label": {
+                  "ar": "خفيف",
+                  "so": "Dhexdhexaad yar",
+                  "en": "Mild"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "عادي",
+                  "so": "Caadi",
+                  "en": "Regular"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "hot",
+                "label": {
+                  "ar": "حار",
+                  "so": "Basbaas kulul",
+                  "en": "Spicy"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "shibisi",
@@ -927,7 +2150,88 @@
       "image": "./assets/images/menu/shibisi.webp",
       "available": true,
       "sortOrder": 31,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "salt-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى الملح",
+              "so": "Heerka Cusbada",
+              "en": "Salt Level"
+            },
+            "options": [
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "ملح عادي",
+                  "so": "Cusbo caadi ah",
+                  "en": "Regular Salt"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "less",
+                "label": {
+                  "ar": "ملح قليل",
+                  "so": "Cusbo yar",
+                  "en": "Less Salt"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "no-salt",
+                "label": {
+                  "ar": "بدون ملح",
+                  "so": "Cusbo la'aan",
+                  "en": "No Salt"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          },
+          {
+            "id": "spice-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى الشطة",
+              "so": "Heerka Basbaaska",
+              "en": "Spice Level"
+            },
+            "options": [
+              {
+                "id": "no-spice",
+                "label": {
+                  "ar": "بدون شطة",
+                  "so": "Basbaas la'aan",
+                  "en": "No Spice"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "عادي",
+                  "so": "Caadi",
+                  "en": "Regular"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "hot",
+                "label": {
+                  "ar": "حار",
+                  "so": "Basbaas kulul",
+                  "en": "Spicy"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "sausage-sandwich",
@@ -952,7 +2256,88 @@
       "image": "./assets/images/menu/sausage-sandwich.webp",
       "available": true,
       "sortOrder": 32,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "sauce-choice",
+            "type": "single",
+            "label": {
+              "ar": "اختيار الصوص",
+              "so": "Doorashada Suugada",
+              "en": "Sauce Choice"
+            },
+            "options": [
+              {
+                "id": "normal",
+                "label": {
+                  "ar": "عادي",
+                  "so": "Caadi",
+                  "en": "Regular"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "hot",
+                "label": {
+                  "ar": "حار",
+                  "so": "Basbaas",
+                  "en": "Spicy"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "no-sauce",
+                "label": {
+                  "ar": "بدون صوص",
+                  "so": "Suugo la'aan",
+                  "en": "No Sauce"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          },
+          {
+            "id": "spice-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى الشطة",
+              "so": "Heerka Basbaaska",
+              "en": "Spice Level"
+            },
+            "options": [
+              {
+                "id": "no-spice",
+                "label": {
+                  "ar": "بدون شطة",
+                  "so": "Basbaas la'aan",
+                  "en": "No Spice"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "عادي",
+                  "so": "Caadi",
+                  "en": "Regular"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "hot",
+                "label": {
+                  "ar": "حار",
+                  "so": "Basbaas kulul",
+                  "en": "Spicy"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "sausage-sawayad",
@@ -977,7 +2362,59 @@
       "image": "./assets/images/menu/sausage-sawayad.webp",
       "available": true,
       "sortOrder": 33,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "spice-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى الشطة",
+              "so": "Heerka Basbaaska",
+              "en": "Spice Level"
+            },
+            "options": [
+              {
+                "id": "no-spice",
+                "label": {
+                  "ar": "بدون شطة",
+                  "so": "Basbaas la'aan",
+                  "en": "No Spice"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "mild",
+                "label": {
+                  "ar": "خفيف",
+                  "so": "Dhexdhexaad yar",
+                  "en": "Mild"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "عادي",
+                  "so": "Caadi",
+                  "en": "Regular"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "hot",
+                "label": {
+                  "ar": "حار",
+                  "so": "Basbaas kulul",
+                  "en": "Spicy"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "cambe",
@@ -1023,7 +2460,88 @@
       "image": "./assets/images/menu/cambe.webp",
       "available": true,
       "sortOrder": 34,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "sugar-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى السكر",
+              "so": "Heerka Sonkorta",
+              "en": "Sugar"
+            },
+            "options": [
+              {
+                "id": "no-sugar",
+                "label": {
+                  "ar": "بدون سكر",
+                  "so": "Sonkor la'aan",
+                  "en": "No Sugar"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "less",
+                "label": {
+                  "ar": "سكر قليل",
+                  "so": "Sonkor yar",
+                  "en": "Less Sugar"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "سكر عادي",
+                  "so": "Sonkor caadi ah",
+                  "en": "Regular Sugar"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          },
+          {
+            "id": "ice-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى الثلج",
+              "so": "Heerka Barafka",
+              "en": "Ice"
+            },
+            "options": [
+              {
+                "id": "no-ice",
+                "label": {
+                  "ar": "بدون ثلج",
+                  "so": "Baraf la'aan",
+                  "en": "No Ice"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "less",
+                "label": {
+                  "ar": "ثلج قليل",
+                  "so": "Baraf yar",
+                  "en": "Less Ice"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "ثلج عادي",
+                  "so": "Baraf caadi ah",
+                  "en": "Regular Ice"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "qaaro",
@@ -1069,7 +2587,88 @@
       "image": "./assets/images/menu/qaaro.webp",
       "available": true,
       "sortOrder": 35,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "sugar-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى السكر",
+              "so": "Heerka Sonkorta",
+              "en": "Sugar"
+            },
+            "options": [
+              {
+                "id": "no-sugar",
+                "label": {
+                  "ar": "بدون سكر",
+                  "so": "Sonkor la'aan",
+                  "en": "No Sugar"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "less",
+                "label": {
+                  "ar": "سكر قليل",
+                  "so": "Sonkor yar",
+                  "en": "Less Sugar"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "سكر عادي",
+                  "so": "Sonkor caadi ah",
+                  "en": "Regular Sugar"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          },
+          {
+            "id": "ice-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى الثلج",
+              "so": "Heerka Barafka",
+              "en": "Ice"
+            },
+            "options": [
+              {
+                "id": "no-ice",
+                "label": {
+                  "ar": "بدون ثلج",
+                  "so": "Baraf la'aan",
+                  "en": "No Ice"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "less",
+                "label": {
+                  "ar": "ثلج قليل",
+                  "so": "Baraf yar",
+                  "en": "Less Ice"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "ثلج عادي",
+                  "so": "Baraf caadi ah",
+                  "en": "Regular Ice"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "furalaato",
@@ -1115,7 +2714,88 @@
       "image": "./assets/images/menu/furalaato.webp",
       "available": true,
       "sortOrder": 36,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "sugar-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى السكر",
+              "so": "Heerka Sonkorta",
+              "en": "Sugar"
+            },
+            "options": [
+              {
+                "id": "no-sugar",
+                "label": {
+                  "ar": "بدون سكر",
+                  "so": "Sonkor la'aan",
+                  "en": "No Sugar"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "less",
+                "label": {
+                  "ar": "سكر قليل",
+                  "so": "Sonkor yar",
+                  "en": "Less Sugar"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "سكر عادي",
+                  "so": "Sonkor caadi ah",
+                  "en": "Regular Sugar"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          },
+          {
+            "id": "ice-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى الثلج",
+              "so": "Heerka Barafka",
+              "en": "Ice"
+            },
+            "options": [
+              {
+                "id": "no-ice",
+                "label": {
+                  "ar": "بدون ثلج",
+                  "so": "Baraf la'aan",
+                  "en": "No Ice"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "less",
+                "label": {
+                  "ar": "ثلج قليل",
+                  "so": "Baraf yar",
+                  "en": "Less Ice"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "ثلج عادي",
+                  "so": "Baraf caadi ah",
+                  "en": "Regular Ice"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "caano-moos",
@@ -1161,7 +2841,88 @@
       "image": "./assets/images/menu/caano-moos.webp",
       "available": true,
       "sortOrder": 37,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "sugar-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى السكر",
+              "so": "Heerka Sonkorta",
+              "en": "Sugar"
+            },
+            "options": [
+              {
+                "id": "no-sugar",
+                "label": {
+                  "ar": "بدون سكر",
+                  "so": "Sonkor la'aan",
+                  "en": "No Sugar"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "less",
+                "label": {
+                  "ar": "سكر قليل",
+                  "so": "Sonkor yar",
+                  "en": "Less Sugar"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "سكر عادي",
+                  "so": "Sonkor caadi ah",
+                  "en": "Regular Sugar"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          },
+          {
+            "id": "ice-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى الثلج",
+              "so": "Heerka Barafka",
+              "en": "Ice"
+            },
+            "options": [
+              {
+                "id": "no-ice",
+                "label": {
+                  "ar": "بدون ثلج",
+                  "so": "Baraf la'aan",
+                  "en": "No Ice"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "less",
+                "label": {
+                  "ar": "ثلج قليل",
+                  "so": "Baraf yar",
+                  "en": "Less Ice"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "ثلج عادي",
+                  "so": "Baraf caadi ah",
+                  "en": "Regular Ice"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "caano-loos",
@@ -1207,7 +2968,88 @@
       "image": "./assets/images/menu/caano-loos.webp",
       "available": true,
       "sortOrder": 38,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "sugar-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى السكر",
+              "so": "Heerka Sonkorta",
+              "en": "Sugar"
+            },
+            "options": [
+              {
+                "id": "no-sugar",
+                "label": {
+                  "ar": "بدون سكر",
+                  "so": "Sonkor la'aan",
+                  "en": "No Sugar"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "less",
+                "label": {
+                  "ar": "سكر قليل",
+                  "so": "Sonkor yar",
+                  "en": "Less Sugar"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "سكر عادي",
+                  "so": "Sonkor caadi ah",
+                  "en": "Regular Sugar"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          },
+          {
+            "id": "ice-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى الثلج",
+              "so": "Heerka Barafka",
+              "en": "Ice"
+            },
+            "options": [
+              {
+                "id": "no-ice",
+                "label": {
+                  "ar": "بدون ثلج",
+                  "so": "Baraf la'aan",
+                  "en": "No Ice"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "less",
+                "label": {
+                  "ar": "ثلج قليل",
+                  "so": "Baraf yar",
+                  "en": "Less Ice"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "ثلج عادي",
+                  "so": "Baraf caadi ah",
+                  "en": "Regular Ice"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "orange",
@@ -1253,7 +3095,88 @@
       "image": "./assets/images/menu/orange.webp",
       "available": true,
       "sortOrder": 39,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "sugar-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى السكر",
+              "so": "Heerka Sonkorta",
+              "en": "Sugar"
+            },
+            "options": [
+              {
+                "id": "no-sugar",
+                "label": {
+                  "ar": "بدون سكر",
+                  "so": "Sonkor la'aan",
+                  "en": "No Sugar"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "less",
+                "label": {
+                  "ar": "سكر قليل",
+                  "so": "Sonkor yar",
+                  "en": "Less Sugar"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "سكر عادي",
+                  "so": "Sonkor caadi ah",
+                  "en": "Regular Sugar"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          },
+          {
+            "id": "ice-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى الثلج",
+              "so": "Heerka Barafka",
+              "en": "Ice"
+            },
+            "options": [
+              {
+                "id": "no-ice",
+                "label": {
+                  "ar": "بدون ثلج",
+                  "so": "Baraf la'aan",
+                  "en": "No Ice"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "less",
+                "label": {
+                  "ar": "ثلج قليل",
+                  "so": "Baraf yar",
+                  "en": "Less Ice"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "ثلج عادي",
+                  "so": "Baraf caadi ah",
+                  "en": "Regular Ice"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "batiiq",
@@ -1299,7 +3222,88 @@
       "image": "./assets/images/menu/batiiq.webp",
       "available": true,
       "sortOrder": 40,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "sugar-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى السكر",
+              "so": "Heerka Sonkorta",
+              "en": "Sugar"
+            },
+            "options": [
+              {
+                "id": "no-sugar",
+                "label": {
+                  "ar": "بدون سكر",
+                  "so": "Sonkor la'aan",
+                  "en": "No Sugar"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "less",
+                "label": {
+                  "ar": "سكر قليل",
+                  "so": "Sonkor yar",
+                  "en": "Less Sugar"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "سكر عادي",
+                  "so": "Sonkor caadi ah",
+                  "en": "Regular Sugar"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          },
+          {
+            "id": "ice-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى الثلج",
+              "so": "Heerka Barafka",
+              "en": "Ice"
+            },
+            "options": [
+              {
+                "id": "no-ice",
+                "label": {
+                  "ar": "بدون ثلج",
+                  "so": "Baraf la'aan",
+                  "en": "No Ice"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "less",
+                "label": {
+                  "ar": "ثلج قليل",
+                  "so": "Baraf yar",
+                  "en": "Less Ice"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "ثلج عادي",
+                  "so": "Baraf caadi ah",
+                  "en": "Regular Ice"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "cocktail",
@@ -1345,7 +3349,88 @@
       "image": "./assets/images/menu/cocktail.webp",
       "available": true,
       "sortOrder": 41,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "sugar-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى السكر",
+              "so": "Heerka Sonkorta",
+              "en": "Sugar"
+            },
+            "options": [
+              {
+                "id": "no-sugar",
+                "label": {
+                  "ar": "بدون سكر",
+                  "so": "Sonkor la'aan",
+                  "en": "No Sugar"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "less",
+                "label": {
+                  "ar": "سكر قليل",
+                  "so": "Sonkor yar",
+                  "en": "Less Sugar"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "سكر عادي",
+                  "so": "Sonkor caadi ah",
+                  "en": "Regular Sugar"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          },
+          {
+            "id": "ice-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى الثلج",
+              "so": "Heerka Barafka",
+              "en": "Ice"
+            },
+            "options": [
+              {
+                "id": "no-ice",
+                "label": {
+                  "ar": "بدون ثلج",
+                  "so": "Baraf la'aan",
+                  "en": "No Ice"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "less",
+                "label": {
+                  "ar": "ثلج قليل",
+                  "so": "Baraf yar",
+                  "en": "Less Ice"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "ثلج عادي",
+                  "so": "Baraf caadi ah",
+                  "en": "Regular Ice"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "chocolate-cheek",
@@ -1391,7 +3476,50 @@
       "image": "./assets/images/menu/chocolate-cheek.webp",
       "available": true,
       "sortOrder": 42,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "sugar-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى السكر",
+              "so": "Heerka Sonkorta",
+              "en": "Sugar"
+            },
+            "options": [
+              {
+                "id": "no-sugar",
+                "label": {
+                  "ar": "بدون سكر",
+                  "so": "Sonkor la'aan",
+                  "en": "No Sugar"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "less",
+                "label": {
+                  "ar": "سكر قليل",
+                  "so": "Sonkor yar",
+                  "en": "Less Sugar"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "سكر عادي",
+                  "so": "Sonkor caadi ah",
+                  "en": "Regular Sugar"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "vanilla-cheek",
@@ -1437,7 +3565,50 @@
       "image": "./assets/images/menu/vanilla-cheek.webp",
       "available": true,
       "sortOrder": 43,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "sugar-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى السكر",
+              "so": "Heerka Sonkorta",
+              "en": "Sugar"
+            },
+            "options": [
+              {
+                "id": "no-sugar",
+                "label": {
+                  "ar": "بدون سكر",
+                  "so": "Sonkor la'aan",
+                  "en": "No Sugar"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "less",
+                "label": {
+                  "ar": "سكر قليل",
+                  "so": "Sonkor yar",
+                  "en": "Less Sugar"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "سكر عادي",
+                  "so": "Sonkor caadi ah",
+                  "en": "Regular Sugar"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "cambe-cheek",
@@ -1483,7 +3654,50 @@
       "image": "./assets/images/menu/cambe-cheek.webp",
       "available": true,
       "sortOrder": 44,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "sugar-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى السكر",
+              "so": "Heerka Sonkorta",
+              "en": "Sugar"
+            },
+            "options": [
+              {
+                "id": "no-sugar",
+                "label": {
+                  "ar": "بدون سكر",
+                  "so": "Sonkor la'aan",
+                  "en": "No Sugar"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "less",
+                "label": {
+                  "ar": "سكر قليل",
+                  "so": "Sonkor yar",
+                  "en": "Less Sugar"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "سكر عادي",
+                  "so": "Sonkor caadi ah",
+                  "en": "Regular Sugar"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "strawberry-cheek",
@@ -1529,7 +3743,50 @@
       "image": "./assets/images/menu/strawberry-cheek.webp",
       "available": true,
       "sortOrder": 45,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "sugar-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى السكر",
+              "so": "Heerka Sonkorta",
+              "en": "Sugar"
+            },
+            "options": [
+              {
+                "id": "no-sugar",
+                "label": {
+                  "ar": "بدون سكر",
+                  "so": "Sonkor la'aan",
+                  "en": "No Sugar"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "less",
+                "label": {
+                  "ar": "سكر قليل",
+                  "so": "Sonkor yar",
+                  "en": "Less Sugar"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "سكر عادي",
+                  "so": "Sonkor caadi ah",
+                  "en": "Regular Sugar"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "qaaro-cheek",
@@ -1575,7 +3832,50 @@
       "image": "./assets/images/menu/qaaro-cheek.webp",
       "available": true,
       "sortOrder": 46,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "sugar-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى السكر",
+              "so": "Heerka Sonkorta",
+              "en": "Sugar"
+            },
+            "options": [
+              {
+                "id": "no-sugar",
+                "label": {
+                  "ar": "بدون سكر",
+                  "so": "Sonkor la'aan",
+                  "en": "No Sugar"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "less",
+                "label": {
+                  "ar": "سكر قليل",
+                  "so": "Sonkor yar",
+                  "en": "Less Sugar"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "سكر عادي",
+                  "so": "Sonkor caadi ah",
+                  "en": "Regular Sugar"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "milk-cheek",
@@ -1621,11 +3921,54 @@
       "image": "./assets/images/menu/milk-cheek.webp",
       "available": true,
       "sortOrder": 47,
-      "imageSource": "ai-generated-illustrative"
+      "imageSource": "ai-generated-illustrative",
+      "customization": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "sugar-level",
+            "type": "single",
+            "label": {
+              "ar": "مستوى السكر",
+              "so": "Heerka Sonkorta",
+              "en": "Sugar"
+            },
+            "options": [
+              {
+                "id": "no-sugar",
+                "label": {
+                  "ar": "بدون سكر",
+                  "so": "Sonkor la'aan",
+                  "en": "No Sugar"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "less",
+                "label": {
+                  "ar": "سكر قليل",
+                  "so": "Sonkor yar",
+                  "en": "Less Sugar"
+                },
+                "additionalPrice": 0
+              },
+              {
+                "id": "regular",
+                "label": {
+                  "ar": "سكر عادي",
+                  "so": "Sonkor caadi ah",
+                  "en": "Regular Sugar"
+                },
+                "additionalPrice": 0
+              }
+            ]
+          }
+        ]
+      }
     }
   ],
   "promotions": {
-    "enabled": false,
+    "enabled": true,
     "activationNote": "Set enabled=true to publish the promotions section. Keep false to hide every promotion from customers.",
     "items": [
       {
@@ -1659,7 +4002,11 @@
           "en": "Macsoub"
         },
         "imageFormat": "16:10",
-        "imageSource": "ai-generated-illustrative"
+        "imageSource": "ai-generated-illustrative",
+        "customization": {
+          "enabled": false,
+          "groups": []
+        }
       },
       {
         "id": "offer-macsoub-malaki",
@@ -1692,7 +4039,11 @@
           "en": "Macsoub Malaki"
         },
         "imageFormat": "16:10",
-        "imageSource": "ai-generated-illustrative"
+        "imageSource": "ai-generated-illustrative",
+        "customization": {
+          "enabled": false,
+          "groups": []
+        }
       },
       {
         "id": "offer-cudka-malawax-caano-macan",
@@ -1741,7 +4092,11 @@
           "en": "Cudka + Malawax + Caano Macan"
         },
         "imageFormat": "16:10",
-        "imageSource": "ai-generated-illustrative"
+        "imageSource": "ai-generated-illustrative",
+        "customization": {
+          "enabled": false,
+          "groups": []
+        }
       },
       {
         "id": "offer-sausage-sawayad",
@@ -1786,7 +4141,59 @@
           "en": "Sausage Sawayad"
         },
         "imageFormat": "16:10",
-        "imageSource": "ai-generated-illustrative"
+        "imageSource": "ai-generated-illustrative",
+        "customization": {
+          "enabled": true,
+          "groups": [
+            {
+              "id": "spice-level",
+              "type": "single",
+              "label": {
+                "ar": "مستوى الشطة",
+                "so": "Heerka Basbaaska",
+                "en": "Spice Level"
+              },
+              "options": [
+                {
+                  "id": "no-spice",
+                  "label": {
+                    "ar": "بدون شطة",
+                    "so": "Basbaas la'aan",
+                    "en": "No Spice"
+                  },
+                  "additionalPrice": 0
+                },
+                {
+                  "id": "mild",
+                  "label": {
+                    "ar": "خفيف",
+                    "so": "Dhexdhexaad yar",
+                    "en": "Mild"
+                  },
+                  "additionalPrice": 0
+                },
+                {
+                  "id": "regular",
+                  "label": {
+                    "ar": "عادي",
+                    "so": "Caadi",
+                    "en": "Regular"
+                  },
+                  "additionalPrice": 0
+                },
+                {
+                  "id": "hot",
+                  "label": {
+                    "ar": "حار",
+                    "so": "Basbaas kulul",
+                    "en": "Spicy"
+                  },
+                  "additionalPrice": 0
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "id": "offer-falafel",
@@ -1836,7 +4243,50 @@
               "en": "Illustrative natural juice"
             }
           }
-        ]
+        ],
+        "customization": {
+          "enabled": true,
+          "groups": [
+            {
+              "id": "spice-level",
+              "type": "single",
+              "label": {
+                "ar": "مستوى الشطة",
+                "so": "Heerka Basbaaska",
+                "en": "Spice Level"
+              },
+              "options": [
+                {
+                  "id": "no-spice",
+                  "label": {
+                    "ar": "بدون شطة",
+                    "so": "Basbaas la'aan",
+                    "en": "No Spice"
+                  },
+                  "additionalPrice": 0
+                },
+                {
+                  "id": "regular",
+                  "label": {
+                    "ar": "عادي",
+                    "so": "Caadi",
+                    "en": "Regular"
+                  },
+                  "additionalPrice": 0
+                },
+                {
+                  "id": "hot",
+                  "label": {
+                    "ar": "حار",
+                    "so": "Basbaas kulul",
+                    "en": "Spicy"
+                  },
+                  "additionalPrice": 0
+                }
+              ]
+            }
+          ]
+        }
       }
     ]
   }

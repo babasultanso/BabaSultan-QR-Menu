@@ -1,64 +1,12 @@
-export const ORDER_DRAFT_KEY = "baba-sultan-order-draft-v1";
-
-export const ADDON_ELIGIBLE_CATEGORIES = new Set([
-  "main-dishes",
-  "chicken-kebab",
-  "breakfast-casari",
-  "light-bites"
-]);
-
-export const FOOD_ADDON_OPTIONS = [
-  {
-    id: "extra-garlic",
-    label: {
-      ar: "ثوم إضافي",
-      so: "Toon dheeraad ah",
-      en: "Extra Garlic"
-    }
-  },
-  {
-    id: "extra-sauce",
-    label: {
-      ar: "صوص إضافي",
-      so: "Soos dheeraad ah",
-      en: "Extra Sauce"
-    }
-  },
-  {
-    id: "hot-sauce",
-    label: {
-      ar: "صوص حار (شطة)",
-      so: "Basbaas kulul",
-      en: "Spicy Sauce"
-    }
-  },
-  {
-    id: "mild-no-spice",
-    label: {
-      ar: "بدون شطة",
-      so: "Basbaas la'aan",
-      en: "No Spice"
-    }
-  },
-  {
-    id: "no-onion",
-    label: {
-      ar: "بدون بصل",
-      so: "Basal la'aan",
-      en: "No Onion"
-    }
-  }
-];
-
-const ADDON_BY_ID = new Map(FOOD_ADDON_OPTIONS.map((opt) => [opt.id, opt]));
+export const ORDER_DRAFT_KEY = "baba-sultan-order-draft-v2";
 
 const ORDER_LABELS = {
   ar: {
     header: "بابا سلطان — طلب جديد (Baba Sultan)",
     quantity: "الكمية",
     size: "الحجم",
-    addons: "الإضافات",
     price: "السعر",
+    each: "للواحد",
     subtotal: "المجموع الفرعي",
     total: "الإجمالي",
     note: "ملاحظة العميل"
@@ -67,8 +15,8 @@ const ORDER_LABELS = {
     header: "BABA SULTAN — DALAB CUSUB",
     quantity: "Tirada",
     size: "Cabbirka",
-    addons: "Dheeraad",
     price: "Qiimaha",
+    each: "midkiiba",
     subtotal: "Wadarta shayga",
     total: "Wadarta Guud",
     note: "Faahfaahinta macaamiilka"
@@ -77,8 +25,8 @@ const ORDER_LABELS = {
     header: "BABA SULTAN — NEW ORDER",
     quantity: "Quantity",
     size: "Size",
-    addons: "Add-ons",
     price: "Price",
+    each: "each",
     subtotal: "Subtotal",
     total: "Total",
     note: "Customer note"
@@ -97,8 +45,7 @@ export function resolveContact(data) {
     whatsappDisplay,
     whatsappInternational,
     whatsappUrl,
-    needsConfirmation: contact.whatsappNeedsOwnerConfirmation === true,
-    alternateCandidate: contact.whatsappAlternateCandidate ? String(contact.whatsappAlternateCandidate).trim() : ""
+    needsConfirmation: contact.whatsappNeedsOwnerConfirmation === true
   };
 }
 
@@ -114,34 +61,6 @@ export function formatMoney(value, currency = "USD") {
   return currency === "USD" ? `$${safe.toFixed(2)}` : `${currency} ${safe.toFixed(2)}`;
 }
 
-export function getAvailableAddonsForEntry(catalogMatch) {
-  if (!catalogMatch || !catalogMatch.entry) return [];
-  if (catalogMatch.kind === "offer") return FOOD_ADDON_OPTIONS;
-  return ADDON_ELIGIBLE_CATEGORIES.has(catalogMatch.entry.categoryId) ? FOOD_ADDON_OPTIONS : [];
-}
-
-export function normalizeAddons(addons, catalogMatch = null) {
-  if (!Array.isArray(addons) || !addons.length) return [];
-  const allowed = catalogMatch
-    ? new Set(getAvailableAddonsForEntry(catalogMatch).map((opt) => opt.id))
-    : ADDON_BY_ID;
-
-  const unique = [];
-  for (const rawId of addons) {
-    const id = String(rawId || "").trim();
-    if (allowed.has(id) && !unique.includes(id)) {
-      unique.push(id);
-    }
-  }
-  return unique.sort();
-}
-
-export function makeOrderLineKey(itemId, sizeId = null, addons = []) {
-  const base = sizeId ? `${itemId}::${sizeId}` : String(itemId);
-  const cleanAddons = Array.isArray(addons) ? [...new Set(addons.filter((id) => ADDON_BY_ID.has(id)))].sort() : [];
-  return cleanAddons.length ? `${base}::${cleanAddons.join(",")}` : base;
-}
-
 export function getCatalogEntry(data, itemId) {
   if (!data || !itemId) return null;
   const standard = (data.items || []).find((entry) => entry.id === itemId);
@@ -152,6 +71,63 @@ export function getCatalogEntry(data, itemId) {
     if (offer) return { kind: "offer", entry: offer };
   }
   return null;
+}
+
+export function getCustomizationGroups(catalogMatch) {
+  const customization = catalogMatch?.entry?.customization;
+  if (!customization || customization.enabled !== true || !Array.isArray(customization.groups)) {
+    return [];
+  }
+  return customization.groups.filter((group) => group?.id && Array.isArray(group.options) && group.options.length > 0);
+}
+
+export function normalizeCustomizations(rawCustomizations, catalogMatch) {
+  const groups = getCustomizationGroups(catalogMatch);
+  if (!groups.length || !rawCustomizations || typeof rawCustomizations !== "object") {
+    return {};
+  }
+
+  const normalized = {};
+  const sortedGroups = [...groups].sort((a, b) => a.id.localeCompare(b.id));
+
+  for (const group of sortedGroups) {
+    const validOptionIds = new Set(group.options.map((opt) => opt.id));
+    const rawValue = rawCustomizations[group.id];
+
+    if (group.type === "multi") {
+      const list = Array.isArray(rawValue) ? rawValue : typeof rawValue === "string" ? [rawValue] : [];
+      const clean = [...new Set(list.map((v) => String(v).trim()).filter((id) => validOptionIds.has(id)))].sort();
+      if (clean.length) normalized[group.id] = clean;
+    } else {
+      const choice = typeof rawValue === "string" ? rawValue.trim() : Array.isArray(rawValue) ? String(rawValue[0] || "").trim() : "";
+      if (choice && validOptionIds.has(choice)) {
+        normalized[group.id] = choice;
+      }
+    }
+  }
+
+  return normalized;
+}
+
+export function serializeCustomizationsKey(customizations) {
+  if (!customizations || typeof customizations !== "object") return "";
+  const entries = Object.keys(customizations)
+    .sort()
+    .map((groupId) => {
+      const val = customizations[groupId];
+      if (Array.isArray(val)) {
+        return val.length ? `${groupId}=${[...val].sort().join(",")}` : "";
+      }
+      return val ? `${groupId}=${val}` : "";
+    })
+    .filter(Boolean);
+  return entries.join("&");
+}
+
+export function makeOrderLineKey(itemId, sizeId = null, customizations = {}) {
+  const base = sizeId ? `${itemId}::${sizeId}` : String(itemId);
+  const customPart = serializeCustomizationsKey(customizations);
+  return customPart ? `${base}::${customPart}` : base;
 }
 
 export function resolveEntryUnitPrice(catalogMatch, sizeId = null) {
@@ -194,22 +170,36 @@ export function resolveEntryUnitPrice(catalogMatch, sizeId = null) {
   return null;
 }
 
+function cloneLine(line) {
+  const clonedCustoms = {};
+  for (const [k, v] of Object.entries(line.customizations || {})) {
+    clonedCustoms[k] = Array.isArray(v) ? [...v] : v;
+  }
+  return {
+    key: line.key,
+    id: line.id,
+    sizeId: line.sizeId || null,
+    customizations: clonedCustoms,
+    quantity: line.quantity
+  };
+}
+
 export function createEmptyOrder() {
   return { lines: [], note: "" };
 }
 
-export function addOrderLine(order, data, itemId, sizeId = null, delta = 1, addons = []) {
+export function addOrderLine(order, data, itemId, sizeId = null, delta = 1, customizations = {}) {
   const safeOrder = order || createEmptyOrder();
   const match = getCatalogEntry(data, itemId);
   const priceInfo = resolveEntryUnitPrice(match, sizeId);
   if (!match || !priceInfo) return safeOrder;
 
   const resolvedSizeId = priceInfo.size ? priceInfo.size.id : null;
-  const cleanAddons = normalizeAddons(addons, match);
-  const key = makeOrderLineKey(itemId, resolvedSizeId, cleanAddons);
+  const cleanCustomizations = normalizeCustomizations(customizations, match);
+  const key = makeOrderLineKey(itemId, resolvedSizeId, cleanCustomizations);
   const qtyToAdd = Math.max(1, Math.floor(Number(delta) || 1));
 
-  const nextLines = safeOrder.lines.map((line) => ({ ...line, addons: [...(line.addons || [])] }));
+  const nextLines = safeOrder.lines.map(cloneLine);
   const existing = nextLines.find((line) => line.key === key);
   if (existing) {
     existing.quantity = Math.min(99, existing.quantity + qtyToAdd);
@@ -218,56 +208,55 @@ export function addOrderLine(order, data, itemId, sizeId = null, delta = 1, addo
       key,
       id: itemId,
       sizeId: resolvedSizeId,
-      addons: cleanAddons,
+      customizations: cleanCustomizations,
       quantity: Math.min(99, qtyToAdd)
     });
   }
   return { lines: nextLines, note: String(safeOrder.note || "") };
 }
 
-export function toggleOrderLineAddon(order, data, lineKey, addonId) {
+export function updateOrderLineDetails(order, data, lineKey, { sizeId = null, quantity = 1, customizations = {} } = {}) {
   const safeOrder = order || createEmptyOrder();
   const target = safeOrder.lines.find((line) => line.key === lineKey);
   if (!target) return safeOrder;
 
   const match = getCatalogEntry(data, target.id);
-  const allowedIds = new Set(getAvailableAddonsForEntry(match).map((opt) => opt.id));
-  if (!allowedIds.has(addonId)) return safeOrder;
+  const priceInfo = resolveEntryUnitPrice(match, sizeId);
+  if (!match || !priceInfo) return safeOrder;
 
-  const currentAddons = Array.isArray(target.addons) ? target.addons : [];
-  const nextAddons = currentAddons.includes(addonId)
-    ? currentAddons.filter((id) => id !== addonId)
-    : [...currentAddons, addonId];
+  const resolvedSizeId = priceInfo.size ? priceInfo.size.id : null;
+  const cleanCustomizations = normalizeCustomizations(customizations, match);
+  const nextQty = Math.min(99, Math.max(1, Math.floor(Number(quantity) || target.quantity)));
+  const nextKey = makeOrderLineKey(target.id, resolvedSizeId, cleanCustomizations);
 
-  const cleanNextAddons = normalizeAddons(nextAddons, match);
-  const nextKey = makeOrderLineKey(target.id, target.sizeId || null, cleanNextAddons);
-
-  const rebuiltLines = [];
+  const rebuilt = [];
   for (const line of safeOrder.lines) {
     if (line.key === lineKey) {
-      const existingMerged = rebuiltLines.find((l) => l.key === nextKey);
-      if (existingMerged) {
-        existingMerged.quantity = Math.min(99, existingMerged.quantity + line.quantity);
+      const merged = rebuilt.find((l) => l.key === nextKey);
+      if (merged) {
+        merged.quantity = Math.min(99, merged.quantity + nextQty);
       } else {
-        rebuiltLines.push({
-          ...line,
+        rebuilt.push({
           key: nextKey,
-          addons: cleanNextAddons
+          id: target.id,
+          sizeId: resolvedSizeId,
+          customizations: cleanCustomizations,
+          quantity: nextQty
         });
       }
     } else if (line.key === nextKey) {
-      const existingMerged = rebuiltLines.find((l) => l.key === nextKey);
-      if (existingMerged) {
-        existingMerged.quantity = Math.min(99, existingMerged.quantity + line.quantity);
+      const merged = rebuilt.find((l) => l.key === nextKey);
+      if (merged) {
+        merged.quantity = Math.min(99, merged.quantity + line.quantity);
       } else {
-        rebuiltLines.push({ ...line, addons: [...(line.addons || [])] });
+        rebuilt.push(cloneLine(line));
       }
     } else {
-      rebuiltLines.push({ ...line, addons: [...(line.addons || [])] });
+      rebuilt.push(cloneLine(line));
     }
   }
 
-  return { lines: rebuiltLines, note: String(safeOrder.note || "") };
+  return { lines: rebuilt, note: String(safeOrder.note || "") };
 }
 
 export function updateOrderLineQuantity(order, lineKey, nextQuantity) {
@@ -277,16 +266,18 @@ export function updateOrderLineQuantity(order, lineKey, nextQuantity) {
     return removeOrderLine(safeOrder, lineKey);
   }
   const capped = Math.min(99, qty);
-  const nextLines = safeOrder.lines.map((line) =>
-    line.key === lineKey ? { ...line, quantity: capped, addons: [...(line.addons || [])] } : { ...line, addons: [...(line.addons || [])] }
-  );
+  const nextLines = safeOrder.lines.map((line) => {
+    const copy = cloneLine(line);
+    if (copy.key === lineKey) copy.quantity = capped;
+    return copy;
+  });
   return { lines: nextLines, note: String(safeOrder.note || "") };
 }
 
 export function removeOrderLine(order, lineKey) {
   const safeOrder = order || createEmptyOrder();
   return {
-    lines: safeOrder.lines.filter((line) => line.key !== lineKey).map((line) => ({ ...line, addons: [...(line.addons || [])] })),
+    lines: safeOrder.lines.filter((line) => line.key !== lineKey).map(cloneLine),
     note: String(safeOrder.note || "")
   };
 }
@@ -294,9 +285,36 @@ export function removeOrderLine(order, lineKey) {
 export function setOrderNote(order, noteText) {
   const safeOrder = order || createEmptyOrder();
   return {
-    lines: safeOrder.lines.map((line) => ({ ...line, addons: [...(line.addons || [])] })),
+    lines: safeOrder.lines.map(cloneLine),
     note: String(noteText ?? "").slice(0, 400)
   };
+}
+
+export function resolveCustomizationDetails(customizations, catalogMatch, lang = "so") {
+  const groups = getCustomizationGroups(catalogMatch);
+  const clean = normalizeCustomizations(customizations, catalogMatch);
+  const details = [];
+  const joiner = lang === "ar" ? "، " : ", ";
+
+  for (const group of groups) {
+    const selected = clean[group.id];
+    if (!selected) continue;
+    const optionIds = Array.isArray(selected) ? selected : [selected];
+    const optionLabels = optionIds
+      .map((optId) => group.options.find((opt) => opt.id === optId))
+      .filter(Boolean)
+      .map((opt) => localizedText(opt.label, lang));
+
+    if (optionLabels.length) {
+      details.push({
+        groupId: group.id,
+        groupLabel: localizedText(group.label, lang),
+        optionIds,
+        valueText: optionLabels.join(joiner)
+      });
+    }
+  }
+  return details;
 }
 
 export function calculateOrderSummary(order, data, lang = "so") {
@@ -314,6 +332,7 @@ export function calculateOrderSummary(order, data, lang = "so") {
     if (!match || !priceInfo) continue;
 
     currency = priceInfo.currency || currency;
+    // Free customization rules (§5): additionalPrice is 0; total stays item/size catalog prices only
     const lineSubtotal = Number((priceInfo.amount * qty).toFixed(2));
     totalAmount = Number((totalAmount + lineSubtotal).toFixed(2));
     totalCount += qty;
@@ -322,24 +341,21 @@ export function calculateOrderSummary(order, data, lang = "so") {
     const localizedName = localizedText(entry.name, lang);
     const sourceName = entry.sourceName || localizedName;
     const sizeLabel = priceInfo.size ? localizedText(priceInfo.size.label, lang) : null;
-    const availableAddons = getAvailableAddonsForEntry(match);
-    const addons = normalizeAddons(rawLine.addons || [], match);
-    const addonLabels = addons
-      .map((addonId) => ADDON_BY_ID.get(addonId))
-      .filter(Boolean)
-      .map((opt) => localizedText(opt.label, lang));
+    const customizations = normalizeCustomizations(rawLine.customizations || {}, match);
+    const customizationDetails = resolveCustomizationDetails(customizations, match, lang);
+    const supportsCustomization = getCustomizationGroups(match).length > 0;
 
     resolvedLines.push({
-      key: makeOrderLineKey(entry.id, priceInfo.size ? priceInfo.size.id : null, addons),
+      key: makeOrderLineKey(entry.id, priceInfo.size ? priceInfo.size.id : null, customizations),
       id: entry.id,
       kind: match.kind,
       sourceName,
       name: localizedName,
       sizeId: priceInfo.size ? priceInfo.size.id : null,
       sizeLabel,
-      addons,
-      addonLabels,
-      supportsAddons: availableAddons.length > 0,
+      customizations,
+      customizationDetails,
+      supportsCustomization,
       quantity: qty,
       unitPrice: priceInfo.amount,
       subtotal: lineSubtotal,
@@ -363,7 +379,6 @@ export function formatWhatsAppOrderMessage(order, data, lang = "so") {
 
   const labels = ORDER_LABELS[lang] || ORDER_LABELS.en;
   const blocks = [labels.header];
-  const joiner = lang === "ar" ? "، " : ", ";
 
   summary.lines.forEach((line, index) => {
     const displayTitle =
@@ -375,12 +390,16 @@ export function formatWhatsAppOrderMessage(order, data, lang = "so") {
     if (line.sizeLabel) {
       lines.push(`${labels.size}: ${line.sizeLabel}`);
     }
-    if (line.addonLabels.length) {
-      lines.push(`${labels.addons}: ${line.addonLabels.join(joiner)}`);
+    for (const detail of line.customizationDetails) {
+      lines.push(`${detail.groupLabel}: ${detail.valueText}`);
     }
     lines.push(`${labels.quantity}: ${line.quantity}`);
-    lines.push(`${labels.price}: ${formatMoney(line.unitPrice, line.currency)}`);
-    lines.push(`${labels.subtotal}: ${formatMoney(line.subtotal, line.currency)}`);
+    if (line.quantity > 1) {
+      lines.push(`${labels.price}: ${formatMoney(line.unitPrice, line.currency)} ${labels.each}`);
+      lines.push(`${labels.subtotal}: ${formatMoney(line.subtotal, line.currency)}`);
+    } else {
+      lines.push(`${labels.price}: ${formatMoney(line.unitPrice, line.currency)}`);
+    }
     blocks.push(lines.join("\n"));
   });
 
@@ -454,7 +473,7 @@ export function safeLoadOrderDraft(storage, data) {
           item.id,
           item.sizeId || null,
           Number(item.quantity),
-          Array.isArray(item.addons) ? item.addons : []
+          item.customizations && typeof item.customizations === "object" ? item.customizations : {}
         );
       }
     }
@@ -473,7 +492,7 @@ export function safeSaveOrderDraft(storage, order) {
       .map((l) => ({
         id: l.id,
         sizeId: l.sizeId || null,
-        addons: Array.isArray(l.addons) ? l.addons : [],
+        customizations: l.customizations && typeof l.customizations === "object" ? l.customizations : {},
         quantity: l.quantity
       }));
     const note = String(order?.note || "");
