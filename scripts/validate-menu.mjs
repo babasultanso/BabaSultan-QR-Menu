@@ -189,6 +189,11 @@ assert.match(cudkaOffer.visualBrief, /separate small bowl/i);
 assert.match(sausageOffer.visualBrief, /not a standard sandwich/i);
 const falafelOffer = promotions.items.find((offer) => offer.id === "offer-falafel");
 assert.equal(falafelOffer.imageGallery.length, 1, "Falafel offer should show a separate natural juice reference image");
+const galleryValidated = validateImageReference(falafelOffer.imageGallery[0].url, "offer-falafel-juice", promoImagesRoot, "promotions");
+if (galleryValidated.kind === "local") {
+  assert.ok(!seenLocalFiles.has(galleryValidated.key), `Duplicate local image file: ${falafelOffer.imageGallery[0].url}`);
+  seenLocalFiles.add(galleryValidated.key);
+}
 assert.match(falafelOffer.visualBrief, /Do not show a separate plate or loose falafel balls/i);
 
 for (const path of ["index.html", "assets/js/app.js", "assets/css/style.css"]) assert.ok(existsSync(resolve(root, path)), `Missing required file: ${path}`);

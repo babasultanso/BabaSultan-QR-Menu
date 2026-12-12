@@ -14,11 +14,16 @@
     }
   },
   "meta": {
-    "source": "Owner-confirmed Baba Sultan Menu V2 supplied on 2026-12-09; supersedes prior V9 preview menu dataset.",
+    "source": "Owner-confirmed Baba Sultan Menu V2 supplied on 2026-12-09 and approved by the owner on 2026-12-11.",
     "pricesApproved": true,
     "priceStatus": "Owner-confirmed menu prices. Promotions are stored separately and disabled by default.",
-    "translationsApproved": false,
-    "translationStatus": "Arabic and English translations are proposed; confirm uncertain names before final language approval.",
+    "translationsApproved": true,
+    "translationStatus": "Owner-approved Arabic, Somali, and English names, items, and prices.",
+    "contact": {
+      "whatsappDisplay": "0618717152",
+      "whatsappInternational": "252618717152",
+      "whatsappUrl": "https://wa.me/252618717152"
+    },
     "realFoodPhotosAvailable": false,
     "notes": [
       "This six-section Menu V2 replaces all previous menu sections and prices in the QR dataset.",
@@ -1821,7 +1826,7 @@
         "imageSource": "ai-generated-illustrative",
         "imageGallery": [
           {
-            "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Watermelon_juice_in_a_glass.jpg",
+            "url": "./assets/images/promotions/offer-falafel-juice.webp",
             "alt": {
               "ar": "عصير طبيعي توضيحي",
               "so": "Casiir dabiici ah oo tusaale ah",
