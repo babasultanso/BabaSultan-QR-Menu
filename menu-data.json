@@ -673,7 +673,7 @@
       "categoryId": "chicken-kebab",
       "sourceName": "Lug Broast",
       "name": {
-        "ar": "رجل دجاج بروست",
+        "ar": "فخذ دجاج بروست",
         "so": "Lug Broast",
         "en": "Chicken Leg Broast"
       },
@@ -3968,7 +3968,7 @@
     }
   ],
   "promotions": {
-    "enabled": false,
+    "enabled": true,
     "activationNote": "Set enabled=true to publish the promotions section. Keep false to hide every promotion from customers.",
     "items": [
       {
