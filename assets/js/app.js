@@ -377,7 +377,7 @@ export function createMenuController(doc = document, win = window) {
               : gallery[index - 1]?.alt
                 ? localizedText(gallery[index - 1].alt, lang)
                 : alt;
-          return `<img src="${escapeHtml(src)}" alt="${escapeHtml(altText)}" loading="lazy" referrerpolicy="no-referrer">`;
+          return `<img src="${escapeHtml(src)}" alt="${escapeHtml(altText)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
         })
         .join("");
       return `<div class="${className}${images.length > 1 ? ` media-gallery media-gallery-${Math.min(images.length, 3)}` : ""}">${imageMarkup}<span class="image-disclaimer">${escapeHtml(labels.illustrative)}</span><div class="photo-placeholder" hidden>${IMAGE_PLACEHOLDER}<span>${escapeHtml(labels.photoPlaceholder)}</span></div></div>`;
@@ -674,7 +674,7 @@ export function createMenuController(doc = document, win = window) {
         .map((line) => {
           const sizeTag = line.sizeLabel ? `<span class="drawer-line-size">${escapeHtml(line.sizeLabel)}</span>` : "";
           const thumbMarkup = line.image
-            ? `<img class="drawer-line-thumb" src="${escapeHtml(line.image)}" alt="${escapeHtml(line.name)}" width="52" height="52" loading="lazy">`
+            ? `<img class="drawer-line-thumb" src="${escapeHtml(line.image)}" alt="${escapeHtml(line.name)}" width="52" height="52" loading="lazy" decoding="async">`
             : "";
           const detailsMarkup = line.customizationDetails.length
             ? `<ul class="drawer-line-customizations">${line.customizationDetails
