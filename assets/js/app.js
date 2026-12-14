@@ -1313,8 +1313,10 @@ export function createMenuController(doc = document, win = window) {
 
         const content = doc.getElementById("menu-content");
         if (content?.querySelector(".menu-card")) {
+          const preRenderedLanguage = doc.documentElement.lang;
           state.data = data;
           state.order = safeLoadOrderDraft(storage, data);
+          if (preRenderedLanguage !== state.lang) renderMenu();
           applyStaticTranslations();
           renderOrderBar();
         } else {
