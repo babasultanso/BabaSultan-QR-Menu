@@ -2,7 +2,7 @@
   "ci": {
     "collect": {
       "url": [
-        "https://babasultanso.github.io/BabaSultan-QR-Menu/"
+        "http://127.0.0.1:4173/"
       ],
       "numberOfRuns": 3,
       "settings": {
