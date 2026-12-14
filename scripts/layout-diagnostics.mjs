@@ -37,7 +37,9 @@ for (const profile of profiles) {
           rect: rect(section),
           heading: rect(section.querySelector(".menu-skeleton-heading")),
           grid: rect(section.querySelector(".menu-skeleton-grid")),
-          cards: [...section.querySelectorAll(".menu-skeleton-card")].slice(0, 8).map((card) => ({
+          gridColumns: getComputedStyle(section.querySelector(".menu-skeleton-grid")).gridTemplateColumns,
+          totalCards: section.querySelectorAll(".menu-skeleton-card").length,
+          cards: [...section.querySelectorAll(".menu-skeleton-card")].slice(0, 4).map((card) => ({
             rect: rect(card),
             media: rect(card.querySelector(".menu-skeleton-media")),
             body: rect(card.querySelector(".menu-skeleton-body"))
