@@ -3968,7 +3968,7 @@
     }
   ],
   "promotions": {
-    "enabled": false,
+    "enabled": true,
     "activationNote": "Owner-approved promotions are active and visible to customers by default. Set enabled=false only when the owner intentionally wants to hide all promotions.",
     "items": [
       {
