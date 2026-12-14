@@ -52,7 +52,7 @@ jobs:
 
           const directory = ".lighthouseci";
           const reports = fs.readdirSync(directory)
-            .filter((name) => name.endsWith(".json"))
+            .filter((name) => name.startsWith("lhr-") && name.endsWith(".json"))
             .map((name) => JSON.parse(fs.readFileSync(`${directory}/${name}`, "utf8")))
             .filter((report) => report.categories && report.audits);
 
