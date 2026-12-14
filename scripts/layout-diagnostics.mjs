@@ -31,6 +31,15 @@ for (const profile of profiles) {
         phase,
         at: performance.now(),
         root: rect(root),
+        topLevel: Object.fromEntries([".hero", ".menu-controls", ".search-wrap", "#category-nav", "#menu-status-line", "#menu-content"].map((selector) => {
+          const node = document.querySelector(selector);
+          return [selector, node ? {
+            rect: rect(node),
+            display: getComputedStyle(node).display,
+            minHeight: getComputedStyle(node).minHeight,
+            lineHeight: getComputedStyle(node).lineHeight
+          } : null];
+        })),
         skeletonSections: root.querySelectorAll(".menu-skeleton-section").length,
         skeleton: [...root.querySelectorAll(".menu-skeleton-section")].map((section, index) => ({
           index,
