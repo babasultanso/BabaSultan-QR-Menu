@@ -32,6 +32,17 @@ for (const profile of profiles) {
         at: performance.now(),
         root: rect(root),
         skeletonSections: root.querySelectorAll(".menu-skeleton-section").length,
+        skeleton: [...root.querySelectorAll(".menu-skeleton-section")].map((section, index) => ({
+          index,
+          rect: rect(section),
+          heading: rect(section.querySelector(".menu-skeleton-heading")),
+          grid: rect(section.querySelector(".menu-skeleton-grid")),
+          cards: [...section.querySelectorAll(".menu-skeleton-card")].slice(0, 8).map((card) => ({
+            rect: rect(card),
+            media: rect(card.querySelector(".menu-skeleton-media")),
+            body: rect(card.querySelector(".menu-skeleton-body"))
+          }))
+        })),
         renderedSections: sections.map((section) => ({
           id: section.id,
           rect: rect(section),
