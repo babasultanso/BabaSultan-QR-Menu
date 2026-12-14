@@ -276,6 +276,29 @@ test("DOM flow (promotions.enabled=false toggle): language switch, search, modal
   assert.equal(doc.getElementById("footer-whatsapp-link").getAttribute("href"), "https://wa.me/252618717152");
 });
 
+test("Pre-rendered production menu hydrates without replacing catalog markup or fetching JSON", () => {
+  const dom = createDomEnvironment();
+  const doc = dom.window.document;
+  const prerenderController = createMenuController(doc, dom.window);
+  prerenderController.loadDataObject(structuredClone(baseData));
+  const originalMarkup = doc.getElementById("menu-content").innerHTML;
+
+  const embeddedData = doc.createElement("script");
+  embeddedData.id = "menu-data";
+  embeddedData.type = "application/json";
+  embeddedData.textContent = JSON.stringify(baseData);
+  doc.head.append(embeddedData);
+  dom.window.fetch = () => {
+    throw new Error("Hydration must use embedded build data instead of fetching menu-data.json");
+  };
+
+  const hydratedController = createMenuController(doc, dom.window);
+  hydratedController.start();
+  assert.equal(hydratedController.state.data.items.length, 47);
+  assert.equal(doc.getElementById("menu-content").innerHTML, originalMarkup);
+  assert.equal(doc.querySelectorAll("#menu-content .menu-card").length, 47);
+});
+
 test("Menu and gallery images decode asynchronously while retaining lazy loading; order thumbnails keep fixed dimensions", () => {
   const dom = createDomEnvironment();
   const doc = dom.window.document;
