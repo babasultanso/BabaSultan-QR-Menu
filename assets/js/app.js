@@ -1304,6 +1304,25 @@ export function createMenuController(doc = document, win = window) {
     applyStaticTranslations();
 
     try {
+      const embeddedData = doc.getElementById("menu-data");
+      if (embeddedData) {
+        const data = JSON.parse(embeddedData.textContent || "null");
+        if (!Array.isArray(data?.categories) || !Array.isArray(data?.items)) {
+          throw new Error("Invalid embedded menu data format");
+        }
+
+        const content = doc.getElementById("menu-content");
+        if (content?.querySelector(".menu-card")) {
+          state.data = data;
+          state.order = safeLoadOrderDraft(storage, data);
+          applyStaticTranslations();
+          renderOrderBar();
+        } else {
+          loadDataObject(data);
+        }
+        return;
+      }
+
       const response = await win.fetch("./menu-data.json");
       if (!response.ok) throw new Error(`Menu data request failed: ${response.status}`);
       const data = await response.json();
