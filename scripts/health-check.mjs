@@ -41,6 +41,7 @@ const liveMenu = await menuFetch.res.json();
 assert.equal(liveMenu.categories.length, 6, "Live menu-data.json must have 6 categories");
 assert.equal(liveMenu.items.length, 47, "Live menu-data.json must have 47 items");
 assert.equal(liveMenu.promotions.items.length, 5, "Live menu-data.json must have 5 promotions");
+assert.equal(liveMenu.promotions.enabled, localMenu.promotions.enabled, "Live promotions visibility flag must match the owner-controlled repository setting");
 assert.equal(liveMenu.meta.contact.whatsappDisplay, localMenu.meta.contact.whatsappDisplay, "Live WhatsApp display mismatch");
 assert.equal(liveMenu.meta.contact.whatsappNeedsOwnerConfirmation, false, "Live WhatsApp confirmation flag mismatch");
 
