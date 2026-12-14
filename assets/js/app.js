@@ -361,7 +361,7 @@ export function createMenuController(doc = document, win = window) {
     }
   }
 
-  function renderMedia(image, alt, lang, className = "item-media", gallery = []) {
+  function renderMedia(image, alt, lang, className = "item-media", gallery = [], prioritizeFirstImage = false) {
     const labels = UI_TEXT[lang];
     const images = [
       image,
@@ -377,7 +377,8 @@ export function createMenuController(doc = document, win = window) {
               : gallery[index - 1]?.alt
                 ? localizedText(gallery[index - 1].alt, lang)
                 : alt;
-          return `<img src="${escapeHtml(src)}" alt="${escapeHtml(altText)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
+          const priorityAttrs = prioritizeFirstImage && index === 0 ? `loading="eager" fetchpriority="high"` : `loading="lazy"`;
+          return `<img src="${escapeHtml(src)}" alt="${escapeHtml(altText)}" ${priorityAttrs} decoding="async" referrerpolicy="no-referrer">`;
         })
         .join("");
       return `<div class="${className}${images.length > 1 ? ` media-gallery media-gallery-${Math.min(images.length, 3)}` : ""}">${imageMarkup}<span class="image-disclaimer">${escapeHtml(labels.illustrative)}</span><div class="photo-placeholder" hidden>${IMAGE_PLACEHOLDER}<span>${escapeHtml(labels.photoPlaceholder)}</span></div></div>`;
@@ -422,7 +423,7 @@ export function createMenuController(doc = document, win = window) {
     return `<button type="button" class="order-add-btn" data-action="card-add" data-id="${escapeHtml(entryId)}" data-size="${escapeHtml(sizeId || "")}">${escapeHtml(labels.orderNow)}</button>`;
   }
 
-  function renderItem(item) {
+  function renderItem(item, prioritizeImage = false) {
     const lang = state.lang;
     const labels = UI_TEXT[lang];
     const name = localizedText(item.name, lang);
@@ -441,7 +442,7 @@ export function createMenuController(doc = document, win = window) {
 
     return `<article class="menu-card" data-item-id="${escapeHtml(item.id)}">
       <button type="button" class="card-media-trigger" data-action="open-modal" data-id="${escapeHtml(item.id)}" aria-label="${escapeHtml(name)}">
-        ${renderMedia(item.image, name, lang)}
+        ${renderMedia(item.image, name, lang, "item-media", [], prioritizeImage)}
       </button>
       <div class="card-body">
         <div class="card-topline">
@@ -545,6 +546,7 @@ export function createMenuController(doc = document, win = window) {
 
     const sections = [];
     let visibleCount = 0;
+    let priorityImageAssigned = false;
 
     if (state.categoryFilter !== "special-offers") {
       const filteredItems = filterMenuItems(allItems, {
@@ -563,7 +565,11 @@ export function createMenuController(doc = document, win = window) {
             <h3>${escapeHtml(categoryName)}</h3>
             <span class="section-count">${group.length} ${escapeHtml(labels.itemCount)}</span>
           </div>
-          <div class="item-grid">${group.map((entry) => renderItem(entry)).join("")}</div>
+          <div class="item-grid">${group.map((entry) => {
+            const prioritizeImage = !priorityImageAssigned;
+            priorityImageAssigned = true;
+            return renderItem(entry, prioritizeImage);
+          }).join("")}</div>
         </section>`);
       });
     }
