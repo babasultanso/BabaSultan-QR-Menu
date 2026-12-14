@@ -314,7 +314,7 @@ test("Dialog keyboard accessibility: initial focus, Tab containment, Escape prio
   doc.dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
   assert.equal(doc.getElementById("item-modal").hidden, true);
   assert.equal(doc.getElementById("order-drawer").hidden, false);
-  assert.equal(doc.activeElement, doc.getElementById("drawer-close"));
+  assert.equal(doc.activeElement, drawerLast, "Closing the item dialog restores focus to its actual opener");
 
   doc.dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
   assert.equal(doc.getElementById("order-drawer").hidden, true);
