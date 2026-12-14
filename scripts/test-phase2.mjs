@@ -276,6 +276,51 @@ test("DOM flow (promotions.enabled=false toggle): language switch, search, modal
   assert.equal(doc.getElementById("footer-whatsapp-link").getAttribute("href"), "https://wa.me/252618717152");
 });
 
+test("Dialog keyboard accessibility: initial focus, Tab containment, Escape priority & focus restoration", () => {
+  const dom = createDomEnvironment();
+  const doc = dom.window.document;
+  const controller = createMenuController(doc, dom.window);
+  controller.loadDataObject(structuredClone(baseData));
+
+  // Drawer receives focus, traps both Tab directions, and restores its opener.
+  const drawerOpener = doc.getElementById("hero-order-btn");
+  drawerOpener.focus();
+  drawerOpener.click();
+  assert.equal(doc.activeElement, doc.getElementById("drawer-close"));
+  const drawerFocusable = [...doc.querySelectorAll(
+    '#order-drawer a[href], #order-drawer button:not([disabled]), #order-drawer textarea:not([disabled])'
+  )].filter((node) => !node.closest("[hidden]"));
+  const drawerLast = drawerFocusable[drawerFocusable.length - 1];
+  drawerLast.focus();
+  let tab = new dom.window.KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true });
+  doc.dispatchEvent(tab);
+  assert.equal(tab.defaultPrevented, true);
+  assert.equal(doc.activeElement, doc.getElementById("drawer-close"));
+  tab = new dom.window.KeyboardEvent("keydown", { key: "Tab", shiftKey: true, bubbles: true, cancelable: true });
+  doc.dispatchEvent(tab);
+  assert.equal(tab.defaultPrevented, true);
+  assert.equal(doc.activeElement, drawerLast);
+
+  // Item dialog takes precedence over the drawer; Escape closes only the top dialog.
+  controller.openItemModal("chicken-broast");
+  assert.equal(doc.activeElement, doc.getElementById("modal-close"));
+  const modalLast = doc.getElementById("modal-add-btn");
+  modalLast.focus();
+  tab = new dom.window.KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true });
+  doc.dispatchEvent(tab);
+  assert.equal(tab.defaultPrevented, true);
+  assert.equal(doc.activeElement, doc.getElementById("modal-close"));
+
+  doc.dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+  assert.equal(doc.getElementById("item-modal").hidden, true);
+  assert.equal(doc.getElementById("order-drawer").hidden, false);
+  assert.equal(doc.activeElement, drawerLast, "Closing the item dialog restores focus to its actual opener");
+
+  doc.dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+  assert.equal(doc.getElementById("order-drawer").hidden, true);
+  assert.equal(doc.activeElement, drawerOpener);
+});
+
 test("DOM flow (promotions.enabled=true): displays all 5 offers + juice gallery & allows ordering offer", () => {
   const dom = createDomEnvironment();
   const doc = dom.window.document;

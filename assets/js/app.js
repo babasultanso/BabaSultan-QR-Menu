@@ -901,7 +901,36 @@ export function createMenuController(doc = document, win = window) {
     }
 
     updateModalSubtotal();
+    const wasHidden = modal.hidden;
     modal.hidden = false;
+    if (wasHidden) {
+      modalOpener = doc.activeElement;
+      focusDialog("item-modal", "modal-close");
+    }
+  }
+
+  let modalOpener = null;
+  let drawerOpener = null;
+
+  function getDialogFocusable(dialogId) {
+    const dialog = doc.getElementById(dialogId);
+    if (!dialog) return [];
+    return [...dialog.querySelectorAll(
+      'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )].filter((node) => !node.closest("[hidden]") && node.getAttribute("aria-hidden") !== "true");
+  }
+
+  function focusDialog(dialogId, fallbackId) {
+    const first = getDialogFocusable(dialogId)[0] || doc.getElementById(fallbackId);
+    first?.focus();
+  }
+
+  function restoreDialogFocus(opener, fallbackId) {
+    if (opener?.isConnected && !opener.closest("[hidden]") && typeof opener.focus === "function") {
+      opener.focus();
+      return;
+    }
+    doc.getElementById(fallbackId)?.focus();
   }
 
   function closeItemModal() {
@@ -910,17 +939,32 @@ export function createMenuController(doc = document, win = window) {
     state.modalEntryId = null;
     state.editingLineKey = null;
     state.modalCustomizations = {};
+    const opener = modalOpener;
+    modalOpener = null;
+    if (!doc.getElementById("order-drawer")?.hidden) {
+      restoreDialogFocus(opener, "drawer-close");
+    } else {
+      restoreDialogFocus(opener, "open-order-drawer");
+    }
   }
 
   function openOrderDrawer() {
-    renderOrderDrawer();
     const drawer = doc.getElementById("order-drawer");
-    if (drawer) drawer.hidden = false;
+    const wasHidden = !drawer || drawer.hidden;
+    if (wasHidden) drawerOpener = doc.activeElement;
+    renderOrderDrawer();
+    if (drawer) {
+      drawer.hidden = false;
+      if (wasHidden) focusDialog("order-drawer", "drawer-close");
+    }
   }
 
   function closeOrderDrawer() {
     const drawer = doc.getElementById("order-drawer");
     if (drawer) drawer.hidden = true;
+    const opener = drawerOpener;
+    drawerOpener = null;
+    restoreDialogFocus(opener, "open-order-drawer");
   }
 
   function syncCardOrderSlots() {
@@ -1211,9 +1255,32 @@ export function createMenuController(doc = document, win = window) {
     }, listenerOpts);
 
     doc.addEventListener("keydown", (event) => {
+      const modalOpen = !doc.getElementById("item-modal")?.hidden;
+      const drawerOpen = !doc.getElementById("order-drawer")?.hidden;
+      const activeDialogId = modalOpen ? "item-modal" : drawerOpen ? "order-drawer" : null;
+
       if (event.key === "Escape") {
-        if (!doc.getElementById("item-modal")?.hidden) closeItemModal();
-        if (!doc.getElementById("order-drawer")?.hidden) closeOrderDrawer();
+        if (modalOpen) closeItemModal();
+        else if (drawerOpen) closeOrderDrawer();
+        return;
+      }
+
+      if (event.key !== "Tab" || !activeDialogId) return;
+      const focusable = getDialogFocusable(activeDialogId);
+      if (!focusable.length) {
+        event.preventDefault();
+        focusDialog(activeDialogId, activeDialogId === "item-modal" ? "modal-close" : "drawer-close");
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (doc.activeElement === first || !doc.getElementById(activeDialogId)?.contains(doc.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (doc.activeElement === last || !doc.getElementById(activeDialogId)?.contains(doc.activeElement))) {
+        event.preventDefault();
+        first.focus();
       }
     }, listenerOpts);
   }
