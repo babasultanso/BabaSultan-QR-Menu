@@ -208,7 +208,7 @@ for (const profile of profiles) {
     check("WhatsApp order link is generated for the approved contact", Boolean(waHref && waHref.includes("wa.me/252618717152") && waHref.includes("text=")), { href: waHref });
     await page.locator("#order-note").fill("Browser smoke test");
     const updatedWaHref = await page.locator("#whatsapp-send-link").getAttribute("href");
-    check("customer note is reflected in the WhatsApp link", Boolean(updatedWaHref && decodeURIComponent(updatedWaHref).includes("Browser smoke test")), { hrefContainsNote: Boolean(updatedWaHref && decodeURIComponent(updatedWaHref).includes("Browser smoke test")) });
+    check("customer note is reflected in the WhatsApp link", Boolean(updatedWaHref && new URL(updatedWaHref).searchParams.get("text")?.includes("Browser smoke test")), { hrefContainsNote: Boolean(updatedWaHref && decodeURIComponent(updatedWaHref).includes("Browser smoke test")) });
     await page.locator("#drawer-close").click();
   }
 
