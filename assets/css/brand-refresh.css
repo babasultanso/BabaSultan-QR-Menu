@@ -47,7 +47,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .clear-search-btn{position:absolute;inset-inline-end:.45rem;min-width:38px;min-height:38px;border:0;border-radius:.6rem;background:transparent;color:var(--brand-muted);font-size:1.35rem;line-height:1;cursor:pointer}
 .clear-search-btn:hover{color:var(--brand-cream);background:rgba(255,255,255,.07)}
 
-.category-nav{position:static;display:flex;gap:.5rem;overflow-x:auto;padding:.5rem;margin:0;border:1px solid var(--brand-line);border-radius:.85rem;background:rgba(14,24,45,.88);box-shadow:none;scrollbar-width:thin}
+.category-nav{position:static;display:flex;gap:.5rem;overflow-x:auto;padding:.5rem;margin:0;border:1px solid var(--brand-line);border-radius:.85rem;background:rgba(14,24,45,.88);box-shadow:none;scrollbar-width:thin}\n/* Reserve the populated category navigation and result-status geometry before catalog hydration. */\n.category-nav{min-height:60px;align-items:center}\n.menu-status-line{min-height:1.25rem;line-height:1.25rem}
 .category-link{flex:0 0 auto;min-height:42px;padding:.5rem .95rem;border:1px solid rgba(231,204,141,.16);border-radius:.68rem;color:var(--brand-muted);background:transparent;font-size:.84rem;font-weight:700;white-space:nowrap;cursor:pointer;transition:background .16s ease,color .16s ease,border-color .16s ease}
 .category-link:hover{color:var(--brand-gold-light);border-color:var(--brand-gold);background:rgba(215,182,107,.08)}
 .category-link[aria-pressed="true"]{color:var(--brand-ink);border-color:var(--brand-gold-light);background:var(--brand-gold-light)}
