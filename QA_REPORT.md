@@ -1,38 +1,58 @@
-# Baba Sultan QR Menu — Phase 2.1 QA Report
+# تقرير QA الحالي — Baba Sultan QR Menu
 
-## 1. Automated Verification Summary
+**تاريخ التحديث:** 2026-12-15  
+**الفرع المرجعي:** `main`  
+**آخر Commit:** `21eff2d667b0f12c5c4d8f1ada022330ad63f6b2`  
+**حالة الإصدار:** منشور ومتحقق منه على GitHub Pages.
 
-- `node scripts/validate-menu.mjs` — **PASSED** (zero external dependencies; GitHub Pages workflow compatible).
-- `node scripts/test-phase2.mjs` (`npm test`) — **PASSED** (15/15 Phase 2.1 acceptance tests in `jsdom` + real QR pixel decode via `jsQR`).
-- `npm run build` — **PASSED** (`validate-menu.mjs`, `test-phase2.mjs`, and `node --check` syntax verification across all JS modules).
+## 1. حالة المنيو المعتمدة
 
-## 2. Owner-Approved Configuration (Phase 2.1)
+- المرجع التجاري: P-04 — Menu V2.
+- الأقسام: 6.
+- الأصناف: 47.
+- العروض: 5 محفوظة في البيانات، لكنها **مخفية حالياً** لأن `promotions.enabled=false`.
+- الأسعار: معتمدة من المالك؛ لم تُغيّر في تحديثات البنية أو CI الأخيرة.
+- الترجمات: العربية والصومالية والإنجليزية معتمدة حسب `meta.translationsApproved=true`.
+- رقم WhatsApp التشغيلي: `0618717152` / `252618717152`.
+- صور الأصناف والعروض توضيحية مولدة بالذكاء الاصطناعي ومحفوظة محلياً؛ ليست صوراً فعلية لأطباق المطعم.
+- لا توجد قاعدة بيانات خلفية أو Firebase أو تكامل POS/ERP أو دفع ضمن هذا المشروع.
 
-- **Official Active WhatsApp Number**: `0618717152` (`252618717152`, `https://wa.me/252618717152`) stored centrally in `menu-data.json -> meta.contact` with `whatsappNeedsOwnerConfirmation: false`. Historical number `0614891115` is excluded from all customer links and UI elements.
-- **Approved Promotions**: `promotions.enabled` is set to `true`, keeping all 5 promotions (`offer-macsoub`, `offer-macsoub-malaki`, `offer-cudka-malawax-caano-macan`, `offer-sausage-sawayad`, `offer-falafel`), images, and prices active while preserving full boolean toggle support (`true` / `false`).
+## 2. آخر تحقق آلي ونشر فعلي
 
-## 3. Per-Item Free Customization System (`additionalPrice: 0`)
+Workflow: [Deploy Baba Sultan QR Menu — Run #102](https://github.com/babasultanso/BabaSultan-QR-Menu/actions/runs/49405017107)
 
-- Removed the generic food add-ons list (`FOOD_ADDON_OPTIONS`) in favor of item-specific `customization` schemas inside `menu-data.json`.
-- **Customized Menu Items (32)** + **Savory Offers (2)**:
-  - Charcoal Grill (`rubac-digaag`, `haf-digaag`, `hal-digaag`): `spice-level` (no-spice / mild / regular / hot) + `sauce-choice` (normal / hot / no-sauce).
-  - Broasted (`lug-broast`: `sauce-choice` + `spice-level`; `chicken-broast`: `sauce-choice` + `spice-level` + `fries-choice`).
-  - Savory Breakfast (`shakshuuko-2-sawayad`, `fool-2-sawayad`, `beer-2-sawayad`): `spice-level` only.
-  - Light Bites (`shawarma`, `shawarma-gumbala`, `burger`, `burger-carabi`, `falafel`, `falafel-ukun`, `chicken-shibisi`, `shibisi`, `sausage-sandwich`, `sausage-sawayad`): distinct preparation groups aligned strictly with each dish (`shibisi` uses `salt-level` + `spice-level` while `chicken-shibisi` uses `sauce-choice` + `spice-level`; `falafel` uses `sauce-choice` + `spice-level` while `falafel-ukun` uses `spice-level`; `burger` includes multi-checkbox `no-onion`).
-  - Natural Drinks (`8` items): `sugar-level` + `ice-level`.
-  - Sultan Cheek (`6` items): `sugar-level` only.
-  - Savory Offers (`offer-sausage-sawayad`, `offer-falafel`): `spice-level` only.
-- **Uncustomized Items (`customization.enabled: false`) — 15 items + 3 breakfast/sweet offers**:
-  - `bariis`, `baasto`, `bariis-digaag-issaar`, `bariis-hilib-issaar`, `haf-saxan-kabaab`, `saxan-kabaab`, `sawayad`, `malawax`, `canjeero`, `sambuus-2-xabbo`, `buur-2-xabbo`, `ukun`, `macsoub`, `macsoub-malaki`, `cudka-malawax-caano-macan`, `offer-macsoub`, `offer-macsoub-malaki`, `offer-cudka-malawax-caano-macan`.
-  - Kept without invented toppings until confirmed by owner.
+- الحدث: push إلى `main`.
+- Commit: `21eff2d667b0f12c5c4d8f1ada022330ad63f6b2`.
+- Quality Gates: PASS.
+- Deploy إلى GitHub Pages: PASS.
+- Post-deploy Health Check: PASS.
+- نتيجة الفحص المباشر: HTML HTTP 200، بيانات JSON (6/47/5)، ملفات CSS/JS، فك QR PNG بنجاح، والتحقق من 54 صورة.
+- Node المستخدم في المشروع: `22.22.2`.
+- إصدارات GitHub Actions تم تحديثها في PR #20 إلى إصدارات أحدث؛ لم يتغير منطق بناء المنيو أو محتواها التجاري.
 
-## 4. Data, Pricing, UX, & Language Testing
+## 3. بوابات الجودة التي شملها التشغيل الناجح
 
-- **Zero Price Modification**: Catalog item prices, drink size prices, and promo prices remain identical to owner-confirmed Menu V2; every customization option enforces `additionalPrice: 0` and order totals compute exclusively from JSON catalog item/size prices.
-- **Modal & Cart Behavior**: Radio/checkbox inputs start unselected (`checked === false`), identical dishes with distinct customizations create separate cart lines, `Edit Options` updates existing cart lines cleanly, `localStorage` draft persistence strips forged or mismatched group IDs, and trilingual WhatsApp formatting works cleanly across `ar` (RTL), `so` (LTR), and `en` (LTR).
-- **Standalone & QR Integrity**: Zero Firebase/Firestore, POS, ERP, payment, or fee logic; QR PNG pixel-decodes cleanly via `jsQR` to `https://babasultanso.github.io/BabaSultan-QR-Menu/`.
+- تثبيت الاعتماديات.
+- JavaScript lint.
+- التحقق من بيانات المنيو والأصول وحدود استقلال المشروع.
+- اختبارات Phase 2.1 وPhase 2.2.
+- التحقق من QR مقابل `site-config.json`.
+- بناء الموقع والتحقق من الملفات والصور المعبأة.
+- رفع artifact ثم النشر إلى GitHub Pages.
+- فحص صحة الموقع المنشور مباشرة.
 
-## 5. GitHub Branch Status
+## 4. قواعد حماية المحتوى
 
-- The sandbox workspace has no `.git` repository or GitHub remote credentials.
-- Push changes from the repository directory into feature branch `phase-2.1-item-customizations` and open a Pull Request to `main` (do not push directly to `main` before final review).
+- لا تغيّر أسماء الأصناف أو أسعارها أو مكوناتها أو صورها أو حالة العروض دون موافقة المالك.
+- لا تفعّل العروض؛ حالتها الحالية `false` بقرار المالك.
+- لا تغيّر رقم WhatsApp الرسمي دون موافقة صريحة.
+- لا تضف تكامل POS أو ERP أو مدفوعات إلى هذا المستودع؛ ذلك مؤجل إلى ما بعد اكتمال مشروع POS/Excel.
+- تغييرات QR لا تُطلب عند تعديل المنيو العادي؛ الرمز يشير إلى رابط الموقع الثابت. إعادة الطباعة مطلوبة فقط إذا تغيّر عنوان الموقع أو مسار Pages.
+
+## 5. المرحلة التالية المقترحة — Menu-only
+
+التركيز على مراجعة تجربة العرض على الهاتف وسهولة قراءة الأقسام والبحث والبطاقات والصور، ثم إجراء أي تحسينات واجهة صغيرة عبر فرع وPull Request مستقل. لا تُعدّل البيانات التجارية أو العروض أو رقم التواصل في هذه المرحلة.
+
+## 6. الحالة النهائية
+
+الموقع منشور ويعمل وفق فحص GitHub Actions الأخير. لا يوجد PR مفتوح أو Issue مفتوح في المستودع وقت آخر مراجعة. هذا التقرير يصف آخر تشغيل موثق ولا يدّعي إجراء اختبار يدوي على هاتف فعلي.
