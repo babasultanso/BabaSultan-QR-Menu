@@ -194,6 +194,24 @@ for (const profile of profiles) {
     await page.locator("#clear-search").click();
   }
 
+  const modalOpener = page.locator("#menu-content .menu-card button[data-action='open-modal']").first();
+  const modalOpenerCount = await modalOpener.count();
+  check("menu item details action is available", modalOpenerCount > 0, { modalOpenerCount });
+  if (modalOpenerCount) {
+    await modalOpener.click();
+    const modalState = await page.evaluate(() => ({
+      visible: !document.querySelector("#item-modal")?.hidden,
+      modal: document.querySelector("#item-modal")?.getAttribute("aria-modal"),
+      focusedId: document.activeElement?.id
+    }));
+    check("item dialog opens with modal semantics and initial focus", modalState.visible && modalState.modal === "true" && modalState.focusedId === "modal-close", modalState);
+    await page.keyboard.press("Escape");
+    const restoredFocus = await page.evaluate(() => ({
+      hidden: document.querySelector("#item-modal")?.hidden,
+      activeIsOpener: document.activeElement?.matches("button[data-action='open-modal']")
+    }));
+    check("Escape closes item dialog and restores focus to opener", restoredFocus.hidden && restoredFocus.activeIsOpener, restoredFocus);
+  }
   const addButton = page.locator("#menu-content .menu-card button[data-action='card-add']").first();
   const addAvailable = await addButton.count();
   check("menu exposes an add-to-order action", addAvailable > 0);
