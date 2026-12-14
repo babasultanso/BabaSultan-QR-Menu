@@ -276,6 +276,19 @@ test("DOM flow (promotions.enabled=false toggle): language switch, search, modal
   assert.equal(doc.getElementById("footer-whatsapp-link").getAttribute("href"), "https://wa.me/252618717152");
 });
 
+test("Initial static translations preserve already-correct hero text nodes", () => {
+  const dom = createDomEnvironment();
+  const doc = dom.window.document;
+  const title = doc.getElementById("menu-title");
+  assert.ok(title, "Expected the static hero title");
+  assert.equal(title.textContent, "Liiska Cuntada");
+  const originalTextNode = title.firstChild;
+  const controller = createMenuController(doc, dom.window);
+  controller.loadDataObject(structuredClone(baseData));
+  assert.equal(title.textContent, "Liiska Cuntada");
+  assert.equal(title.firstChild, originalTextNode, "A matching translation must not replace the existing text node");
+});
+
 test("Menu and gallery images decode asynchronously while retaining lazy loading; order thumbnails keep fixed dimensions", () => {
   const dom = createDomEnvironment();
   const doc = dom.window.document;
