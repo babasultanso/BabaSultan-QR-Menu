@@ -278,8 +278,9 @@ export function createMenuController(doc = document, win = window) {
   function applyStaticTranslations() {
     const lang = state.lang;
     const labels = UI_TEXT[lang];
-    doc.documentElement.lang = lang;
-    doc.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    if (doc.documentElement.lang !== lang) doc.documentElement.lang = lang;
+    const direction = lang === "ar" ? "rtl" : "ltr";
+    if (doc.documentElement.dir !== direction) doc.documentElement.dir = direction;
 
     doc.querySelectorAll("[data-lang]").forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
@@ -287,12 +288,12 @@ export function createMenuController(doc = document, win = window) {
 
     doc.querySelectorAll("[data-i18n]").forEach((node) => {
       const value = labels[node.dataset.i18n];
-      if (value) node.textContent = value;
+      if (value && node.textContent !== value) node.textContent = value;
     });
 
     doc.querySelectorAll("[data-i18n-placeholder]").forEach((node) => {
       const value = labels[node.dataset.i18nPlaceholder];
-      if (value) node.setAttribute("placeholder", value);
+      if (value && node.getAttribute("placeholder") !== value) node.setAttribute("placeholder", value);
     });
 
     const searchInput = doc.getElementById("menu-search");
