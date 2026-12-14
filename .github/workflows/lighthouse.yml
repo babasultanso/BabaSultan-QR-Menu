@@ -83,9 +83,9 @@ jobs:
           ];
 
           const markdown = [
-            `## Lighthouse median results — ${process.env.PROFILE ?? "profile"}`,
+            `## Lighthouse median results — ${process.env.PROFILE ?? "profile"} (${reports.length} reports)`,
             "",
-            "| Metric | Median of 3 runs |",
+            "| Metric | Median of collected reports |",
             "|---|---:|",
             ...rows.map(([name, value]) => `| ${name} | ${value}`),
             "",
