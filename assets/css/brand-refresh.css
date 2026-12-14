@@ -392,7 +392,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .menu-skeleton-heading{height:2.15rem;width:min(42%,18rem);margin:0 0 .95rem;padding-bottom:.75rem;border-bottom:1px solid rgba(231,204,141,.18);background:linear-gradient(90deg,rgba(231,204,141,.08),rgba(231,204,141,.16),rgba(231,204,141,.08));border-radius:.35rem}
 .menu-skeleton-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 .menu-skeleton-card{min-width:0;overflow:hidden;border:1px solid rgba(231,204,141,.14);border-radius:.95rem;background:linear-gradient(145deg,rgba(27,44,71,.72),rgba(17,29,50,.82))}
-.menu-skeleton-media{aspect-ratio:16/9;background:linear-gradient(110deg,#192b47 8%,#243957 18%,#192b47 33%);background-size:200% 100%;animation:menu-skeleton-shimmer 1.8s linear infinite}
+.menu-skeleton-media{aspect-ratio:4/3;background:linear-gradient(110deg,#192b47 8%,#243957 18%,#192b47 33%);background-size:200% 100%;animation:menu-skeleton-shimmer 1.8s linear infinite}
 .menu-skeleton-body{min-height:13.5rem;padding:.8rem .85rem .9rem;display:flex;flex-direction:column;align-items:flex-start;gap:.8rem}
 .menu-skeleton-body i,.menu-skeleton-body b,.menu-skeleton-body em{display:block;height:.8rem;border-radius:999px;background:rgba(231,204,141,.12)}
 .menu-skeleton-body i:first-child{width:68%;height:1rem}
