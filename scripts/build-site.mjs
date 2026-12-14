@@ -1,8 +1,6 @@
 import assert from "node:assert/strict";
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { JSDOM } from "jsdom";
-import { createMenuController } from "../assets/js/app.js";
 
 const root = process.cwd();
 const outDir = resolve(root, "_site");
@@ -47,23 +45,6 @@ for (const offer of menuData.promotions.items) {
     assert.ok(existsSync(resolve(outDir, extra.url)), `_site missing promotion gallery image: ${extra.url}`);
   }
 }
-
-// Pre-render the approved menu into the static HTML so first paint already has
-// its final content geometry. The browser fetches the canonical JSON separately,
-// then hydrates state without replacing the pre-rendered menu DOM.
-const indexPath = resolve(outDir, "index.html");
-const prerenderDom = new JSDOM(readFileSync(indexPath, "utf8"), { url: siteConfig.siteUrl });
-const prerenderDocument = prerenderDom.window.document;
-const prerenderController = createMenuController(prerenderDocument, prerenderDom.window);
-prerenderController.loadDataObject(menuData);
-
-const renderedCards = [...prerenderDocument.querySelectorAll("#menu-content .menu-card")];
-assert.equal(renderedCards.length, menuData.items.length, "Pre-rendered menu card count must match approved menu data");
-assert.equal(prerenderDocument.querySelectorAll("#menu-content .offer-card").length, 0, "Hidden promotions must remain absent from pre-rendered menu");
-assert.equal(prerenderDocument.querySelector("#menu-content .loading-state"), null, "Production HTML must not retain the loading placeholder");
-
-writeFileSync(indexPath, prerenderDom.serialize(), "utf8");
-prerenderDom.window.close();
 
 console.log(
   `BUILD READY (_site/): ${staticFiles.length} root files + ${menuData.items.length} menu images + ${menuData.promotions.items.length} promo sets + QR SVG/PNG staged for ${siteConfig.siteUrl}`
