@@ -205,6 +205,18 @@ for (const profile of profiles) {
       focusedId: document.activeElement?.id
     }));
     check("item dialog opens with modal semantics and initial focus", modalState.visible && modalState.modal === "true" && modalState.focusedId === "modal-close", modalState);
+    await page.keyboard.press("Shift+Tab");
+    const modalShiftWrap = await page.evaluate(() => ({
+      focusedId: document.activeElement?.id,
+      visible: !document.querySelector("#item-modal")?.hidden
+    }));
+    check("Shift+Tab stays inside item dialog", modalShiftWrap.visible && modalShiftWrap.focusedId === "modal-add-btn", modalShiftWrap);
+    await page.keyboard.press("Tab");
+    const modalTabWrap = await page.evaluate(() => ({
+      focusedId: document.activeElement?.id,
+      visible: !document.querySelector("#item-modal")?.hidden
+    }));
+    check("Tab stays inside item dialog", modalTabWrap.visible && modalTabWrap.focusedId === "modal-close", modalTabWrap);
     await page.keyboard.press("Escape");
     const restoredFocus = await page.evaluate(() => ({
       hidden: document.querySelector("#item-modal")?.hidden,
@@ -222,6 +234,13 @@ for (const profile of profiles) {
     await page.locator("#open-order-drawer").click();
     const drawerLineCount = await page.locator("#drawer-body .drawer-line").count();
     const waHref = await page.locator("#whatsapp-send-link").getAttribute("href");
+    await page.locator("#drawer-close").focus();
+    await page.keyboard.press("Shift+Tab");
+    const drawerShiftWrap = await page.evaluate(() => document.activeElement?.id);
+    check("Shift+Tab stays inside order drawer", drawerShiftWrap === "whatsapp-send-link", { focusedId: drawerShiftWrap });
+    await page.keyboard.press("Tab");
+    const drawerTabWrap = await page.evaluate(() => document.activeElement?.id);
+    check("Tab stays inside order drawer", drawerTabWrap === "drawer-close", { focusedId: drawerTabWrap });
     check("order drawer contains the selected item", drawerLineCount > 0, { drawerLineCount });
     check("WhatsApp order link is generated for the approved contact", Boolean(waHref && waHref.includes("wa.me/252618717152") && waHref.includes("text=")), { href: waHref });
     await page.locator("#order-note").fill("Browser smoke test");
