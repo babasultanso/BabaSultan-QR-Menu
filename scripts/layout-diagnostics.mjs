@@ -239,6 +239,15 @@ for (const result of results) {
       firstCardHeight: section.cards[0]?.rect?.height
     })),
     shifts: result.shifts,
-    consoleErrors: result.consoleErrors
+    consoleErrors: result.consoleErrors,
+    smoke: result.smoke
   }, null, 2));
+}
+
+const smokeFailures = results.flatMap((result) => result.smoke.errors.map((name) => `${result.profile.name}: ${name}`));
+if (smokeFailures.length) {
+  console.error("Browser smoke checks failed:", smokeFailures.join("; "));
+  process.exitCode = 1;
+} else {
+  console.log("All mobile and desktop browser smoke checks passed.");
 }
