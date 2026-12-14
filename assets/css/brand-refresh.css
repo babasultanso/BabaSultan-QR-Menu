@@ -408,3 +408,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 @media(min-width:1020px){.menu-skeleton-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:520px){.menu-skeleton-grid{grid-template-columns:1fr;gap:.8rem}.menu-skeleton-body{min-height:12.5rem}}
 @media(prefers-reduced-motion:reduce){.menu-skeleton-media{animation:none}}
+
+/* Keep compact navigation and cart controls comfortably tappable on touch screens. */
+.language-switch button,.category-link,.clear-search-btn,.qty-btn,.drawer-remove-btn{min-height:44px}
+.clear-search-btn,.qty-btn,.drawer-remove-btn{min-width:44px}
