@@ -1,0 +1,61 @@
+name: Menu Layout Shift Diagnostics
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/layout-diagnostics.yml"
+      - "scripts/layout-diagnostics.mjs"
+      - "index.html"
+      - "assets/**"
+      - "menu-data.json"
+      - "scripts/build-site.mjs"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: layout-diagnostics-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  diagnose:
+    name: Browser layout measurements (${{ matrix.profile }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [mobile, desktop]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js 22.22.2
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.22.2
+      - name: Install project and diagnostic browser
+        run: |
+          npm install --no-audit --no-fund
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Build exact static site
+        run: npm run build
+      - name: Start local preview
+        run: |
+          nohup env STATIC_ROOT=_site PORT=4173 node server.js >/tmp/baba-sultan-preview.log 2>&1 &
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/baba-sultan-preview.log
+          exit 1
+      - name: Capture before/after layout and LayoutShift sources
+        run: node scripts/layout-diagnostics.mjs
+      - name: Upload diagnostic report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: layout-diagnostics-${{ matrix.profile }}
+          path: layout-diagnostics/report.json
+          if-no-files-found: warn
+          retention-days: 14
