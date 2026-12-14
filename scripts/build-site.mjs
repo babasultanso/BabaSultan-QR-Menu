@@ -62,14 +62,6 @@ assert.equal(renderedCards.length, menuData.items.length, "Pre-rendered menu car
 assert.equal(prerenderDocument.querySelectorAll("#menu-content .offer-card").length, 0, "Hidden promotions must remain absent from pre-rendered menu");
 assert.equal(prerenderDocument.querySelector("#menu-content .loading-state"), null, "Production HTML must not retain the loading placeholder");
 
-const embeddedMenuData = prerenderDocument.createElement("script");
-embeddedMenuData.id = "menu-data";
-embeddedMenuData.type = "application/json";
-embeddedMenuData.textContent = JSON.stringify(menuData).replace(/</g, "\\u003c");
-const moduleScript = prerenderDocument.querySelector('script[type="module"][src*="app.js"]');
-if (moduleScript) moduleScript.before(embeddedMenuData);
-else prerenderDocument.head.append(embeddedMenuData);
-
 writeFileSync(indexPath, prerenderDom.serialize(), "utf8");
 prerenderDom.window.close();
 
