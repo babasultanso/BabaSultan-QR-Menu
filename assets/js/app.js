@@ -1304,7 +1304,7 @@ export function createMenuController(doc = document, win = window) {
     applyStaticTranslations();
 
     try {
-      const response = await win.fetch("./menu-data.json", { cache: "no-store" });
+      const response = await win.fetch("./menu-data.json");
       if (!response.ok) throw new Error(`Menu data request failed: ${response.status}`);
       const data = await response.json();
       loadDataObject(data);
