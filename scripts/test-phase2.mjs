@@ -276,6 +276,36 @@ test("DOM flow (promotions.enabled=false toggle): language switch, search, modal
   assert.equal(doc.getElementById("footer-whatsapp-link").getAttribute("href"), "https://wa.me/252618717152");
 });
 
+test("Menu and gallery images decode asynchronously while retaining lazy loading; order thumbnails keep fixed dimensions", () => {
+  const dom = createDomEnvironment();
+  const doc = dom.window.document;
+  const controller = createMenuController(doc, dom.window);
+  const enabledData = structuredClone(baseData);
+  enabledData.promotions.enabled = true;
+  controller.loadDataObject(enabledData);
+
+  const menuImages = [...doc.querySelectorAll(".menu-card .item-media img, .offer-card .offer-media img")];
+  assert.ok(menuImages.length >= 47, "Expected menu and enabled offer images to render");
+  for (const img of menuImages) {
+    assert.equal(img.getAttribute("loading"), "lazy");
+    assert.equal(img.getAttribute("decoding"), "async");
+  }
+
+  controller.openItemModal("chicken-broast");
+  const modalImages = [...doc.querySelectorAll("#item-modal img")];
+  assert.ok(modalImages.length > 0, "Expected item modal image");
+  assert.ok(modalImages.every((img) => img.getAttribute("decoding") === "async"));
+
+  controller.closeItemModal();
+  controller.openOrderDrawer();
+  const thumb = doc.querySelector(".drawer-line-thumb");
+  assert.ok(thumb, "Expected an order thumbnail");
+  assert.equal(thumb.getAttribute("loading"), "lazy");
+  assert.equal(thumb.getAttribute("decoding"), "async");
+  assert.equal(thumb.getAttribute("width"), "52");
+  assert.equal(thumb.getAttribute("height"), "52");
+});
+
 test("Dialog keyboard accessibility: initial focus, Tab containment, Escape priority & focus restoration", () => {
   const dom = createDomEnvironment();
   const doc = dom.window.document;
