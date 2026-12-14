@@ -1303,38 +1303,37 @@ export function createMenuController(doc = document, win = window) {
     bindEvents();
     applyStaticTranslations();
 
+    const content = doc.getElementById("menu-content");
+    const hasPrerenderedMenu = Boolean(content?.querySelector(".menu-card"));
+    const preRenderedLanguage = doc.documentElement.lang;
+
     try {
-      const embeddedData = doc.getElementById("menu-data");
-      if (embeddedData) {
-        const data = JSON.parse(embeddedData.textContent || "null");
-        if (!Array.isArray(data?.categories) || !Array.isArray(data?.items)) {
-          throw new Error("Invalid embedded menu data format");
-        }
-
-        const content = doc.getElementById("menu-content");
-        if (content?.querySelector(".menu-card")) {
-          const preRenderedLanguage = doc.documentElement.lang;
-          state.data = data;
-          state.order = safeLoadOrderDraft(storage, data);
-          if (preRenderedLanguage !== state.lang) renderMenu();
-          applyStaticTranslations();
-          renderOrderBar();
-        } else {
-          loadDataObject(data);
-        }
-        return;
-      }
-
       const response = await win.fetch("./menu-data.json");
       if (!response.ok) throw new Error(`Menu data request failed: ${response.status}`);
       const data = await response.json();
-      loadDataObject(data);
+      if (!Array.isArray(data?.categories) || !Array.isArray(data?.items)) {
+        throw new Error("Invalid menu data format");
+      }
+
+      if (hasPrerenderedMenu) {
+        state.data = data;
+        state.order = safeLoadOrderDraft(storage, data);
+        if (preRenderedLanguage !== state.lang) renderMenu();
+        applyStaticTranslations();
+        renderOrderBar();
+      } else {
+        loadDataObject(data);
+      }
     } catch (error) {
       console.error(error);
       const message =
         win.location?.protocol === "file:" ? UI_TEXT[state.lang].fileMode : UI_TEXT[state.lang].loadError;
-      const content = doc.getElementById("menu-content");
-      if (content) content.innerHTML = `<div class="error-state">${escapeHtml(message)}</div>`;
+      if (content && !content.querySelector(".menu-card")) {
+        content.innerHTML = `<div class="error-state">${escapeHtml(message)}</div>`;
+      } else {
+        const statusLine = doc.getElementById("menu-status-line");
+        if (statusLine) statusLine.textContent = message;
+      }
     }
   }
 
