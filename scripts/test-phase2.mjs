@@ -286,10 +286,14 @@ test("Menu and gallery images decode asynchronously while retaining lazy loading
 
   const menuImages = [...doc.querySelectorAll(".menu-card .item-media img, .offer-card .offer-media img")];
   assert.ok(menuImages.length >= 47, "Expected menu and enabled offer images to render");
-  for (const img of menuImages) {
+  assert.equal(menuImages[0].getAttribute("loading"), "eager", "The first visible menu image should load eagerly");
+  assert.equal(menuImages[0].getAttribute("fetchpriority"), "high", "The first visible menu image should have high fetch priority");
+  for (const img of menuImages.slice(1)) {
     assert.equal(img.getAttribute("loading"), "lazy");
+    assert.equal(img.hasAttribute("fetchpriority"), false, "Non-critical menu and gallery images should not be promoted");
     assert.equal(img.getAttribute("decoding"), "async");
   }
+  assert.equal(menuImages[0].getAttribute("decoding"), "async");
 
   controller.openItemModal("chicken-broast");
   const modalImages = [...doc.querySelectorAll("#item-modal img")];
