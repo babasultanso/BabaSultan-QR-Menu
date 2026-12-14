@@ -586,17 +586,18 @@ test("QR PNG pixel decode matches official GitHub Pages URL & print card is vali
 // 8. Responsive Layout & Touch Targets CSS Verification
 test("Responsive stylesheets define mobile/tablet/desktop rules and all compact controls have >=44px touch targets", () => {
   const css = read("assets/css/brand-refresh.css");
-  const compactControls = css.match(/\\.language-switch button,\\.category-link,\\.clear-search-btn,\\.qty-btn,\\.drawer-remove-btn[{]([^}]*)[}]/);
-  assert.ok(compactControls, "Compact navigation and cart controls must share an explicit touch-target rule");
-  assert.match(compactControls[1], /min-height:44px/);
+  assert.ok(
+    css.includes(".language-switch button,.category-link,.clear-search-btn,.qty-btn,.drawer-remove-btn{min-height:44px}"),
+    "Compact navigation and cart controls must have 44px minimum height"
+  );
   assert.ok(
     css.includes(".clear-search-btn,.qty-btn,.drawer-remove-btn{min-width:44px}"),
     "Clear, quantity, and remove controls must have 44px minimum width"
   );
   assert.match(css, /\\.custom-option[^}]*min-height:\\s*44px/);
-  assert.match(css, /@media\\(min-width:700px\\)/);
-  assert.match(css, /@media\\(max-width:520px\\)/);
-  assert.match(css, /@media print/);
+  assert.ok(css.includes("@media(min-width:700px)"));
+  assert.ok(css.includes("@media(max-width:520px)"));
+  assert.ok(css.includes("@media print"));
 });
 
 console.log(`\nALL ${passed} PHASE 2.1 ACCEPTANCE TESTS PASSED.`);
