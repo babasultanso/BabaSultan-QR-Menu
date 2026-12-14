@@ -114,7 +114,109 @@ for (const profile of profiles) {
     shifts: window.__layoutDiagnostics.shifts,
     mutations: window.__layoutDiagnostics.mutations
   }));
-  results.push({ profile, initial, final: final.snapshot, shifts: final.shifts, mutations: final.mutations, consoleErrors });
+  // Functional browser smoke checks run against the same built static site.
+  const smoke = { checks: [], screenshots: [], errors: [] };
+  const check = (name, passed, details = {}) => {
+    smoke.checks.push({ name, passed: Boolean(passed), ...details });
+    if (!passed) smoke.errors.push(name);
+  };
+  const screenshotDir = "layout-diagnostics/screenshots";
+  fs.mkdirSync(screenshotDir, { recursive: true });
+  const initialScreenshot = `${screenshotDir}/${profile.name}-somali.png`;
+  await page.screenshot({ path: initialScreenshot, fullPage: true });
+  smoke.screenshots.push(initialScreenshot);
+
+  const menuCardCount = await page.locator("#menu-content .menu-card").count();
+  check("menu cards render", menuCardCount > 0, { count: menuCardCount });
+  const categoryCount = await page.locator("#category-nav button[data-action='filter-cat']").count();
+  check("category filters render", categoryCount >= 6, { count: categoryCount });
+
+  const overflow = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: document.documentElement.scrollWidth,
+    body: document.body.scrollWidth
+  }));
+  check("no horizontal page overflow", overflow.document <= overflow.viewport && overflow.body <= overflow.viewport, overflow);
+
+  const image = page.locator("#menu-content .menu-card img").first();
+  await image.scrollIntoViewIfNeeded();
+  await image.waitFor({ state: "visible" });
+  await page.waitForFunction(() => {
+    const img = document.querySelector("#menu-content .menu-card img");
+    return Boolean(img && (img.complete || img.hidden));
+  });
+  const imageState = await image.evaluate((img) => ({
+    src: img.currentSrc || img.src, complete: img.complete, naturalWidth: img.naturalWidth, hidden: img.hidden,
+    fallbackVisible: Boolean(img.parentElement?.querySelector(".photo-placeholder") && !img.parentElement.querySelector(".photo-placeholder").hidden)
+  }));
+  check("first menu image loads or has visible fallback", imageState.naturalWidth > 0 || imageState.fallbackVisible, imageState);
+
+  await page.locator("button[data-lang='ar']").click();
+  const arabicState = await page.evaluate(() => ({
+    lang: document.documentElement.lang, dir: document.documentElement.dir,
+    pressed: document.querySelector("button[data-lang='ar']")?.getAttribute("aria-pressed"),
+    title: document.querySelector("#menu-title")?.textContent
+  }));
+  check("Arabic language switches to RTL", arabicState.lang === "ar" && arabicState.dir === "rtl" && arabicState.pressed === "true", arabicState);
+  const arabicScreenshot = `${screenshotDir}/${profile.name}-arabic.png`;
+  await page.screenshot({ path: arabicScreenshot, fullPage: true });
+  smoke.screenshots.push(arabicScreenshot);
+
+  await page.locator("button[data-lang='en']").click();
+  const englishState = await page.evaluate(() => ({
+    lang: document.documentElement.lang, dir: document.documentElement.dir,
+    pressed: document.querySelector("button[data-lang='en']")?.getAttribute("aria-pressed")
+  }));
+  check("English language switches to LTR", englishState.lang === "en" && englishState.dir === "ltr" && englishState.pressed === "true", englishState);
+
+  const firstCategory = page.locator("#category-nav button[data-action='filter-cat']:not([data-cat='all'])").first();
+  const categoryId = await firstCategory.getAttribute("data-cat");
+  await firstCategory.click();
+  const categoryResult = await page.evaluate((id) => ({
+    sectionVisible: Boolean(document.querySelector("#menu-content .menu-section#" + CSS.escape(id))),
+    cardCount: document.querySelectorAll("#menu-content .menu-card").length,
+    pressed: document.querySelector("#category-nav [data-cat='" + CSS.escape(id) + "']")?.getAttribute("aria-pressed")
+  }), categoryId);
+  check("category filter shows its section", categoryResult.sectionVisible && categoryResult.cardCount > 0 && categoryResult.pressed === "true", { categoryId, ...categoryResult });
+  await page.locator("#category-nav button[data-cat='all']").click();
+
+  const firstItem = await page.evaluate(async () => {
+    const data = await (await fetch("./menu-data.json")).json();
+    const item = [...data.items].sort((a, b) => a.sortOrder - b.sortOrder).find((entry) => entry.available !== false);
+    return item ? { id: item.id, name: item.name?.en || item.name?.so || "" } : null;
+  });
+  check("menu data provides an available item", Boolean(firstItem?.id), { item: firstItem });
+  if (firstItem?.name) {
+    await page.locator("#menu-search").fill(firstItem.name);
+    const searchCount = await page.locator("#menu-content .menu-card").count();
+    const matchingItem = await page.locator("#menu-content .menu-card[data-item-id=\"" + firstItem.id + "\"]").count();
+    check("search finds the selected menu item", searchCount > 0 && matchingItem === 1, { query: firstItem.name, searchCount, matchingItem });
+    await page.locator("#clear-search").click();
+  }
+
+  const addButton = page.locator("#menu-content .menu-card button[data-action='card-add']").first();
+  const addAvailable = await addButton.count();
+  check("menu exposes an add-to-order action", addAvailable > 0);
+  if (addAvailable) {
+    await addButton.click();
+    const orderBarVisible = await page.locator("#order-bar").isVisible();
+    check("adding an item opens the order summary bar", orderBarVisible);
+    await page.locator("#open-order-drawer").click();
+    const drawerLineCount = await page.locator("#drawer-body .drawer-line").count();
+    const waHref = await page.locator("#whatsapp-send-link").getAttribute("href");
+    check("order drawer contains the selected item", drawerLineCount > 0, { drawerLineCount });
+    check("WhatsApp order link is generated for the approved contact", Boolean(waHref && waHref.includes("wa.me/252618717152") && waHref.includes("text=")), { href: waHref });
+    await page.locator("#order-note").fill("Browser smoke test");
+    const updatedWaHref = await page.locator("#whatsapp-send-link").getAttribute("href");
+    check("customer note is reflected in the WhatsApp link", Boolean(updatedWaHref && new URL(updatedWaHref).searchParams.get("text")?.includes("Browser smoke test")), { hrefContainsNote: Boolean(updatedWaHref && decodeURIComponent(updatedWaHref).includes("Browser smoke test")) });
+    await page.locator("#drawer-close").click();
+  }
+
+  check("browser has no uncaught page errors", consoleErrors.length === 0, { consoleErrors });
+  smoke.overflow = overflow;
+  smoke.menuCardCount = menuCardCount;
+  smoke.categoryCount = categoryCount;
+  results.push({ profile, initial, final: final.snapshot, shifts: final.shifts, mutations: final.mutations, consoleErrors, smoke });
   await browser.close();
 }
 
@@ -137,6 +239,15 @@ for (const result of results) {
       firstCardHeight: section.cards[0]?.rect?.height
     })),
     shifts: result.shifts,
-    consoleErrors: result.consoleErrors
+    consoleErrors: result.consoleErrors,
+    smoke: result.smoke
   }, null, 2));
+}
+
+const smokeFailures = results.flatMap((result) => result.smoke.errors.map((name) => `${result.profile.name}: ${name}`));
+if (smokeFailures.length) {
+  console.error("Browser smoke checks failed:", smokeFailures.join("; "));
+  process.exitCode = 1;
+} else {
+  console.log("All mobile and desktop browser smoke checks passed.");
 }

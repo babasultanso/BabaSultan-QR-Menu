@@ -1,4 +1,4 @@
-name: Menu Layout Shift Diagnostics
+name: Menu Browser Layout and Interaction Diagnostics
 
 on:
   pull_request:
@@ -45,13 +45,15 @@ jobs:
           done
           cat /tmp/baba-sultan-preview.log
           exit 1
-      - name: Capture before/after layout and LayoutShift sources
+      - name: Test responsive layout, language, search, order, and WhatsApp flow
         run: node scripts/layout-diagnostics.mjs
       - name: Upload diagnostic report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: menu-layout-diagnostics
-          path: layout-diagnostics/report.json
+          path: |
+            layout-diagnostics/report.json
+            layout-diagnostics/screenshots/*.png
           if-no-files-found: warn
           retention-days: 14
