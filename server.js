@@ -8,8 +8,9 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = "0.0.0.0";
+const STATIC_ROOT = process.env.STATIC_ROOT ? path.resolve(__dirname, process.env.STATIC_ROOT) : __dirname;
 
-app.use(express.static(__dirname, {
+app.use(express.static(STATIC_ROOT, {
   extensions: ["html"],
   dotfiles: "ignore",
   setHeaders(res, filePath) {
@@ -20,7 +21,7 @@ app.use(express.static(__dirname, {
 }));
 
 app.get("/", (_req, res) => {
-  res.sendFile(path.join(__dirname, "index.html"));
+  res.sendFile(path.join(STATIC_ROOT, "index.html"));
 });
 
 app.listen(PORT, HOST, () => {
