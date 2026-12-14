@@ -36,6 +36,33 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Set up Node.js 22.22.2
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.22.2
+          cache: "npm"
+
+      - name: Install dependencies and build the exact static site
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --no-audit --no-fund
+          fi
+          npm run build
+
+      - name: Start local server for the built site
+        run: |
+          nohup env STATIC_ROOT=_site PORT=4173 node server.js >/tmp/baba-sultan-preview.log 2>&1 &
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/baba-sultan-preview.log
+          exit 1
+
       - name: Run Lighthouse and save report artifacts
         uses: treosh/lighthouse-ci-action@v12
         with:
