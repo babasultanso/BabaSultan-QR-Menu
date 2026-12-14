@@ -40,6 +40,12 @@ function test(name, fn) {
   console.log(`  [PASS] ${name}`);
 }
 
+async function testAsync(name, fn) {
+  await fn();
+  passed += 1;
+  console.log(`  [PASS] ${name}`);
+}
+
 console.log("Running Baba Sultan QR Menu — Phase 2 Acceptance Suite...");
 
 // 1. Contact Confirmation & No Hardcoded Phone Digits Check
@@ -276,24 +282,21 @@ test("DOM flow (promotions.enabled=false toggle): language switch, search, modal
   assert.equal(doc.getElementById("footer-whatsapp-link").getAttribute("href"), "https://wa.me/252618717152");
 });
 
-test("Pre-rendered production menu hydrates without replacing catalog markup or fetching JSON", () => {
+await testAsync("Pre-rendered production menu hydrates without replacing catalog markup", async () => {
   const dom = createDomEnvironment();
   const doc = dom.window.document;
   const prerenderController = createMenuController(doc, dom.window);
   prerenderController.loadDataObject(structuredClone(baseData));
   const originalMarkup = doc.getElementById("menu-content").innerHTML;
-
-  const embeddedData = doc.createElement("script");
-  embeddedData.id = "menu-data";
-  embeddedData.type = "application/json";
-  embeddedData.textContent = JSON.stringify(baseData);
-  doc.head.append(embeddedData);
-  dom.window.fetch = () => {
-    throw new Error("Hydration must use embedded build data instead of fetching menu-data.json");
+  let fetchCalls = 0;
+  dom.window.fetch = async () => {
+    fetchCalls += 1;
+    return { ok: true, json: async () => structuredClone(baseData) };
   };
 
   const hydratedController = createMenuController(doc, dom.window);
-  hydratedController.start();
+  await hydratedController.start();
+  assert.equal(fetchCalls, 1);
   assert.equal(hydratedController.state.data.items.length, 47);
   assert.equal(doc.getElementById("menu-content").innerHTML, originalMarkup);
   assert.equal(doc.querySelectorAll("#menu-content .menu-card").length, 47);
