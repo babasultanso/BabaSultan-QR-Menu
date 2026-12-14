@@ -587,7 +587,7 @@ test("QR PNG pixel decode matches official GitHub Pages URL & print card is vali
 test("Responsive stylesheets define mobile/tablet/desktop rules and all compact controls have >=44px touch targets", () => {
   const css = read("assets/css/brand-refresh.css");
   const compactControls = css.match(/\.language-switch button,\.category-link,\.clear-search-btn,\.qty-btn,\.drawer-remove-btn[{]([^}]*)[}]/);
-  const squareControls = css.match(/(?:^|})\.clear-search-btn,\.qty-btn,\.drawer-remove-btn[{]([^}]*)[}]/);
+  const squareControls = css.match(/(?:^|[}\\n])\.clear-search-btn,\.qty-btn,\.drawer-remove-btn[{]([^}]*)[}]/);
   assert.ok(compactControls, "Compact navigation and cart controls must share an explicit touch-target rule");
   assert.match(compactControls[1], /min-height:44px/);
   assert.ok(squareControls, "Clear, quantity, and remove controls must have square touch targets");
