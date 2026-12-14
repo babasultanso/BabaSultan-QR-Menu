@@ -401,5 +401,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .menu-skeleton-body em{width:100%;height:2.5rem;margin-top:auto;border-radius:.65rem}
 .menu-loading-label{margin-top:.75rem}
 @keyframes menu-skeleton-shimmer{to{background-position-x:-200%}}
-@media(min-width:700px){.menu-skeleton-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}}\n@media(min-width:1020px){.menu-skeleton-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}\n@media(max-width:520px){.menu-skeleton-grid{grid-template-columns:1fr;gap:.8rem}.menu-skeleton-body{min-height:12.5rem}}
+@media(min-width:700px){.menu-skeleton-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}}
+@media(min-width:1020px){.menu-skeleton-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.menu-skeleton-grid{grid-template-columns:1fr;gap:.8rem}.menu-skeleton-body{min-height:12.5rem}}
 @media(prefers-reduced-motion:reduce){.menu-skeleton-media{animation:none}}
