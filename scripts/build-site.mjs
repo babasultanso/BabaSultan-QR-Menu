@@ -49,8 +49,8 @@ for (const offer of menuData.promotions.items) {
 }
 
 // Pre-render the approved menu into the static HTML so first paint already has
-// its final content geometry. The browser hydrates this exact data instead of
-// replacing a small loading panel with the full catalog after an async fetch.
+// its final content geometry. The browser fetches the canonical JSON separately,
+// then hydrates state without replacing the pre-rendered menu DOM.
 const indexPath = resolve(outDir, "index.html");
 const prerenderDom = new JSDOM(readFileSync(indexPath, "utf8"), { url: siteConfig.siteUrl });
 const prerenderDocument = prerenderDom.window.document;
