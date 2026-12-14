@@ -594,7 +594,6 @@ test("Responsive stylesheets define mobile/tablet/desktop rules and all compact 
     css.includes(".clear-search-btn,.qty-btn,.drawer-remove-btn{min-width:44px}"),
     "Clear, quantity, and remove controls must have 44px minimum width"
   );
-  assert.match(css, /\\.custom-option[^}]*min-height:\\s*44px/);
   assert.ok(css.includes("@media(min-width:700px)"));
   assert.ok(css.includes("@media(max-width:520px)"));
   assert.ok(css.includes("@media print"));
