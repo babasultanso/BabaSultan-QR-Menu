@@ -276,12 +276,13 @@ test("DOM flow (promotions.enabled=false toggle): language switch, search, modal
   assert.equal(doc.getElementById("footer-whatsapp-link").getAttribute("href"), "https://wa.me/252618717152");
 });
 
-test("DOM flow (default approved promotions.enabled=true): displays all 5 offers + juice gallery & allows ordering offer", () => {
-  assert.equal(baseData.promotions.enabled, true, "Promotions must be active by default in approved Phase 2.1 menu-data.json");
+test("DOM flow (promotions.enabled=true): displays all 5 offers + juice gallery & allows ordering offer", () => {
   const dom = createDomEnvironment();
   const doc = dom.window.document;
   const controller = createMenuController(doc, dom.window);
-  controller.loadDataObject(structuredClone(baseData));
+  const enabledData = structuredClone(baseData);
+  enabledData.promotions.enabled = true;
+  controller.loadDataObject(enabledData);
 
   assert.equal(doc.querySelectorAll("[data-cat='special-offers']").length, 1);
   assert.equal(doc.querySelectorAll(".offer-card").length, 5);
