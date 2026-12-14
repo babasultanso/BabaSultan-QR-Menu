@@ -297,6 +297,7 @@ test("Menu and gallery images decode asynchronously while retaining lazy loading
   assert.ok(modalImages.every((img) => img.getAttribute("decoding") === "async"));
 
   controller.closeItemModal();
+  doc.querySelector("[data-item-id='chicken-broast'] [data-action='card-add']").click();
   controller.openOrderDrawer();
   const thumb = doc.querySelector(".drawer-line-thumb");
   assert.ok(thumb, "Expected an order thumbnail");
