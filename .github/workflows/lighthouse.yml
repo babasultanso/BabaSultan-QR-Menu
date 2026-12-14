@@ -43,3 +43,57 @@ jobs:
           runs: 3
           uploadArtifacts: true
           temporaryPublicStorage: false
+
+      - name: Publish median Lighthouse metrics
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+
+          const directory = ".lighthouseci";
+          const reports = fs.readdirSync(directory)
+            .filter((name) => name.endsWith(".json"))
+            .map((name) => JSON.parse(fs.readFileSync(`${directory}/${name}`, "utf8")))
+            .filter((report) => report.categories && report.audits);
+
+          if (reports.length !== 3) {
+            throw new Error(`Expected 3 Lighthouse reports, found ${reports.length}`);
+          }
+
+          const median = (values) => {
+            const sorted = values.filter(Number.isFinite).sort((a, b) => a - b);
+            if (!sorted.length) return null;
+            const middle = Math.floor(sorted.length / 2);
+            return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+          };
+          const pct = (value) => value === null ? "n/a" : `${Math.round(value * 100)}`;
+          const metric = (id) => median(reports.map((report) => report.audits[id]?.numericValue));
+          const score = (id) => median(reports.map((report) => report.categories[id]?.score));
+
+          const rows = [
+            ["Performance", pct(score("performance"))],
+            ["Accessibility", pct(score("accessibility"))],
+            ["Best Practices", pct(score("best-practices"))],
+            ["SEO", pct(score("seo"))],
+            ["LCP (ms)", metric("largest-contentful-paint")?.toFixed(0) ?? "n/a"],
+            ["CLS", metric("cumulative-layout-shift")?.toFixed(3) ?? "n/a"],
+            ["TBT (ms)", metric("total-blocking-time")?.toFixed(0) ?? "n/a"],
+            ["FCP (ms)", metric("first-contentful-paint")?.toFixed(0) ?? "n/a"],
+            ["Speed Index (ms)", metric("speed-index")?.toFixed(0) ?? "n/a"]
+          ];
+
+          const markdown = [
+            `## Lighthouse median results — ${process.env.PROFILE ?? "profile"}`,
+            "",
+            "| Metric | Median of 3 runs |",
+            "|---|---:|",
+            ...rows.map(([name, value]) => `| ${name} | ${value}`),
+            "",
+            "Scores are percentages; timings are milliseconds. This is a lab measurement, not field Core Web Vitals."
+          ].join("\n");
+
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, markdown + "\n");
+          console.log(markdown);
+          NODE
+        env:
+          PROFILE: ${{ matrix.profile }}
