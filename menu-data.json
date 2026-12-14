@@ -16,7 +16,7 @@
   "meta": {
     "source": "Owner-confirmed Baba Sultan Menu V2 supplied on 2026-12-09 and approved by the owner on 2026-12-11.",
     "pricesApproved": true,
-    "priceStatus": "Owner-confirmed menu prices. Promotions are owner-approved and enabled by default.",
+    "priceStatus": "Owner-confirmed menu prices. Promotions are owner-approved and currently hidden by owner decision.",
     "translationsApproved": true,
     "translationStatus": "Owner-approved Arabic, Somali, and English names, items, and prices.",
     "contact": {
@@ -35,11 +35,10 @@
       "Buur is confirmed by the owner as Bakhumri (باخومري).",
       "Falafel and Falafel Ukun have separate presentation notes: sandwich for Falafel; flatbread for Falafel Ukun. The promo Falafel is separately shown stuffed inside a flatbread with natural juice.",
       "Lug Broast and Chicken Broast are separate products. Their recipe details are not printed in menu descriptions.",
-      "The five owner-approved promotional offers are separate from the standard menu and are visible by default while promotions.enabled is true.",
-      "The owner approved publishing all five promotional offers; promotions.enabled remains true by default. It may be set to false temporarily to hide offers.",
       "Batiiq is confirmed by the owner as a type of melon; Arabic display name is شمام and English display name is Melon. The Somali source name Batiiq is preserved.",
       "All 47 menu items and 5 promotional offers have been clarified by the owner and paired with distinct local WebP illustrations.",
-      "All 47 menu items, 5 promotional offers, and the falafel offer juice gallery image use distinct local AI-generated illustrative WebP assets; no online Wikimedia URLs remain and no image represents actual Baba Sultan food photography."
+      "All 47 menu items, 5 promotional offers, and the falafel offer juice gallery image use distinct local AI-generated illustrative WebP assets; no online Wikimedia URLs remain and no image represents actual Baba Sultan food photography.",
+      "The five owner-approved promotions are retained in the data but currently hidden because promotions.enabled=false; enable them only after an explicit owner decision."
     ],
     "illustrativeOnlineImagesAvailable": false,
     "illustrativeGeneratedImagesAvailable": true,
@@ -3968,8 +3967,8 @@
     }
   ],
   "promotions": {
-    "enabled": true,
-    "activationNote": "Owner-approved promotions are active and visible to customers by default. Set enabled=false only when the owner intentionally wants to hide all promotions.",
+    "enabled": false,
+    "activationNote": "Promotions are owner-approved but currently hidden. Set enabled=true only when the owner explicitly decides to display them to customers.",
     "items": [
       {
         "id": "offer-macsoub",
