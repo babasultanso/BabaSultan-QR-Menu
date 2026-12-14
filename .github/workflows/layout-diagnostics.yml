@@ -20,12 +20,8 @@ concurrency:
 
 jobs:
   diagnose:
-    name: Browser layout measurements (${{ matrix.profile }})
+    name: Browser layout measurements (mobile + desktop)
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        profile: [mobile, desktop]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -55,7 +51,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: layout-diagnostics-${{ matrix.profile }}
+          name: menu-layout-diagnostics
           path: layout-diagnostics/report.json
           if-no-files-found: warn
           retention-days: 14
