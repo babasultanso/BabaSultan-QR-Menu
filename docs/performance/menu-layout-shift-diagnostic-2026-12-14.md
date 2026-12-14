@@ -41,3 +41,15 @@ For mobile, continue with measured per-card placeholder geometry before changing
 - No runtime or production behavior changed.
 - No deployment is required for this diagnostic PR.
 - Production remains at `5287f9a4460f2532e5ac4b85adff363f1929b5ea`.
+
+## Follow-up experiment — responsive column parity
+
+A separate candidate PR changed only the skeleton breakpoints to match the live grid (two columns by default, three at 700px, four at 1020px). All three mobile and desktop Lighthouse runs completed successfully, and the quality-gates workflow passed.
+
+However, CLS did not change at all:
+- Mobile: 0.0245477724 in all three runs.
+- Desktop: 0.0104779914 in all three runs.
+
+The responsive column mismatch explains the large difference in total section height on desktop, but it is **not the cause of the measured CLS score**. The candidate also did not produce a clear performance improvement. It was therefore closed without merging. Keep the live/skeleton responsive parity insight as a geometry finding, but do not treat it as a CLS fix.
+
+Next investigation must isolate why the top edge of the entire `#menu-content` section moves (about +61.8px mobile and +33.8px desktop) during initialization. Do not merge the responsive-column-only change.
