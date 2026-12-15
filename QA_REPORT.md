@@ -3,9 +3,9 @@
 **تاريخ التحديث:** 2026-12-15  
 **الفرع المرجعي:** `main`  
 **آخر Commit وظيفي متحقق:** `a5aeda6fdd8c72217bf01157e569ce1520cff71d`  
-**آخر Commit على main تم التحقق منه:** `3eedfc0bae55cb84068fbdef531a50bf53f818cb`  
+**آخر Commit على main تم التحقق منه:** `61eef9616d8591f97e41be5741635f5ca01c20f6`  
 **حالة الإصدار:** RELEASE CLOSED — SUCCESS  
-**آخر نشر متحقق:** GitHub Actions Run #112 — `49428866164`
+**آخر نشر متحقق:** GitHub Actions Run #116 — `49474956483`
 
 ## 1. حالة المنيو المعتمدة
 
@@ -20,10 +20,10 @@
 
 ## 2. آخر تحقق آلي ونشر فعلي
 
-Workflow: [Deploy Baba Sultan QR Menu — Run #112](https://github.com/babasultanso/BabaSultan-QR-Menu/actions/runs/49428866164)
+Workflow: [Deploy Baba Sultan QR Menu — Run #116](https://github.com/babasultanso/BabaSultan-QR-Menu/actions/runs/49474956483)
 
 - الحدث: `push` إلى `main`.
-- Commit: `3eedfc0bae55cb84068fbdef531a50bf53f818cb` (تحديث وثائق الإغلاق؛ لا يغيّر بيانات المنيو).
+- Commit: `61eef9616d8591f97e41be5741635f5ca01c20f6` (دمج PR #26؛ فصل فحوص PR عن النشر وتحديث توثيق التحقق، دون تغيير بيانات المنيو).
 - Quality Gates: PASS.
 - Deploy إلى GitHub Pages: PASS.
 - Post-deploy Health Check: PASS.
@@ -61,6 +61,17 @@ Merge commit لـ PR #23:
 
 ## 7. الحالة النهائية
 
-الإصدار الحالي مغلق بنجاح. تم دمج PR #23، ونجحت بوابات الجودة والنشر وفحص الموقع الحي في Run #112، كما أكد المالك عمل الموقع على الهاتف.
+الإصدار الحالي مغلق بنجاح. تم دمج PR #23، ثم نجحت بوابات الجودة والنشر وفحص الموقع الحي في Run #116 بعد دمج PR #26. كما يتضمن سجل QA تأكيد المالك السابق لعمل الموقع على الهاتف.
 
 للتفاصيل وسجل الإغلاق، راجع [RELEASE_REPORT.md](RELEASE_REPORT.md).
+
+
+## 8. تحقق ما بعد دمج PR #26 — 2026-12-15
+
+- Commit الحالي على `main`: `61eef9616d8591f97e41be5741635f5ca01c20f6`.
+- GitHub Actions Run #116: [Deploy Baba Sultan QR Menu](https://github.com/babasultanso/BabaSultan-QR-Menu/actions/runs/49474956483).
+- `quality-gates`: SUCCESS؛ شمل Lint والتحقق من بيانات المنيو والأصول وحدود الاستقلال واختبارات QR والتحقق من الإعداد المركزي وبناء الموقع ورفع artifact.
+- `deploy`: SUCCESS؛ شمل إعداد GitHub Pages والنشر وفحص الموقع الحي بعد النشر.
+- لم تُجرَ تغييرات على الأصناف أو الأسعار أو الصور أو حالة العروض أو رقم WhatsApp أو QR.
+
+هذا تحقق متابعة أحدث من Run #112، وهو المرجع الحالي لحالة النشر. لا يحل محل الاختبار اليدوي على هاتف فعلي؛ يُستحسن إعادة مسح QR وتجربة تدفق WhatsApp من جهاز العميل بعد هذا النشر.

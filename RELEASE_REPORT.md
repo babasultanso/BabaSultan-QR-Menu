@@ -120,3 +120,15 @@ GitHub Actions: [Deploy Baba Sultan QR Menu — Run #110](https://github.com/bab
 - فحص الموقع بعد النشر: PASS.
 
 هذا تحقق متابعة أحدث من تشغيل الإغلاق الأصلي #110؛ ولا يغيّر تاريخ أو تفاصيل إغلاق الإصدار الأصلي، ولا يوسّع نطاق المنتج.
+
+
+## 11. تحقق متابعة بعد دمج PR #26 — 2026-12-15
+
+بعد دمج PR #26، تم التحقق من الفرع `main` على Commit `61eef9616d8591f97e41be5741635f5ca01c20f6`.
+
+- GitHub Actions Run #116: [Deploy Baba Sultan QR Menu](https://github.com/babasultanso/BabaSultan-QR-Menu/actions/runs/49474956483).
+- `quality-gates`: SUCCESS؛ نجحت خطوات Lint والتحقق من بيانات المنيو والأصول وحدود استقلال المشروع واختبارات QR والتحقق من `site-config.json` والبناء ورفع artifact.
+- `deploy`: SUCCESS؛ نجح إعداد GitHub Pages والنشر وفحص الموقع الحي بعد النشر.
+- لم يتغير محتوى المنيو التجاري أو الأسعار أو الصور أو العروض أو WhatsApp أو QR.
+
+يُعد Run #116 أحدث تحقق آلي بعد الدمج، ويحل محل Run #112 كمرجع أحدث لحالة النشر. يبقى اختبار QR وتدفق WhatsApp على هاتف العميل خطوة تحقق ميدانية موصى بها بعد هذا النشر.
