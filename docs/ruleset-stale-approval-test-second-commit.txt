@@ -1,0 +1,4 @@
+Baba Sultan QR Menu — isolated ruleset test
+Second reviewable commit marker.
+Purpose: verify whether the active main ruleset dismisses the prior approval after a new push to this pull request branch.
+Test-only documentation; do not merge.
