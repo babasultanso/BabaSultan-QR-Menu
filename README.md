@@ -5,7 +5,7 @@
 ## حالة الإصدار الحالية
 
 - حالة الإصدار: **RELEASE CLOSED — SUCCESS** (2026-12-15).
-- آخر نشر متحقق: GitHub Actions Run [#110](https://github.com/babasultanso/BabaSultan-QR-Menu/actions/runs/49427759947) — بوابات الجودة والنشر وفحص الموقع الحي ناجحة.
+- آخر نشر متحقق على `main`: GitHub Actions Run [#112](https://github.com/babasultanso/BabaSultan-QR-Menu/actions/runs/49428866164) — بوابات الجودة والنشر وفحص الموقع الحي ناجحة على Commit `3eedfc0`.
 - تم دمج اختبارات المتصفح وإمكانية الوصول عبر PR #21 و#22 و#23.
 - تقرير الإغلاق الكامل: [RELEASE_REPORT.md](RELEASE_REPORT.md)، وتقرير الفحص الحالي: [QA_REPORT.md](QA_REPORT.md).
 - لا يعني هذا إغلاق التطوير المستقبلي أو إضافة تكامل POS/ERP؛ يظل موقع المنيو مستقلاً وثابتاً.
