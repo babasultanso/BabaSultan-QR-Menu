@@ -107,3 +107,16 @@ GitHub Actions: [Deploy Baba Sultan QR Menu — Run #110](https://github.com/bab
 **RELEASE CLOSED — SUCCESS**
 
 تم دمج تغييرات الاختبارات، ثم نجح تشغيل النشر رقم #110 وفحص الموقع المنشور. وأكد المالك عمل الموقع على الهاتف. هذا التقرير يوثق الإصدار المكتمل؛ أما تحديث وثائق الإغلاق الحالية فيتم عبر Pull Request مستقل ولا يغير الموقع أو محتواه التجاري.
+
+## 10. تحقق متابعة بعد إغلاق الإصدار — 2026-12-15
+
+بعد توثيق إغلاق الإصدار في Run #110، نُفذ تحقق متابعة على الفرع `main` دون تغيير محتوى المنيو:
+
+- Commit المتحقق: `3eedfc0bae55cb84068fbdef531a50bf53f818cb`.
+- GitHub Actions Run #112: [Deploy Baba Sultan QR Menu](https://github.com/babasultanso/BabaSultan-QR-Menu/actions/runs/49428866164).
+- الحدث: `push` إلى `main`.
+- Quality Gates: PASS.
+- Deploy: PASS.
+- فحص الموقع بعد النشر: PASS.
+
+هذا تحقق متابعة أحدث من تشغيل الإغلاق الأصلي #110؛ ولا يغيّر تاريخ أو تفاصيل إغلاق الإصدار الأصلي، ولا يوسّع نطاق المنتج.
