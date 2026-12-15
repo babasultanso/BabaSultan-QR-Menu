@@ -1,0 +1,5 @@
+Baba Sultan QR Menu — isolated ruleset test
+
+This file exists only to test whether a new reviewable commit dismisses an earlier approving review on a pull request.
+
+Do not merge this pull request. Close it after the test.
