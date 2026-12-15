@@ -129,7 +129,6 @@ GitHub Actions: [Deploy Baba Sultan QR Menu — Run #110](https://github.com/bab
 - GitHub Actions Run #116: [Deploy Baba Sultan QR Menu](https://github.com/babasultanso/BabaSultan-QR-Menu/actions/runs/49474956483).
 - `quality-gates`: SUCCESS؛ نجحت خطوات Lint والتحقق من بيانات المنيو والأصول وحدود استقلال المشروع واختبارات QR والتحقق من `site-config.json` والبناء ورفع artifact.
 - `deploy`: SUCCESS؛ نجح إعداد GitHub Pages والنشر وفحص الموقع الحي بعد النشر.
-- لا توجد Pull Requests مفتوحة وقت التحقق.
 - لم يتغير محتوى المنيو التجاري أو الأسعار أو الصور أو العروض أو WhatsApp أو QR.
 
 يُعد Run #116 أحدث تحقق آلي بعد الدمج، ويحل محل Run #112 كمرجع أحدث لحالة النشر. يبقى اختبار QR وتدفق WhatsApp على هاتف العميل خطوة تحقق ميدانية موصى بها بعد هذا النشر.
