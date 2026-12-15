@@ -11,7 +11,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: "github-pages"
+  # Keep PR diagnostics separate from the production Pages deployment.
+  # New runs cancel older runs only within the same PR or deployment lane.
+  group: ${{ github.event_name == 'pull_request' && format('github-pages-pr-{0}', github.event.pull_request.number) || 'github-pages-deploy' }}
   cancel-in-progress: true
 
 jobs:
