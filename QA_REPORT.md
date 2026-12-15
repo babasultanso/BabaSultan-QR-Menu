@@ -3,8 +3,9 @@
 **تاريخ التحديث:** 2026-12-15  
 **الفرع المرجعي:** `main`  
 **آخر Commit وظيفي متحقق:** `a5aeda6fdd8c72217bf01157e569ce1520cff71d`  
+**آخر Commit على main تم التحقق منه:** `3eedfc0bae55cb84068fbdef531a50bf53f818cb`  
 **حالة الإصدار:** RELEASE CLOSED — SUCCESS  
-**آخر نشر متحقق:** GitHub Actions Run #110 — `49427759947`
+**آخر نشر متحقق:** GitHub Actions Run #112 — `49428866164`
 
 ## 1. حالة المنيو المعتمدة
 
@@ -19,10 +20,10 @@
 
 ## 2. آخر تحقق آلي ونشر فعلي
 
-Workflow: [Deploy Baba Sultan QR Menu — Run #110](https://github.com/babasultanso/BabaSultan-QR-Menu/actions/runs/49427759947)
+Workflow: [Deploy Baba Sultan QR Menu — Run #112](https://github.com/babasultanso/BabaSultan-QR-Menu/actions/runs/49428866164)
 
-- الحدث: push إلى `main` بعد دمج PR #23.
-- Commit: `a5aeda6fdd8c72217bf01157e569ce1520cff71d`.
+- الحدث: `push` إلى `main`.
+- Commit: `3eedfc0bae55cb84068fbdef531a50bf53f818cb` (تحديث وثائق الإغلاق؛ لا يغيّر بيانات المنيو).
 - Quality Gates: PASS.
 - Deploy إلى GitHub Pages: PASS.
 - Post-deploy Health Check: PASS.
@@ -60,6 +61,6 @@ Merge commit لـ PR #23:
 
 ## 7. الحالة النهائية
 
-الإصدار الحالي مغلق بنجاح. تم دمج PR #23، ونجحت بوابات الجودة والنشر وفحص الموقع الحي في Run #110، كما أكد المالك عمل الموقع على الهاتف.
+الإصدار الحالي مغلق بنجاح. تم دمج PR #23، ونجحت بوابات الجودة والنشر وفحص الموقع الحي في Run #112، كما أكد المالك عمل الموقع على الهاتف.
 
 للتفاصيل وسجل الإغلاق، راجع [RELEASE_REPORT.md](RELEASE_REPORT.md).
